@@ -399,6 +399,85 @@ table.pl td.ed{cursor:pointer}
 table.pl td.ed:hover{outline:2px solid var(--brand);outline-offset:-2px}
 table.pl td.auto{color:var(--brand)}
 table.pl tr.grp td:first-child{cursor:pointer}
+/* v12 — tablo araç çubuğu, yazı kademesi, sabit sütunlar, tam ekran, Excel gibi hücre seçimi */
+:root{--tfs:14px;--tpy:7px;--tpx:9px}
+.ttool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.ttool .tg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--surface)}
+.ttool .tg button{border:0;background:var(--surface);color:var(--ink);padding:0 11px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:36px;min-width:40px}
+.ttool .tg button+button{border-left:1px solid var(--line2)}
+.ttool .tg button:disabled{opacity:.35;cursor:default}
+.ttool .tg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.ttool .tfsn{font-size:12px;color:var(--muted);min-width:34px;text-align:center}
+.ttool .spacer{flex:1}
+table.pl{min-width:calc(var(--tfs) * 88);font-size:var(--tfs)}
+table.pl td,table.pl th{padding:var(--tpy) var(--tpx)}
+table.pl thead th{font-size:calc(var(--tfs) - 1.5px)}
+table.pl td:first-child,table.pl th:first-child{min-width:calc(var(--tfs) * 17);box-shadow:inset -1px 0 0 var(--line2),6px 0 8px -6px rgba(10,20,40,.22)}
+table.pl tr.sec td{font-size:calc(var(--tfs) - 1px)}
+table.pl tr.sec td:first-child{box-shadow:none}
+table.pl tr.tot td{font-size:calc(var(--tfs) + 1px)}
+table.pl tr.gm td{font-size:calc(var(--tfs) + 1.5px)}
+table.pl tr:not(.sec)>td:last-child,table.pl thead th:last-child{position:sticky;right:0;z-index:2;background:var(--surface);box-shadow:inset 1px 0 0 var(--line2),-6px 0 8px -6px rgba(10,20,40,.22);font-weight:800}
+table.pl thead th:last-child{z-index:4;background:var(--ink)}
+table.pl tbody tr:hover td{background:var(--brand-soft)}
+table.pl td.n{min-width:calc(var(--tfs) * 5.6)}
+@media (max-width:640px){
+  table.pl{min-width:calc(var(--tfs) * 70)}
+  table.pl td:first-child,table.pl th:first-child{min-width:calc(var(--tfs) * 8.5);max-width:calc(var(--tfs) * 9.5);font-size:calc(var(--tfs) - 1px);line-height:1.25;word-break:break-word}
+  table.pl td:first-child .plbtn{transform:scale(.85);margin-left:2px}
+  table.pl tr:not(.sec)>td:last-child,table.pl thead th:last-child{min-width:0;font-size:calc(var(--tfs) - 1px)}
+  table.pl td.n{min-width:calc(var(--tfs) * 5)}
+  .tfull.infull{padding:6px}
+}
+table.fin{font-size:var(--tfs)}
+table.fin td,table.fin th{padding:var(--tpy) var(--tpx)}
+table.fin td.ac{font-size:calc(var(--tfs) - 1px)}
+table.fin td.bk{font-size:calc(var(--tfs) + 1px)}
+.tsz .tbox{scroll-padding-top:44px}
+#plTable td.plsel{outline:2.5px solid var(--brand)!important;outline-offset:-2.5px;background:var(--brand-soft)!important;position:relative}
+#plTable td.plsel:not(.ed){outline-style:dashed!important}
+#plTable td.n{user-select:none;-webkit-user-select:none}
+#plTable td .plin{position:absolute;inset:0;width:100%;height:100%;min-height:0;box-sizing:border-box;border:0;outline:2.5px solid var(--brand);outline-offset:-2.5px;border-radius:0;padding:0 var(--tpx);margin:0;font:inherit;font-weight:700;text-align:right;background:var(--surface);color:var(--ink);z-index:3}
+#plTable td .plin:focus{box-shadow:none}
+.tfull.infull{position:fixed;inset:0;z-index:60;background:var(--bg);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:0}
+.tfull.infull .tbox{max-height:none;flex:1;min-height:0}
+.tfull.infull .icards{overflow:auto;flex:1}
+body.fs-on{overflow:hidden}
+.tfull .fsonly{display:none}
+.tfull.infull .fsonly{display:inline}
+.plviews{margin:2px 0 12px}
+/* P&L grafikleri */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}
+.pgrid .card{min-width:0}
+.lchart svg{display:block;max-width:100%}
+.lchart .ax{font-size:11px;fill:var(--muted)}
+.lchart .grid{stroke:var(--line);stroke-width:1}
+.lchart .hit{fill:transparent;cursor:pointer}
+.lchart .hit:hover{fill:color-mix(in srgb,var(--ink) 5%,transparent)}
+.hbars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.hbars li{display:grid;grid-template-columns:minmax(90px,34%) 1fr auto;gap:10px;align-items:center;font-size:13.5px}
+.hbars .hl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.hbars .hb{height:18px;background:var(--sunk);border-radius:0 6px 6px 0;overflow:hidden}
+.hbars .hb i{display:block;height:100%;background:var(--v2);border-radius:0 6px 6px 0}
+.hbars .hv{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.hbars .hv small{color:var(--muted);font-weight:500;margin-left:4px}
+@media (max-width:480px){.hbars li{grid-template-columns:1fr auto;row-gap:3px}.hbars .hb{grid-column:1/-1;grid-row:2}}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-top:6px}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:16px;height:0;border-top:3px solid var(--c)}
+.legend2 i.d{border-top-style:dashed;opacity:.6}
+.aibox{white-space:pre-wrap;line-height:1.6;margin:10px 0 0}
+/* Haftanın 10 kişisi (v12) */
+.wk10 li{flex-wrap:wrap;align-items:flex-start}
+.wk10 .nm{flex:1 1 220px}
+.wk10 .nm .sub{display:block;font-size:12.5px;color:var(--muted)}
+.wk10 .acts a{font-weight:700}
+.wk10 .wnote{flex:1 1 100%;display:flex;gap:8px;align-items:center}
+.wk10 .wnote input{flex:1;min-height:36px;font-size:14px}
+.wkf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.wkf select,.wkf input{min-height:36px;width:auto;font-size:14px}
+.wkbar{height:8px;background:var(--sunk);border-radius:6px;overflow:hidden;margin:2px 0 10px}
+.wkbar i{display:block;height:100%;background:var(--ok)}
 .tgl{font-size:12px;color:var(--brand);font-weight:700;margin-left:6px}
 
 /* Hafta ızgarası */
@@ -550,7 +629,7 @@ dl.gloss dt{font-weight:700;padding-right:14px}
   <section id="tab-kisiler" hidden>
     <div class="sechead"><div><span class="label">Excel + Notion + Anahtar CRM</span><h2>Kişiler</h2><span class="small muted" id="anState"></span></div><div class="row"><button class="btn" type="button" id="kAddOpen">+ Yeni kişi</button><button class="btn ghost" type="button" id="anSync">Anahtar ile eşitle</button></div></div>
     <div class="grid2 kcards" style="margin-bottom:14px">
-      <details class="card kdet" id="kDetPicks"><summary><span>Bu hafta arayacağın 10 kişi</span><span class="tag" id="kPickN"></span></summary><div class="kdbody"><div class="row" style="margin:0 0 8px"><button class="btn sm" type="button" id="kPickBtn">10 kişi öner</button></div><p class="hint" style="margin-bottom:6px">Telefonu olan, emlakçı olmayan ve son 7 günde aranmamış kişilerden seçilir. Sıra: önce sıcaklar, sonra yatırımcı, satıcı, kiraya verenler. Aynı öncelikteki kişiler her seferinde rastgele gelir; "Karıştır" yeni 10 kişi getirir (bu hafta aradıkların kalır).</p><ul class="picks" id="kPicks"></ul></div></details>
+      <details class="card kdet" id="kDetPicks"><summary><span>Bu hafta arayacağın 10 kişi</span><span class="tag" id="kPickN"></span></summary><div class="kdbody"><div class="wkf"><button class="btn sm" type="button" id="kPickBtn">↻ Karıştır</button><select id="kPickRol" aria-label="Rol filtresi"><option value="">Bütün roller</option></select><input type="search" id="kPickUz" list="kPickUzL" placeholder="Uzmanlık (ör. depo)" aria-label="Uzmanlık filtresi" style="max-width:190px"><datalist id="kPickUzL"></datalist></div><div class="wkbar"><i id="kPickBar" style="width:0"></i></div><p class="hint" style="margin-bottom:6px">En uzun süredir iletişim kurulmamış kişiler önde (son iletişim yoksa kayıt tarihi). Telefonu olmayanlar, "Aranmayacak (KVKK)" işaretliler, emlakçılar, son 14 günde aranmışlar ve geçen haftanın listesindekiler gelmez. Liste hafta boyunca sabit kalır, pazartesi yenilenir. "Arandı" deyince kişi listeden düşer, yerine sıradaki gelir. "Karıştır" aynı kurallara uyan başka kişiler getirir.</p><ul class="picks wk10" id="kPicks"></ul></div></details>
       <details class="card kdet" id="kDetRefs"><summary><span>Ziyaret zamanı gelen referanslar</span><span class="tag" id="kRefN"></span></summary><div class="kdbody"><p class="hint" style="margin-bottom:6px">"İş ortağı" rolündeki kişiler (muhasebeci, avukat, bankacı, sigortacı). Rolü olmayanlar yalnız kayıtlarında bu mesleklerden biri geçiyorsa gelir; satırda nedeni yazar. Ziyaret süresini Ayarlar'dan değiştirirsin. İstemediğin kişide "Gösterme"ye bas.</p><ul class="picks" id="kRefs"></ul></div></details>
     </div>
     <div class="kbar">
@@ -667,8 +746,11 @@ dl.gloss dt{font-weight:700;padding-right:14px}
     <div class="past" id="iAnNote" hidden style="background:var(--brand-soft);color:var(--ink);font-weight:500"></div>
     <div class="tiles" id="iTiles"></div>
     <div class="kbar"><div class="row"><input type="search" id="iSearch" placeholder="İşlem, kişi ya da not ara" style="flex:1;min-width:200px"><div class="chips" id="iType"></div><select id="iMonth" aria-label="Ay"></select></div></div>
-    <div class="tbox fintbl"><table class="fin" id="iTable"></table></div>
-    <div class="icards" id="iCards"></div>
+    <div class="tfull tsz" id="iFull">
+      <div class="ttool"><div class="tg" role="group" aria-label="Yazı boyutu"><button type="button" data-tfs="-1" aria-label="Yazıyı küçült">A−</button><button type="button" data-tfs="1" aria-label="Yazıyı büyüt">A+</button></div><span class="tfsn" data-tfsn></span><span class="spacer"></span><b class="fsonly" style="font-family:var(--f-head)">İşlemler 2026</b><div class="tg"><button type="button" data-tfull="iFull">Tam ekran</button></div></div>
+      <div class="tbox fintbl"><table class="fin" id="iTable"></table></div>
+      <div class="icards" id="iCards"></div>
+    </div>
     <p class="hint" style="margin-top:8px">Açıklama notları olduğu gibi duruyor; renkli etiketler nottan otomatik çıkarılır. Satıra dokunarak düzeltebilirsin. Sütun adlarını ve sırasını "Sütunlar" düğmesinden değiştirebilirsin.</p>
     <div class="grid2" style="margin-top:16px">
       <div class="card"><h3>Aylara göre gelir <span class="hint" style="font-weight:400" id="chMonthNote"></span></h3><div id="chMonth"></div></div>
@@ -679,11 +761,30 @@ dl.gloss dt{font-weight:700;padding-right:14px}
 
   <!-- P&L -->
   <section id="tab-pl" hidden>
-    <div class="sechead"><div><span class="label">İş planı 2026 · P&amp;L</span><h2>P&amp;L 2026</h2></div><div class="row"><label class="row small" style="gap:6px"><input type="checkbox" id="pEmpty"> Boş satırları göster</label><button class="btn ghost" type="button" id="pCsv">CSV indir</button></div></div>
+    <div class="sechead"><div><span class="label">İş planı 2026 · P&amp;L</span><h2>P&amp;L 2026</h2></div><div class="row"><label class="row small" style="gap:6px"><input type="checkbox" id="pEmpty"> Boş satırları göster</label><button class="btn" type="button" id="pXlsx">Excel indir</button><button class="btn ghost" type="button" id="pCsv">CSV indir</button></div></div>
     <div class="tiles" id="pTiles"></div>
-    <p class="hint" style="margin-bottom:8px">Formüller Excel'deki gibi. Gri satırlar ara toplam. "HİZMET SATIŞLARI" İşlemler sayfasından gelir (işlemler Anahtar CRM'den okunur; ay = tahsilat ayı). Gider girmek için hücreye dokun; tutar otomatik eksi kaydedilir. Her hücreye not yazılabilir: notu olan hücrenin köşesinde işaret olur, üzerine gelince notu görürsün. Bu ayın sütunu turuncu çerçeveli. Grup başlığına dokununca detaylar açılır ya da kapanır.</p>
-    <div class="tbox"><table class="pl" id="plTable"></table></div>
+    <div class="chips plviews" role="group" aria-label="Görünüm"><button class="chip" type="button" data-plview="tablo" aria-pressed="true">Tablo</button><button class="chip" type="button" data-plview="grafik" aria-pressed="false">Grafikler</button></div>
+    <div id="plViewTablo">
+    <div class="card" style="margin-bottom:12px"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Yapay zekâ yorumu</h3><div class="row" style="gap:8px"><button class="btn sm" type="button" id="plAiBtn">AI ile P&amp;L yorumla</button><button class="btn ghost sm" type="button" id="plAiCopy">AI'ya göndermek için kopyala</button></div></div>
+      <p class="hint" style="margin-top:6px">Bu yılın tablosunu (kalem adı, 12 ay, toplam) ve geçen yılın özetini gönderir; 150–250 kelimelik Türkçe yorum gelir. Yorum yalnızca bu ekranda görünür, kaydetmezsen hiçbir yere yazılmaz. "Kopyala" hiçbir yere göndermez: talimat ve veriyi panoya alır, Claude'a kendin yapıştırırsın.</p>
+      <div id="plAiOut" hidden><div class="past aibox" id="plAiText"></div><div class="row" style="margin-top:8px;gap:8px"><button class="btn ghost sm" type="button" id="plAiTextCopy">Kopyala</button><button class="btn ghost sm" type="button" id="plAiSave">Bu ayın notuna kaydet</button><span class="small muted" id="plAiInfo"></span></div></div>
+    </div>
+    <p class="hint" style="margin-bottom:8px">Excel gibi çalışır: hücreye tıkla, rakamı yaz, <b>Enter</b> alta, <b>Tab</b> sağa, <b>Shift+Tab</b> sola geçer; <b>Esc</b> iptal eder, ok tuşlarıyla gezinirsin. <b>Ctrl+C / Ctrl+V</b> hücre kopyalar; Excel'den bir ayın sütununu kopyalayıp seçili hücreye yapıştırınca alt alta dağılır. Gider satırına yazdığın tutar otomatik eksi kaydedilir. Not için hücreye çift tıkla, <b>Shift+F2</b> ya da "Not" düğmesi. "HİZMET SATIŞLARI" İşlemler'den gelir (ay = tahsilat ayı); gri satırlar ara toplam, kesik çerçeveli hücreler formül. Bu ayın sütunu turuncu çerçeveli.</p>
+    <div class="tfull tsz" id="plFull">
+      <div class="ttool"><div class="tg" role="group" aria-label="Yazı boyutu"><button type="button" data-tfs="-1" aria-label="Yazıyı küçült">A−</button><button type="button" data-tfs="1" aria-label="Yazıyı büyüt">A+</button></div><span class="tfsn" data-tfsn></span><div class="tg"><button type="button" id="plNotBtn" title="Seçili hücreye not (Shift+F2)">Not</button></div><span class="small muted" id="plSelInfo"></span><span class="spacer"></span><b class="fsonly" style="font-family:var(--f-head)">P&amp;L 2026</b><div class="tg"><button type="button" data-tfull="plFull">Tam ekran</button></div></div>
+      <div class="tbox"><table class="pl" id="plTable"></table></div>
+    </div>
     <div class="card" style="margin-top:16px"><h3>Aylara göre gelir, gider ve GMDA</h3><div id="plChart"></div></div>
+    </div>
+    <div id="plViewGrafik" hidden>
+      <div class="row" style="justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><div class="chips" id="pgYears" role="group" aria-label="Yıl"></div><label class="row small" style="gap:6px">Yıl kâr hedefi (TL) <input type="number" id="pgHedef" min="0" step="1000" style="width:150px;min-height:36px" placeholder="tanımlı değil"></label></div>
+      <div class="pgrid">
+        <div class="card"><h3>Aylık gelir, gider ve kâr <span class="hint" style="font-weight:400" id="pg1n"></span></h3><div id="pg1"></div></div>
+        <div class="card"><h3>Kümülatif kâr <span class="hint" style="font-weight:400" id="pg2n"></span></h3><div id="pg2"></div></div>
+        <div class="card"><h3>Gider dağılımı · en büyük 8 kalem <span class="hint" style="font-weight:400" id="pg3n"></span></h3><div id="pg3"></div></div>
+      </div>
+      <p class="hint" style="margin-top:10px">Grafikler yalnızca tablodaki gerçek sayılardan çizilir; girilmemiş aylar boş kalır, tahmin yoktur. Kâr = GMDA (gelir − gider). Kesik çizgi geçen yılın aynı ayıdır. Telefonda değeri görmek için grafiğe dokun.</p>
+    </div>
   </section>
 
   <!-- ARŞİV -->
@@ -725,7 +826,7 @@ dl.gloss dt{font-weight:700;padding-right:14px}
     <div class="card" style="margin-top:16px"><h3>Yol haritası <span class="spacer"></span><button class="btn sm ghost" type="button" id="wkAdd">+ Hafta ekle</button><button class="btn sm ghost" type="button" id="wkReset">Varsayılana dön</button></h3><p class="hint" style="margin-bottom:8px">Her hafta tek bir büyük iş. Tarih o haftanın Pazartesi günü.</p><div id="setWeeks"></div></div>
   </section>
 
-  <footer class="footer"><span>Polaris · anahtarcrm.com/polaris</span><button class="link small" type="button" id="backupBtn">Tüm verilerimin yedeğini indir</button><span id="backupState"></span><button class="link small" type="button" onclick="polarisTasima()">Taşıma dosyasından geri yükle</button><a class="link small" href="/uygulama">Anahtar CRM</a><button class="link small" type="button" onclick="polarisCikis()">Çıkış yap</button></footer>
+  <footer class="footer"><span>Polaris · anahtarcrm.com/polaris</span><button class="link small" type="button" id="backupBtn">Tüm verilerimin yedeğini indir</button><span id="backupState"></span><button class="link small" type="button" onclick="polarisTasima()" title="Yedek dosyasından (.json) verileri geri yükler; dosyadaki aynı adlı veriler buradakilerin yerine geçer">Taşıma dosyasından geri yükle</button><span class="small muted">(yedek dosyasından verileri geri yükler — mevcut veriler silinir, önce yedek indir)</span><a class="link small" href="/uygulama">Anahtar CRM</a><button class="link small" type="button" onclick="polarisCikis()">Çıkış yap</button><span class="small muted" title="Sürüm notları: Polaris_SURUMLER.md">Polaris v12 · 2 Aralık 2026</span></footer>
 </div>
 
 <div class="drawer" id="drawer" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="pbTitle"><button class="close" type="button" data-closedrawer="1">Kapat</button><div class="label" id="pbGroup"></div><h2 id="pbTitle"></h2><div id="pbBody"></div></div></div>
@@ -1035,18 +1136,22 @@ function bilgiEkrani(baslik,metin,cikis){
 function tasimaEkrani(ilk){
   const k=katman();
   k.innerHTML=kutu(`<h2>${ilk?'Verilerini taşı':'Yedekten geri yükle'}</h2>
-    <p class="pk-hint">${ilk?'Polaris web sürümü ilk kez açılıyor. Claude\'daki Polaris\'ten aktarılan dosyayı (<b>polaris-tasima-….json</b>) seç; kişiler, görevler, günlük notlar, haftalar, P&amp;L ve arşiv buraya yüklenir.':'Seçtiğin dosyadaki belgeler buradaki aynı adlı belgelerin üzerine yazılır. Dosyada olmayan belgelere dokunulmaz.'}</p>
+    <p class="pk-hint">${ilk?'Polaris web sürümü ilk kez açılıyor. Claude\'daki Polaris\'ten aktarılan dosyayı (<b>polaris-tasima-….json</b>) seç; kişiler, görevler, günlük notlar, haftalar, P&amp;L ve arşiv buraya yüklenir.':'Polaris\'ten indirdiğin yedek ya da taşıma dosyasını (<b>.json</b>) seç. Dosyadaki belgeler buradaki aynı adlı belgelerin <b>üzerine yazılır</b> (ör. dosyada P&amp;L varsa buradaki P&amp;L silinip dosyadakiyle değişir); geri alınamaz. Dosyada olmayan belgelere dokunulmaz. Yalnızca bir şeyler bozulduğunda ya da yeni cihaza/hesaba taşırken kullan.'}</p>
     <input type="file" id="pkDosya" accept=".json,application/json" style="margin-top:10px">
     <div class="pk-bar" hidden><i></i></div><p class="pk-hint" id="pkTd"></p>
     <div class="row" style="margin-top:12px"><button class="btn" type="button" id="pkYukle" disabled>Yükle</button>${ilk?'<button class="link small" type="button" id="pkBos">Taşımadan boş başla</button>':'<button class="link small" type="button" id="pkVazgec">Vazgeç</button>'}</div>`);
   let veri=null;
-  $k('#pkDosya').onchange=async e=>{const f=e.target.files[0];veri=null;$k('#pkYukle').disabled=true;if(!f)return;
+  $k('#pkDosya').onchange=async e=>{const f=e.target.files[0];veri=null;const yb=$k('#pkYukle');yb.disabled=true;delete yb.dataset.onay;yb.textContent='Yükle';yb.style.background='';yb.style.borderColor='';if(!f)return;
     try{const j=JSON.parse(await f.text());if(!j||!j.belgeler||typeof j.belgeler!=='object')throw 0;veri=j.belgeler;
       const n=Object.values(veri).reduce((a,c)=>a+Object.keys(c).length,0);$k('#pkTd').textContent=Object.keys(veri).length+' koleksiyon, '+n+' belge bulundu.';$k('#pkYukle').disabled=false}
     catch{$k('#pkTd').textContent='Bu dosya bir Polaris taşıma dosyası değil.'}};
   if($k('#pkBos'))$k('#pkBos').onclick=async()=>{await apiJson(belgeYolu('meta/goc'),{method:'PUT',body:JSON.stringify({tarih:new Date().toISOString(),bos:true})});katmanKapat();baslat()};
   if($k('#pkVazgec'))$k('#pkVazgec').onclick=katmanKapat;
-  $k('#pkYukle').onclick=async()=>{if(!veri)return;$k('#pkYukle').disabled=true;const bar=$k('.pk-bar');bar.hidden=false;
+  $k('#pkYukle').onclick=async()=>{if(!veri)return;
+    if(!ilk&&!$k('#pkYukle').dataset.onay){const n=Object.values(veri).reduce((a,c)=>a+Object.keys(c).length,0);
+      $k('#pkTd').innerHTML='<b style="color:var(--bad)">Mevcut veriler silinecek.</b> Dosyadaki '+n+' belge, buradaki aynı adlı belgelerin (ör. kişiler, P&amp;L, görevler) yerine yazılır; geri alınamaz. Emin değilsen Vazgeç de ve önce alt bilgideki "Tüm verilerimin yedeğini indir" ile yedek al. Devam?';
+      $k('#pkYukle').dataset.onay='1';$k('#pkYukle').textContent='Evet, üzerine yaz';$k('#pkYukle').style.background='var(--bad)';$k('#pkYukle').style.borderColor='var(--bad)';return}
+    $k('#pkYukle').disabled=true;const bar=$k('.pk-bar');bar.hidden=false;
     const is=[];for(const [kol,belgeler] of Object.entries(veri))for(const [id,doc] of Object.entries(belgeler))is.push([kol,id,doc]);
     let i=0,hata=0;
     for(const [kol,id,doc] of is){let ok=false;for(let d=0;d<6&&!ok;d++){try{await apiJson(belgeYolu(kol+'/'+id),{method:'PUT',body:JSON.stringify(doc)});ok=true}catch{await bekle(700*(d+1))}}await bekle(60);
@@ -1829,11 +1934,10 @@ function renderGuide(){
 }
 function pickLine(){
   if(!D.loaded||!D.kisi.length)return '';
-  const picks=(S.week?.picks||[]).map(id=>K_BY[id]).filter(Boolean);
-  if(!picks.length)return `<div class="small" style="margin-top:8px">Bu haftanın 10 kişisi henüz seçilmedi. <button class="link" type="button" data-kpickgo="1">Şimdi seç</button></div>`;
-  const open=picks.filter(k=>!calledSince(k,WEEK_KEY));
-  if(!open.length)return '<p class="small" style="margin-top:8px;color:var(--ok);font-weight:600">Bu haftanın listesindeki herkesi aradın.</p>';
-  return `<ul class="mini"><li class="hint" style="border:0;flex-wrap:wrap">Sıradaki ${Math.min(5,open.length)} kişi · ${picks.length-open.length}/${picks.length} arandı<span class="spacer" style="flex:1"></span><button class="link small" type="button" data-pickshuf="1" title="Listeyi rastgele yenile">↻ Karıştır</button></li>${open.slice(0,5).map(k=>`<li><span class="dot" style="--c:${GR_C[k.g]||'var(--muted)'}"></span><span class="t">${k.t?`<a href="tel:${esc(String(k.t).replace(/[^\d+]/g,''))}">${esc(k.a)}</a>`:esc(k.a)}<span class="sub">${esc(roleText(k))}${k.t?' · '+esc(k.t):''}</span></span><span class="acts"><button class="link small" type="button" data-kopen="${esc(k.i)}" data-log="1">Görüştüm</button><button class="link small" type="button" data-pickout="${esc(k.i)}" style="color:var(--muted)" title="Bu hafta listeden çıkar, yerine yenisi gelsin">Çıkar</button></span></li>`).join('')}</ul>`;
+  pickFill();
+  const open=pickOpen(),dn=Math.min(10,pickDone().length);
+  if(!open.length)return dn>=10?'<p class="small" style="margin-top:8px;color:var(--ok);font-weight:600">Bu haftanın 10 araması tamam.</p>':`<div class="small" style="margin-top:8px">${PREV_PICKS===null?'Haftanın listesi hazırlanıyor…':'Kurala uyan aranacak kişi kalmadı. <button class="link" type="button" data-kpickgo="1">Kişiler\'de aç</button>'}</div>`;
+  return `<ul class="mini"><li class="hint" style="border:0;flex-wrap:wrap">Sıradaki ${Math.min(5,open.length)} kişi · <b>${dn} / 10 tamam</b><span class="spacer" style="flex:1"></span><button class="link small" type="button" data-pickshuf="1" title="Kurala uyan başka kişiler getir">↻ Karıştır</button></li>${open.slice(0,5).map(k=>{const l=lastContact(k);return `<li><span class="dot" style="--c:${GR_C[k.g]||'var(--muted)'}"></span><span class="t">${k.t?`<a href="tel:${esc(String(k.t).replace(/[^\d+]/g,''))}">${esc(k.a)}</a>`:esc(k.a)}<span class="sub">${esc(roleText(k))}${k.t?' · '+esc(k.t):''} · ${l?'son iletişim '+esc(fmtD(l)):'iletişim kaydı yok'}</span></span><span class="acts"><button class="link small" type="button" data-pickcall="${esc(k.i)}">Arandı</button><button class="link small" type="button" data-kopen="${esc(k.i)}" data-log="1">Not ekle</button><button class="link small" type="button" data-pickout="${esc(k.i)}" style="color:var(--muted)" title="Bu hafta listeden çıkar, yerine yenisi gelsin">Çıkar</button></span></li>`}).join('')}</ul>`;
 }
 const REF_SH={};
 const REF_LBL={'banka|sigorta':'bankacı ve sigortacılar','muhasebe|smmm|mali|avukat|hukuk|banka':'muhasebeci, avukat ve bankacılar'};
@@ -2018,7 +2122,7 @@ function refWhy(k,re){
 const refTxt=k=>normTR([k.a,k.u,k.n,k.nn,k.uz].join(' '));
 const refEff=k=>{const l=lastContact(k)||'';return k.rs&&k.rs>l?k.rs:l};
 function refDue(pref){const lim=addDays(TODAY,-(+A.refGun||30));const re=refPrefRe(pref);
-  const L=D.kisi.filter(k=>!k.rx&&((k.r||[]).includes('isortagi')||(re&&!(k.r||[]).some(r=>r!=='isortagi')&&re.test(refTxt(k))))).filter(k=>{const l=lastContact(k);return !l||l<lim});
+  const L=D.kisi.filter(k=>!k.rx&&!k.nc&&((k.r||[]).includes('isortagi')||(re&&!(k.r||[]).some(r=>r!=='isortagi')&&re.test(refTxt(k))))).filter(k=>{const l=lastContact(k);return !l||l<lim});
   const m=re?new Set(L.filter(k=>re.test(refTxt(k))).map(k=>k.i)):new Set();
   return L.sort((a,b)=>(m.has(b.i)-m.has(a.i))||refEff(a).localeCompare(refEff(b)))}
 function refSkip(id){const k=K_BY[id];if(!k)return;k.rs=TODAY;saveK(k);Object.keys(REF_SH).forEach(x=>{REF_SH[x]=REF_SH[x].filter(i=>i!==id).concat(id)});renderToday();if(!$('#tab-kisiler').hidden)renderKisiler();toast(k.a+' listenin sonuna alındı')}
@@ -2089,42 +2193,83 @@ function renderBulk(){
 }
 function bulkApply(fn){const ch=new Set();K_SEL.forEach(id=>{const k=K_BY[id];if(k){fn(k);ch.add(k._c)}});ch.forEach(markChunk);renderKisiler()}
 function renderPicks(){
-  const picks=(S.week?.picks||[]).map(id=>K_BY[id]).filter(Boolean);
-  const pb=$('#kPickBtn');if(pb)pb.textContent=picks.length?'↻ Karıştır':'10 kişi öner';
-  const pn=$('#kPickN');if(pn){const dn=picks.filter(k=>calledSince(k,WEEK_KEY)).length;pn.textContent=picks.length?dn+'/'+picks.length+' arandı':'seçilmedi';pn.className='tag '+(picks.length&&dn===picks.length?'ok':'')}
-  $('#kPicks').innerHTML=picks.length?picks.map(k=>{const ok=calledSince(k,WEEK_KEY);return `<li class="${ok?'ok':''}"><span class="nm">${k.g?`<span class="dot" style="--c:${GR_C[k.g]}"></span> `:''}${esc(k.a)} <span class="hint">${esc(roleText(k))}</span></span><span class="acts"><button class="link small" type="button" data-kopen="${esc(k.i)}" ${ok?'':'data-log="1"'}>${ok?'Arandı':'Görüştüm'}</button>${ok?'':`<button class="link small" type="button" data-pickout="${esc(k.i)}" style="color:var(--muted)" title="Bu hafta listeden çıkar, yerine yenisi gelsin">Çıkar</button>`}</span></li>`}).join(''):'<li class="hint">Henüz seçilmedi. "10 kişi öner"e bas ya da listeden seçip "Bu haftaya ekle" de.</li>';
+  pickFill();
+  const open=pickOpen(),dn=Math.min(10,pickDone().length);
+  const pn=$('#kPickN');if(pn){pn.textContent=dn+' / 10 tamam';pn.className='tag '+(dn>=10?'ok':dn?'':'warn')}
+  const bar=$('#kPickBar');if(bar)bar.style.width=(dn*10)+'%';
+  const rs=$('#kPickRol');if(rs&&!rs.dataset.dolu){rs.innerHTML='<option value="">Bütün roller</option>'+ROLES.filter(r=>r[0]!=='emlakci').map(r=>`<option value="${r[0]}">${esc(r[1])}</option>`).join('');rs.dataset.dolu='1'}
+  if(rs)rs.value=pickF().rol||'';
+  const uz=$('#kPickUz');if(uz&&document.activeElement!==uz)uz.value=pickF().uz||'';
+  const ul=$('#kPickUzL');if(ul&&!ul.dataset.dolu&&D.loaded){ul.innerHTML=[...new Set(D.kisi.map(k=>String(k.uz||'').trim()).filter(Boolean))].slice(0,200).map(x=>`<option value="${esc(x)}">`).join('');ul.dataset.dolu='1'}
+  const fx=(pickF().rol||pickF().uz)?' Süzgeç açık.':'';
+  $('#kPicks').innerHTML=open.length?open.map(k=>{const l=lastContact(k);const tel=String(k.t||'');const wa=waNum(tel);
+    return `<li><span class="nm"><button class="link" type="button" data-kopen="${esc(k.i)}" style="text-align:left;font-weight:700">${esc(k.a)}</button> <span class="hint">${esc(roleText(k))}</span><span class="sub">${l?'Son iletişim: '+esc(fmtD(l)):'Hiç iletişim kaydı yok'+(isoOk(k.ek)?' · kayıt '+esc(fmtD(k.ek)):'')}</span></span><span class="acts"><a href="tel:${esc(tel.replace(/[^\d+]/g,''))}">Ara · ${esc(tel)}</a>${wa?`<a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`:''}<button class="link small" type="button" data-pickout="${esc(k.i)}" style="color:var(--muted)" title="Bu hafta listeden çıkar, yerine yenisi gelsin">Çıkar</button></span><span class="wnote"><input type="text" data-pnote="${esc(k.i)}" placeholder="Kısa not (ne konuştunuz?)" aria-label="${esc(k.a)} için not" maxlength="300"><button class="btn sm" type="button" data-pickcall="${esc(k.i)}">Arandı</button></span></li>`}).join('')
+    :`<li class="hint">${!D.loaded||PREV_PICKS===null?'Kişiler yükleniyor…':dn>=10?'Bu haftanın 10 araması tamam.':'Kurala uyan aranacak kişi kalmadı.'+fx}</li>`;
 }
 function renderRefs(){
   const all=refDue(),due=all.slice(0,6);
   const rn=$('#kRefN');if(rn){rn.textContent=all.length+' kişi';rn.className='tag '+(all.length?'warn':'ok')}
   $('#kRefs').innerHTML=due.length?due.map(k=>`<li><span class="nm"><button class="link" type="button" data-kopen="${esc(k.i)}" style="text-align:left">${esc(k.a)}</button> <span class="hint">${esc(refWhy(k,null))} · ${lastContact(k)?fmtD(lastContact(k)):'görüşme kaydı yok'}</span></span><span class="acts"><button class="link small" type="button" data-refvisit="${esc(k.i)}">Ziyaret ettim</button><button class="link small" type="button" data-refskip="${esc(k.i)}" style="color:var(--muted)">Sona al</button><button class="link small" type="button" data-refhide="${esc(k.i)}" style="color:var(--bad)" title="Bu kişiyi referans listesinde bir daha gösterme">Gösterme</button></span></li>`).join(''):'<li class="hint">Ziyaret zamanı gelen referans yok.</li>';
 }
-/* Haftanın 10 kişisi.
-   Adaylar: telefonu var, emlakçı değil, son 7 günde aranmamış, rolü olan ya da Excel listesinden gelen; "Önerme" işaretliler ve bu hafta çıkarılanlar hariç.
-   Sıra: önce grup (sıcak → ılık → soğuk → uyuyan), sonra rol (yatırımcı, satıcı, kiraya veren önde). Aynı öncelikteki kişiler her seferinde rastgele dizilir. */
+/* Haftanın 10 kişisi (v12).
+   Veri: Polaris'in kendi kişi kaydı (kisi). "Arandı" ve not kişinin görüşme geçmişine (lg) yazılır; Anahtar CRM'e yazılmaz (Polaris oradan salt okur).
+   Aday: telefonu var, "Aranmayacak (KVKK)" ve "Haftalık aramalarda gösterme" işaretsiz, emlakçı değil, rolü olan ya da Excel'den gelen,
+   son 14 günde aranmamış, geçen haftanın listesinde yok, bu hafta çıkarılmamış/karıştırılmamış; isteğe bağlı rol ve uzmanlık süzgeci.
+   Sıra: son iletişim tarihi (yoksa kayıt tarihi) en eski olan önde. Liste haftalık belgede (weeks/<pazartesi>) durur, hafta boyunca sabit.
+   Açık kişi 10'un altına inerse (Arandı, Çıkar) sıradaki kişi eklenir. "Karıştır": açık kişileri bu hafta için kenara koyar,
+   en eski 60 aday arasından rastgele doldurur. */
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let PREV_PICKS=null;
+const pickF=()=>A.pickF||{};
+const pickKey=k=>lastContact(k)||(isoOk(k.ek)?k.ek:'')||'';
+function pickOk(k){const f=pickF();
+  if(f.rol&&!(k.r||[]).includes(f.rol))return false;
+  if(f.uz&&!normTR([k.uz,k.u,...(Array.isArray(anOf(k)?.uz)?anOf(k).uz:[])].filter(Boolean).join(' ')).includes(normTR(f.uz)))return false;
+  return true}
 function pickPool(excl){
-  const out=new Set(S.week?.out||[]);const since=addDays(TODAY,-7);
-  return D.kisi.filter(k=>k.t&&!k.px&&!out.has(k.i)&&!(excl&&excl.has(k.i))&&roleW(k)<5&&!calledSince(k,since)&&((k.r||[]).length||(k.k||[]).includes('excel')));
+  const w=S.week||{};const no=new Set([...(w.picks||[]),...(w.out||[]),...(w.sh||[]),...(PREV_PICKS||[]),...(excl||[])]);const since=addDays(TODAY,-14);
+  return D.kisi.filter(k=>k.t&&!k.px&&!k.nc&&!no.has(k.i)&&roleW(k)<5&&!calledSince(k,since)&&((k.r||[]).length||(k.k||[]).includes('excel'))&&pickOk(k))
+    .sort((a,b)=>pickKey(a).localeCompare(pickKey(b)));
 }
-function pickBest(n,excl){
-  const by={};pickPool(excl).forEach(k=>{(by[rank(k)]=by[rank(k)]||[]).push(k)});
-  return Object.keys(by).map(Number).sort((a,b)=>a-b).flatMap(r=>shuf(by[r])).slice(0,n);
+function pickBest(n,excl,rastgele){const P=pickPool(excl);return (rastgele?shuf(P.slice(0,Math.max(60,n))):P).slice(0,n)}
+const pickAll=()=>(S.week?.picks||[]).map(id=>K_BY[id]).filter(Boolean);
+const pickDone=()=>pickAll().filter(k=>calledSince(k,WEEK_KEY));
+const pickOpen=()=>{const out=new Set(S.week?.out||[]);return pickAll().filter(k=>!calledSince(k,WEEK_KEY)&&!out.has(k.i)&&!k.nc&&!k.px)};
+/* Açık kişiyi 10'a tamamlar; değişiklik olursa kaydeder. Render sırasında çağrılır (idempotent). */
+function pickFill(rastgele){
+  if(!D.loaded||PREV_PICKS===null||!D.kisi.length)return false;
+  const need=10-pickOpen().length;if(need<=0)return false;
+  const add=pickBest(need,null,rastgele);if(!add.length)return false;
+  S.week={...(S.week||{week:WEEK_KEY,answers:{}})};S.week.picks=[...(S.week.picks||[]),...add.map(k=>k.i)];
+  saveDoc('weeks',WEEK_KEY,S.week);return true;
 }
 function pickTen(){
-  const cur=(S.week?.picks||[]).map(id=>K_BY[id]).filter(Boolean);
-  const kept=cur.filter(k=>calledSince(k,WEEK_KEY));            /* bu hafta aranmışlar listede kalır */
-  const drop=new Set(cur.map(k=>k.i));                           /* eski liste yeniden gelmesin */
-  const fresh=pickBest(Math.max(0,10-kept.length),drop);
-  S.week={...(S.week||{week:WEEK_KEY,answers:{}}),picks:[...kept,...fresh].map(k=>k.i)};saveDoc('weeks',WEEK_KEY,S.week);renderKisiler();renderToday();
-  toast(cur.length?'Liste karıştırıldı: yeni kişiler geldi':'Bu haftanın 10 kişisi seçildi');
+  if(!D.loaded||PREV_PICKS===null){toast('Kişiler yükleniyor, birkaç saniye sonra tekrar dene');return}
+  const open=pickOpen();
+  S.week={...(S.week||{week:WEEK_KEY,answers:{}})};
+  if(open.length){const ids=new Set(open.map(k=>k.i));S.week.picks=(S.week.picks||[]).filter(i=>!ids.has(i));S.week.sh=[...new Set([...(S.week.sh||[]),...ids])]}
+  const ok=pickFill(true);if(!ok)saveDoc('weeks',WEEK_KEY,S.week);
+  renderKisiler();renderToday();
+  toast(open.length?(pickOpen().length?'Liste karıştırıldı: kurala uyan başka kişiler geldi':'Kurala uyan başka kişi kalmadı'):'Bu haftanın listesi hazır');
 }
 function pickOut(id){
   const k=K_BY[id];S.week={...(S.week||{week:WEEK_KEY,answers:{}})};
   S.week.picks=(S.week.picks||[]).filter(i=>i!==id);S.week.out=[...new Set([...(S.week.out||[]),id])];
-  const nx=pickBest(1,new Set(S.week.picks))[0];if(nx)S.week.picks.push(nx.i);
-  saveDoc('weeks',WEEK_KEY,S.week);renderKisiler();renderToday();
-  toast((k?k.a:'Kişi')+' bu haftanın listesinden çıkarıldı'+(nx?' · yerine '+nx.a+' geldi':''));
+  pickFill();saveDoc('weeks',WEEK_KEY,S.week);renderKisiler();renderToday();
+  toast((k?k.a:'Kişi')+' bu haftanın listesinden çıkarıldı');
+}
+/* "Arandı": görüşme geçmişine yazar (notla), olay günlüğüne düşer; kişi listeden çıkar, yerine sıradaki gelir. */
+function pickCalled(id){
+  const k=K_BY[id];if(!k)return;const inp=document.querySelector(`[data-pnote="${CSS.escape(id)}"]`);const not=(inp?.value||'').trim();
+  k.lg=[...(k.lg||[]),{t:TODAY,not:not||'Arandı (haftalık liste)'}];saveK(k);
+  olayYaz('gorusme',k.a,{n:not||'Arandı (haftalık liste)',k:roleText(k)||''});
+  pickFill();renderKisiler();renderToday();
+  const dn=Math.min(10,pickDone().length);toast(k.a+' arandı · '+dn+' / 10 tamam');
+}
+function pickFilterSet(f){
+  A.pickF={...pickF(),...f};if(!A.pickF.rol)delete A.pickF.rol;if(!A.pickF.uz)delete A.pickF.uz;saveDoc('ayar','genel',A);
+  const open=pickOpen();if(open.length){const ids=new Set(open.map(k=>k.i));S.week={...S.week};S.week.picks=(S.week.picks||[]).filter(i=>!ids.has(i))}
+  pickFill();saveDoc('weeks',WEEK_KEY,S.week);renderKisiler();renderToday();
 }
 let K_OPEN=null,K_LOGOPEN=false;const K_AI={};
 /* AI ile arama hazırlığı: kişinin rolü, grubu, notları ve son görüşmeleriyle kısa bir açılış cümlesi, 3 soru ve tek hedef üretir. Ad ve telefon gönderilmeden maskelenir. */
@@ -2151,7 +2296,7 @@ function openKisi(id,log){
   if(k.ol&&!k.es)h+=`<div class="past" style="background:var(--warn-soft)">Notion'da olası eşleşme: <b>${esc(k.ol.ad)}</b>${k.ol.tel?' · '+esc(k.ol.tel):''}. ${esc(k.ol.neden||'')} <div class="row" style="margin-top:6px"><button class="btn sm" type="button" data-kmatch="1">Aynı kişi</button><button class="btn ghost sm" type="button" data-kmatch="0">Değil</button></div></div>`;
   h+=`<h5>Grup</h5><div class="gseg" role="group" aria-label="Grup">${GR.map(g=>`<button type="button" style="--c:${g[2]}" data-kgrp="${g[0]}" aria-pressed="${k.g===g[0]}">${g[1]}</button>`).join('')}</div><p class="hint" style="margin-top:6px">${k.ga&&k.g?'Grup otomatik verildi. ':''}Öneri: ${GR_AD[sg]} (${esc(why)})</p>`;
   h+=`<h5>Roller</h5><div class="rolepick">${ROLES.map(r=>`<button type="button" style="--c:${r[2]}" data-krol="${r[0]}" aria-pressed="${(k.r||[]).includes(r[0])}">${r[1]}</button>`).join('')}</div>`;
-  h+=`<h5>Öneri listeleri</h5><div class="kact"><button type="button" data-ktog="px" aria-pressed="${!!k.px}">${k.px?'✓ Haftalık aramalarda gösterme':'Haftalık aramalarda gösterme'}</button><button type="button" data-ktog="rx" aria-pressed="${!!k.rx}">${k.rx?'✓ Referans listesinde gösterme':'Referans listesinde gösterme'}</button></div><p class="hint" style="margin-top:6px">İşaretlersen bu kişi "Bu hafta arayacağın 10 kişi" ya da "Ziyaret zamanı gelen referanslar" önerilerinde çıkmaz. Kişi silinmez; işareti kaldırınca geri gelir.</p>`;
+  h+=`<h5>Öneri listeleri</h5><div class="kact"><button type="button" data-ktog="px" aria-pressed="${!!k.px}">${k.px?'✓ Haftalık aramalarda gösterme':'Haftalık aramalarda gösterme'}</button><button type="button" data-ktog="rx" aria-pressed="${!!k.rx}">${k.rx?'✓ Referans listesinde gösterme':'Referans listesinde gösterme'}</button><button type="button" data-ktog="nc" aria-pressed="${!!k.nc}" style="${k.nc?'color:var(--bad)':''}">${k.nc?'✓ Aranmayacak (iletişim istemiyor · KVKK)':'Aranmayacak (iletişim istemiyor · KVKK)'}</button></div><p class="hint" style="margin-top:6px">İşaretlersen bu kişi "Bu hafta arayacağın 10 kişi" ya da "Ziyaret zamanı gelen referanslar" önerilerinde çıkmaz. "Aranmayacak" işaretli kişi hiçbir arama önerisine girmez (KVKK: iletişim istemediğini söyledi). Kişi silinmez; işareti kaldırınca geri gelir.</p>`;
   const fi=(id,l,v,ty,cl)=>`<label class="${cl||''}">${l}<input type="${ty||'text'}" id="ke-${id}" value="${esc(v||'')}"></label>`;
   h+=`<h5>Bilgiler</h5><div class="kedit">${fi('a','Ad soyad',k.a,'text','full')}${fi('t','Telefon',k.t,'tel')}${fi('t2','İkinci telefon',k.t2,'tel')}${fi('e','E-posta',k.e,'email')}${fi('u','Şirket / iş',k.u)}${fi('l','Konum',k.l)}${fi('uz','Uzmanlık',k.uz)}<label class="full">Not<textarea id="ke-n" rows="3">${esc(k.n||'')}</textarea></label></div><div class="row" style="margin-top:8px"><button class="btn sm" type="button" data-ksave="1">Bilgileri kaydet</button><span class="small muted" id="keState"></span></div>`;
   h+=rows.length?`<dl class="kv" style="margin-top:12px">${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`:'';
@@ -2359,17 +2504,23 @@ function plTable(items,{el,cur,showEmpty,id}){
     const tot=ratio?'':x.t!=null&&id!=='p26'?tl(x.t):tl(x.v.reduce((a,n)=>a+(+n||0),0));
     const cls=[x.type==='data'?((z++)%2?'zb':''):x.type,x.det?'det':'',x.grp?'grp':''].join(' ');
     h+=`<tr class="${cls}" ${x.grp?`data-plgrp="${id}${x.grp}"`:''}><td>${esc(x.k)}${x.del&&id==='p26'?`<button class="plbtn del" type="button" data-pldel="${x.key}" aria-label="${esc(x.k)} satırını sil" title="Satırı sil">−</button>`:''}${x.grp?`<span class="tgl">${OPEN[id+x.grp]?'▾ detayı gizle':'▸ detay'}</span>`:''}</td>${x.v.map((n,i)=>{const nk=plnKey(id,x.key,i);const nt=PLN.n[nk];
-      return `<td class="n ${+n<0?'neg':(x.type==='gm'&&+n>0?'pos':'')} ${i+1===cur?'cur':''} ${x.ed?'ed':''} ${x.auto?'auto':''} plnot ${nt?'plhas':''}" data-pln="${esc(nk)}" data-plad="${esc(x.k)}" data-play="${i}" ${x.ed?`data-pl="${x.key}:${i}"`:''} tabindex="0" role="button" aria-label="${esc(x.k)} ${TRM[i]}${nt?' · notu var':''}">${show(n)}</td>`}).join('')}<td class="n ${x.type==='gm'?(+String(tot).replace(/\./g,'')>0?'pos':'neg'):''}">${tot}</td></tr>`;
+      return `<td class="n ${+n<0?'neg':(x.type==='gm'&&+n>0?'pos':'')} ${i+1===cur?'cur':''} ${x.ed?'ed':''} ${x.auto?'auto':''} plnot ${nt?'plhas':''}" data-pln="${esc(nk)}" data-plad="${esc(x.k)}" data-play="${i}" ${x.ed?`data-pl="${x.key}:${i}"`:''} tabindex="0" role="button" aria-label="${esc(x.k)} ${TRM[i]}${nt?' · notu var':''}">${show(n)}</td>`}).join('')}<td class="n ${x.type==='gm'?(+String(tot).replace(/\./g,'')>0?'pos':'neg'):''}" ${id==='p26'?`data-plt="${x.key}"`:''}>${tot}</td></tr>`;
   });
   el.innerHTML=h+'</tbody>';
 }
 function renderPL(){
   if(!D.pl){$('#plTable').innerHTML=`<tbody><tr><td>${D.loaded?'P&L bulut kaydında. Bu görünümde okunamadı.':'Yükleniyor…'}</td></tr></tbody>`;return}
-  const {val}=plCompute();const mNow=NOW.getMonth()+1;const ytd=r=>val[r].slice(0,mNow).reduce((a,v)=>a+(+v||0),0);
+  const {val}=plCompute();const mNow=NOW.getMonth()+1;
+  plTiles(val,mNow);
+  plTable(plItems26(),{el:$('#plTable'),cur:mNow,showEmpty:$('#pEmpty').checked,id:'p26'});
+  gridRestore();
+  renderPlChart(val,mNow);
+  if(!$('#plViewGrafik').hidden)renderPlGrafik();
+}
+function plTiles(val,mNow){
+  const ytd=r=>val[r].slice(0,mNow).reduce((a,v)=>a+(+v||0),0);
   const gel=ytd(7),gid=ytd(73),net=ytd(75);
   $('#pTiles').innerHTML=`<div class="tile" style="--c:var(--ok)"><span>Brüt gelir · Ocak–${TR_M[mNow-1]}</span><b>${tl(gel)} TL</b></div><div class="tile" style="--c:var(--bad)"><span>Toplam gider</span><b class="neg">${tl(gid)} TL</b></div><div class="tile" style="--c:var(--brand)"><span>GMDA (gelir − gider)</span><b class="${net>=0?'pos':'neg'}">${tl(net)} TL</b></div><div class="tile" style="--c:var(--warn)"><span>Gelirden kalan oran</span><b>${gel?Math.round(net/gel*100):0}%</b></div>`;
-  plTable(plItems26(),{el:$('#plTable'),cur:mNow,showEmpty:$('#pEmpty').checked,id:'p26'});
-  renderPlChart(val,mNow);
 }
 /* Hücre notları — finansal veriye dokunmadan ayrı belgede: pl/notlar
    anahtar: <tablo>:<satır>:<ay> (ör. p26:12:9, a2025:40:3) */
@@ -2523,6 +2674,7 @@ function showTab(t){
 }
 const closeDrawer=()=>{$('#drawer').hidden=true;K_OPEN=null};
 document.addEventListener('click',async e=>{
+  const g26=e.target.closest('#plTable td[data-pln]');if(g26){gridClick(g26);return}
   const pl=e.target.closest('[data-pl]');if(pl){openPlCell(pl.dataset.pl,pl);return}
   const pln=e.target.closest('td[data-pln]');if(pln){openPlNot(pln);return}
   const grp=e.target.closest('[data-plgrp]');if(grp){const k=grp.dataset.plgrp;OPEN[k]=!OPEN[k];if(k.startsWith('p26'))renderPL();else renderArsiv();return}
@@ -2557,7 +2709,8 @@ document.addEventListener('click',async e=>{
   if(d.tf){TF=d.tf;renderTasks();return}
   if(d.kf){KF[d.kf]=KF[d.kf]===d.v?'':d.v;K_SHOW=60;renderKisiler();return}
   if(d.kopen){openKisi(d.kopen,d.log==='1');return}
-  if(d.kpickgo){showTab('kisiler');pickTen();return}
+  if(d.kpickgo){showTab('kisiler');const kd=$('#kDetPicks');if(kd)kd.open=true;return}
+  if(d.pickcall){pickCalled(d.pickcall);return}
   if(d.refvisit){refVisit(d.refvisit);toast('Ziyaret kaydedildi');return}
   if(d.refskip){refSkip(d.refskip);return}
   if(d.refhide){refHide(d.refhide);return}
@@ -2646,7 +2799,7 @@ $('#apptForm').addEventListener('submit',async e=>{e.preventDefault();const date
   const t={id:uid('g'),baslik:'Gösterim: '+kim,aciklama:'Müşteriye mülkü gezdir. Sonunda net bir sonraki adım al.',tarih:date,saat,sure:60,hat:30,oncelik:'yuksek',kat:'gosterim',durum:'acik',kaynak:'randevu',olusturma:TODAY};
   D.gorev.push(t);saveTask(t);if(date===TODAY){S.day.ci={...(S.day.ci||{}),gosterim:true};saveDay()}olayYaz('randevu','Gösterim randevusu: '+kim,{n:fmtDay(date)+' '+saat,r:t.id});$('#apptModal').hidden=true;refreshTaskViews();toast('Randevu eklendi');if($('#ap-cal').checked)await taskToCal(t)});
 $('#drawer').addEventListener('click',e=>{if(e.target.id==='drawer')closeDrawer()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();$$('.modal').forEach(m=>m.hidden=true)}if(e.key==='Enter'&&e.target.dataset?.pl)openPlCell(e.target.dataset.pl,e.target);else if(e.key==='Enter'&&e.target.dataset?.pln)openPlNot(e.target)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();$$('.modal').forEach(m=>m.hidden=true)}if(e.target.closest?.('#plTable'))return;if(e.key==='Enter'&&e.target.dataset?.pl)openPlCell(e.target.dataset.pl,e.target);else if(e.key==='Enter'&&e.target.dataset?.pln)openPlNot(e.target)});
 let qi=Math.floor((NOW-new Date(NOW.getFullYear(),0,0))/864e5)%QUOTES.length;
 const renderQuote=()=>{$('#quoteText').textContent=QUOTES[qi][0];$('#quoteSrc').textContent=QUOTES[qi][1]};
 
@@ -3663,6 +3816,412 @@ setInterval(()=>{renderGuide();renderHero()},60000);
 })();
 (async()=>{try{if(window.claude?.use){DL=await window.claude.use('downloads')}}catch{}if(!DL){$('#backupBtn').hidden=true;$('#iCsv').hidden=true;$('#pCsv').hidden=true}})();
 (async()=>{try{if(window.claude?.use){SAMPLE=await window.claude.use('sample');MCP=await window.claude.use('mcp')}}catch{}if(!SAMPLE)$('#askState').textContent='Mentor şu an kapalı'})();
+/* =========================================================
+   v12 · 2 Aralık 2026 — P&L: Excel gibi tablo, yazı boyutu, tam ekran, .xlsx, grafikler, AI yorumu
+   ========================================================= */
+/* ---- Sayı okuma (Türkçe): "4.500", "4500,50", "1.250.000 ₺", "-300" ---- */
+function parseTR(t){
+  let s=String(t??'').replace(/[₺\s]|TL/gi,'').replace(/[−–]/g,'-');if(s==='')return null;
+  if(/^[-+]?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'').replace(',','.');
+  else if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');
+  if(!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s))return undefined;
+  return Math.round(parseFloat(s)*100)/100;
+}
+const sayiTR=n=>n==null?'':String(Math.round(n*100)/100).replace('.',',');
+
+/* ---- Yazı boyutu: 5 kademe, tarayıcıda hatırlanır, yalnız tabloları etkiler ---- */
+const TFS=[[11,3,6],[12,4,7],[14,7,9],[16,9,11],[18,11,12]];
+let TFI=(()=>{try{const v=localStorage.getItem('polaris.tablo.yazi');return v!==null&&+v>=0&&+v<=4?+v:2}catch{return 2}})();
+function tfsApply(){const [f,py,px]=TFS[TFI];const r=document.documentElement.style;r.setProperty('--tfs',f+'px');r.setProperty('--tpy',py+'px');r.setProperty('--tpx',px+'px');
+  $$('[data-tfsn]').forEach(x=>x.textContent=f+' px');$$('[data-tfs="-1"]').forEach(b=>b.disabled=TFI===0);$$('[data-tfs="1"]').forEach(b=>b.disabled=TFI===TFS.length-1)}
+function tfsStep(d){TFI=Math.max(0,Math.min(TFS.length-1,TFI+d));try{localStorage.setItem('polaris.tablo.yazi',String(TFI))}catch{}tfsApply()}
+tfsApply();
+
+/* ---- Tam ekran: Fullscreen API + uygulama içi tam pencere (API yoksa yalnız bu) ---- */
+let FS=null;
+async function fsOn(id){
+  const el=$('#'+id);if(!el)return;if(FS)fsOff();FS=id;el.classList.add('infull');document.body.classList.add('fs-on');
+  $$(`[data-tfull="${id}"]`).forEach(b=>{b.textContent='Tam ekrandan çık';b.setAttribute('aria-pressed','true')});
+  try{if(document.documentElement.requestFullscreen&&!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'})}catch{}
+  const t=el.querySelector('td.plsel')||el.querySelector('.tbox');t&&t.focus&&t.focus({preventScroll:true});
+}
+function fsOff(){
+  if(!FS)return;const el=$('#'+FS);$$(`[data-tfull="${FS}"]`).forEach(b=>{b.textContent='Tam ekran';b.setAttribute('aria-pressed','false')});FS=null;
+  el&&el.classList.remove('infull');document.body.classList.remove('fs-on');
+  if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&FS)fsOff()});
+{const _st=showTab;showTab=function(){if(FS)fsOff();return _st.apply(this,arguments)}}
+
+/* ---- P&L tablosu Excel gibi: seçim, yazma, ok/Enter/Tab, kopyala-yapıştır ---- */
+let GSEL=null,GED=null,LAST_PT='mouse';
+document.addEventListener('pointerdown',e=>{LAST_PT=e.pointerType||'mouse'},true);
+const gTd=key=>key?document.querySelector('#plTable td[data-pln="'+CSS.escape(key)+'"]'):null;
+const gRows=()=>$$('#plTable tbody tr').filter(tr=>tr.querySelector('td[data-pln]'));
+const modalAcik=()=>$$('.modal').some(m=>!m.hidden)||!$('#drawer').hidden;
+function gInfo(){const el=$('#plSelInfo');if(!el)return;const td=gTd(GSEL);
+  el.textContent=td?(td.dataset.plad||'')+' · '+(TR_M[+td.dataset.play]||'')+(td.dataset.pl?'':' · formül, yalnız not'):''}
+function gSelect(td,focus=true){
+  $$('#plTable td.plsel').forEach(x=>x.classList.remove('plsel'));
+  if(!td){GSEL=null;gInfo();return}
+  GSEL=td.dataset.pln;td.classList.add('plsel');
+  if(focus){td.focus({preventScroll:true});gScrollInto(td)}
+  gInfo();
+}
+function gScrollInto(td){
+  const box=td.closest('.tbox');if(!box)return;const t=box.querySelector('table');
+  const fc=t.querySelector('thead th'),lc=t.querySelector('thead th:last-child');
+  const b=box.getBoundingClientRect(),r=td.getBoundingClientRect();
+  const L=b.left+(fc?fc.offsetWidth:0),R=b.right-(lc?lc.offsetWidth:0),T=b.top+(fc?fc.offsetHeight:40),B=b.bottom-14;
+  if(r.left<L)box.scrollLeft-=L-r.left+2;else if(r.right>R)box.scrollLeft+=r.right-R+2;
+  if(r.top<T)box.scrollTop-=T-r.top+2;else if(r.bottom>B)box.scrollTop+=r.bottom-B+2;
+  const r2=td.getBoundingClientRect();if(r2.top<0||r2.bottom>innerHeight)td.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function gridRestore(){const td=gTd(GSEL);if(!td){if(GSEL)gSelect(null);return}td.classList.add('plsel');if(document.activeElement===document.body)td.focus({preventScroll:true});gInfo()}
+function gMove(dr,dc,wrap){
+  const td=gTd(GSEL);if(!td)return null;const rows=gRows();let ri=rows.indexOf(td.closest('tr'));let c=+td.dataset.play+dc;
+  if(wrap&&c>11&&ri<rows.length-1){c=0;ri++}else if(wrap&&c<0&&ri>0){c=11;ri--}
+  c=Math.max(0,Math.min(11,c));ri=Math.max(0,Math.min(rows.length-1,ri+dr));
+  const nt=rows[ri].querySelector(`td[data-play="${c}"]`);if(nt)gSelect(nt);return nt;
+}
+function gNot(td){td=td||gTd(GSEL);if(!td){toast('Önce bir hücre seç');return}if(GED)gCommit();if(td.dataset.pl)openPlCell(td.dataset.pl,td);else openPlNot(td)}
+function gridClick(td){
+  const key=td.dataset.pln;if(GED&&GED.td===td)return;if(GED){gCommit();td=gTd(key);if(!td)return}
+  const same=GSEL===key;const touch=LAST_PT==='touch'||LAST_PT==='pen';
+  gSelect(td,!touch);
+  if(td.dataset.pl){if(touch||same)gEdit(td,null)}
+  else if(touch||same)openPlNot(td);
+}
+document.addEventListener('dblclick',e=>{const td=e.target.closest?.('#plTable td[data-pln]');if(!td)return;e.preventDefault();if(GED)gCancel();gSelect(td);gNot(td)});
+function gEdit(td,ch){
+  if(!td)return;if(!td.dataset.pl){toast('Bu hücre formülle hesaplanıyor. Not için Shift+F2 ya da "Not".');return}
+  if(GED)gCommit();
+  const [r,m]=td.dataset.pl.split(':').map(Number);const row=D.pl.satirlar.find(x=>x.r===r);if(!row)return;
+  if(GSEL!==td.dataset.pln)gSelect(td,false);
+  const v=row.v?.[m];const inp=document.createElement('input');
+  inp.type='text';inp.className='plin';inp.setAttribute('inputmode','decimal');inp.setAttribute('enterkeyhint','next');inp.autocomplete='off';inp.spellcheck=false;
+  inp.setAttribute('aria-label',(td.dataset.plad||'')+' '+(TR_M[m]||'')+' tutarı');
+  inp.value=ch!=null?ch:(v==null?'':sayiTR(Math.abs(v)));
+  td.appendChild(inp);GED={td,inp,r,m,yaz:ch!=null};
+  inp.focus({preventScroll:true});if(ch==null)inp.select();else inp.setSelectionRange(inp.value.length,inp.value.length);
+  inp.addEventListener('keydown',gEdKey);
+  inp.addEventListener('blur',()=>{if(GED&&GED.inp===inp)gCommit()});
+}
+function gEdKey(e){
+  e.stopPropagation();const k=e.key;const touch=LAST_PT==='touch'||LAST_PT==='pen';
+  const go=(dr,dc,wrap)=>{e.preventDefault();gCommit();const nt=gMove(dr,dc,wrap);if(nt&&touch&&nt.dataset.pl)gEdit(nt,null)};
+  if(k==='Enter')go(e.shiftKey?-1:1,0);
+  else if(k==='Tab')go(0,e.shiftKey?-1:1,true);
+  else if(k==='Escape'){e.preventDefault();gCancel()}
+  else if(GED&&GED.yaz&&(k==='ArrowDown'||k==='ArrowUp'))go(k==='ArrowDown'?1:-1,0);
+  else if(GED&&GED.yaz&&(k==='ArrowLeft'||k==='ArrowRight'))go(0,k==='ArrowRight'?1:-1);
+}
+function gCancel(){const g=GED;if(!g)return;GED=null;g.inp.remove();const td=gTd(GSEL);td&&td.focus({preventScroll:true})}
+function plDeger(row,n){return n==null?null:(plGider(row)?-Math.abs(n):Math.abs(n))}
+function gCommit(){
+  const g=GED;if(!g)return;GED=null;const t=g.inp.value;g.inp.remove();
+  const row=D.pl.satirlar.find(x=>x.r===g.r);if(!row)return;
+  const n=parseTR(t);if(n===undefined){toast('Sayı anlaşılamadı: "'+t+'" — değişiklik kaydedilmedi');return}
+  const nv=plDeger(row,n);const old=row.v?.[g.m]??null;
+  if(document.activeElement===document.body){const td=gTd(GSEL);td&&td.focus({preventScroll:true})}
+  if((old==null&&nv==null)||(old!=null&&nv!=null&&+old===nv))return;
+  row.v=row.v||Array(12).fill(null);row.v[g.m]=nv;saveDoc('pl','2026',D.pl);plSoft();
+}
+function gSet(td,n){
+  if(!td?.dataset.pl)return;const [r,m]=td.dataset.pl.split(':').map(Number);const row=D.pl.satirlar.find(x=>x.r===r);if(!row)return;
+  row.v=row.v||Array(12).fill(null);row.v[m]=plDeger(row,n);saveDoc('pl','2026',D.pl);plSoft();
+}
+/* Tabloyu yeniden kurmadan rakamları, toplamları, kutuları ve grafiği tazeler (seçim ve odak bozulmasın) */
+function plSoft(){
+  if(!D.pl)return;const {val}=plCompute();const mNow=NOW.getMonth()+1;
+  plItems26().forEach(x=>{if(x.type==='sec')return;const ratio=x.type==='ratio';
+    x.v.forEach((n,i)=>{const td=gTd(plnKey('p26',x.key,i));if(!td||(GED&&GED.td===td))return;
+      td.textContent=ratio?(n==null?'':Math.round(n*100)+'%'):(n==null?'':tl(n));td.classList.toggle('neg',+n<0);td.classList.toggle('pos',x.type==='gm'&&+n>0)});
+    const tt=$(`#plTable td[data-plt="${x.key}"]`);if(tt&&!ratio){const s=x.v.reduce((a,n)=>a+(+n||0),0);tt.textContent=tl(s);if(x.type==='gm'){tt.classList.toggle('pos',s>0);tt.classList.toggle('neg',s<=0)}}
+  });
+  plTiles(val,mNow);renderPlChart(val,mNow);if(!$('#plViewGrafik').hidden)renderPlGrafik();
+}
+const gAktif=()=>GSEL&&!GED&&!$('#tab-pl').hidden&&!modalAcik()&&(document.activeElement===document.body||!!document.activeElement?.closest?.('#plTable'));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&FS&&!GED&&!modalAcik()){e.preventDefault();fsOff();return}
+  if(!gAktif())return;if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const td=gTd(GSEL);if(!td)return;const k=e.key;
+  const mv=(dr,dc,w)=>{e.preventDefault();gMove(dr,dc,w)};
+  if(k==='ArrowDown'||(k==='Enter'&&!e.shiftKey))mv(1,0);
+  else if(k==='ArrowUp'||(k==='Enter'&&e.shiftKey))mv(-1,0);
+  else if(k==='ArrowRight')mv(0,1);else if(k==='ArrowLeft')mv(0,-1);
+  else if(k==='Tab')mv(0,e.shiftKey?-1:1,true);
+  else if(k==='F2'){e.preventDefault();e.shiftKey?gNot(td):gEdit(td,null)}
+  else if(k==='Delete'){e.preventDefault();if(td.dataset.pl)gSet(td,null)}
+  else if(k==='Backspace'){e.preventDefault();gEdit(td,'')}
+  else if(k.length===1&&/[\d.,+\-]/.test(k)){e.preventDefault();gEdit(td,k)}
+},true);
+document.addEventListener('copy',e=>{
+  if(!gAktif())return;const td=gTd(GSEL);if(!td)return;
+  const [,r,m]=td.dataset.pln.split(':');const v=plCompute().val[r]?.[+m];
+  const txt=v==null?'':(+r>=81&&+r<=88?Math.round(v*100)+'%':sayiTR(v));
+  e.clipboardData.setData('text/plain',txt);e.preventDefault();toast('Kopyalandı: '+(txt||'boş'));
+});
+document.addEventListener('paste',e=>{
+  if(!gAktif())return;const txt=e.clipboardData?.getData('text/plain');if(txt==null)return;e.preventDefault();gPaste(txt);
+});
+function gPaste(txt){
+  const lines=String(txt).replace(/\r/g,'').split('\n');while(lines.length&&lines[lines.length-1]==='')lines.pop();if(!lines.length)return;
+  const td=gTd(GSEL);if(!td)return;const rows=gRows();const ri=rows.indexOf(td.closest('tr'));const c0=+td.dataset.play;
+  let n=0,skip=0,bad=0,out=0;
+  lines.forEach((ln,i)=>{const tr=rows[ri+i];const cells=ln.split('\t');if(!tr){out+=cells.filter(c=>c.trim()).length;return}
+    cells.forEach((c,j)=>{const m=c0+j;if(m>11){if(c.trim())out++;return}const t=tr.querySelector(`td[data-play="${m}"]`);if(!t)return;
+      if(!t.dataset.pl){if(c.trim())skip++;return}
+      const v=parseTR(c);if(v===undefined){bad++;return}
+      const [r]=t.dataset.pl.split(':').map(Number);const row=D.pl.satirlar.find(x=>x.r===r);if(!row)return;
+      row.v=row.v||Array(12).fill(null);row.v[m]=plDeger(row,v);n++})});
+  if(n){saveDoc('pl','2026',D.pl);plSoft()}
+  toast(n?n+' hücre yapıştırıldı'+(skip?' · '+skip+' formül hücresi atlandı':'')+(bad?' · '+bad+' değer sayı değil':'')+(out?' · '+out+' değer tablonun dışına taştı':''):'Yapıştırılacak sayı bulunamadı');
+}
+
+/* ---- Excel (.xlsx) — bağımlılıksız: düz XML + sıkıştırmasız zip ---- */
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC_T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zipYaz(dosyalar){
+  const te=new TextEncoder();const parcalar=[],merkez=[];let ofs=0;
+  const u16=v=>[v&255,(v>>>8)&255],u32=v=>[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];
+  const d=new Date();const zt=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),zd=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+  for(const [ad,icerik] of dosyalar){const a=te.encode(ad),v=te.encode(icerik),c=crc32(v);
+    const yerel=[...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(zt),...u16(zd),...u32(c),...u32(v.length),...u32(v.length),...u16(a.length),...u16(0)];
+    parcalar.push(new Uint8Array(yerel),a,v);
+    merkez.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(zt),...u16(zd),...u32(c),...u32(v.length),...u32(v.length),...u16(a.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(ofs)]),a);
+    ofs+=yerel.length+a.length+v.length}
+  const mBoy=merkez.reduce((s,x)=>s+x.length,0);
+  const son=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(dosyalar.length),...u16(dosyalar.length),...u32(mBoy),...u32(ofs),...u16(0)]);
+  return new Blob([...parcalar,...merkez,son],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const xk=s=>String(s??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const xCol=i=>{let n=i+1,s='';while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
+/* Stil sırası: 0 normal · 1 başlık · 2 TL · 3 TL ara toplam · 4 TL sonuç · 5 metin ara toplam · 6 bölüm başlığı · 7 yüzde · 8 metin sonuç · 9 kalem adı · 10 başlık sola · 11 açıklama · 12 yüzde kalın */
+const XL_STIL=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0\\ &quot;₺&quot;;[Red]\\-#,##0\\ &quot;₺&quot;"/><numFmt numFmtId="165" formatCode="0%;[Red]\\-0%"/></numFmts>
+<fonts count="5"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><i/><sz val="10"/><color rgb="FF5A6478"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="10"/><color rgb="FF1E3FB8"/><name val="Calibri"/><family val="2"/></font></fonts>
+<fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF131A2A"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEEF1F7"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE7EDFF"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE3F5EA"/><bgColor indexed="64"/></patternFill></fill></fills>
+<borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FFE1E6EF"/></bottom><diagonal/></border><border><left/><right/><top style="double"><color rgb="FF131A2A"/></top><bottom/><diagonal/></border></borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="13">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>
+<xf numFmtId="164" fontId="2" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>
+<xf numFmtId="164" fontId="2" fillId="5" borderId="2" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>
+<xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>
+<xf numFmtId="0" fontId="4" fillId="4" borderId="0" xfId="0" applyFont="1" applyFill="1"/>
+<xf numFmtId="165" fontId="3" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1"/>
+<xf numFmtId="0" fontId="2" fillId="5" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>
+<xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1"/>
+<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+<xf numFmtId="165" fontId="2" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1"/>
+</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+const xc={
+  t:(ref,v,st)=>`<c r="${ref}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${xk(v)}</t></is></c>`,
+  n:(ref,v,st)=>v==null||!isFinite(v)?`<c r="${ref}" s="${st}"/>`:`<c r="${ref}" s="${st}"><v>${+v}</v></c>`,
+  f:(ref,f,v,st)=>`<c r="${ref}" s="${st}"><f>${xk(f)}</f>${v==null||!isFinite(v)?'':`<v>${+v}</v>`}</c>`,
+};
+function xSayfa(satirlar,{genislik,donukSutun=1,donukSatir=1}){
+  const cols=genislik.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('');
+  const tl=xCol(donukSutun)+(donukSatir+1);
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" showGridLines="1"><pane xSplit="${donukSutun}" ySplit="${donukSatir}" topLeftCell="${tl}" activePane="bottomRight" state="frozen"/><selection pane="topRight"/><selection pane="bottomLeft"/><selection pane="bottomRight" activeCell="${tl}" sqref="${tl}"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>${cols}</cols><sheetData>${satirlar.map((h,i)=>`<row r="${i+1}">${h}</row>`).join('')}</sheetData><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape"/></worksheet>`;
+}
+/* Ardışık satırları aralığa çevirir: [5,6,7,9] → "B5:B7,B9" */
+const xAralik=(c,xs)=>{xs=[...new Set(xs)].sort((a,b)=>a-b);const out=[];for(let i=0;i<xs.length;){let j=i;while(j+1<xs.length&&xs[j+1]===xs[j]+1)j++;out.push(j>i?`${c}${xs[i]}:${c}${xs[j]}`:`${c}${xs[i]}`);i=j+1}return out.join(',')};
+const plAdNorm=k=>normTR(k).replace(/[^a-z0-9]/g,'');
+function plXlsx(){
+  if(!D.pl){toast('P&L henüz yüklenmedi');return}
+  const {val,rows}=plCompute();const items=plItems26();
+  const X={};let xr=2;const satir=[];
+  const AYLAR=TR_M,M=12,TOP=xCol(13);
+  /* 1) satır numaralarını ver */
+  const plan=[];items.forEach(x=>{if(x.type==='sec'){plan.push({sec:x});xr++;return}X[x.key]=xr;plan.push({x,xr});xr++});
+  const uyeler=r=>{const [a,b]=PL_SUM[r];const rs=[];for(let i=a;i<=b;i++)if(val[i]&&X[i])rs.push(X[i]);rows.forEach(z=>{if(z.ozel&&!z.silindi&&String(z.sec)===String(r)&&X[z.r])rs.push(X[z.r])});return rs};
+  const ayniAd=r=>{const lab=rows.find(z=>z.r===r)?.k;return rows.filter(z=>!z.bos&&!z.silindi&&z.r<=75&&String(z.k).trim()===String(lab).trim()&&X[z.r]).map(z=>X[z.r])};
+  const varX=rs=>rs.filter(r=>X[r]).map(r=>X[r]);
+  satir.push(xc.t('A1','KALEMLER',10)+AYLAR.map((a,i)=>xc.t(xCol(i+1)+'1',a,1)).join('')+xc.t(TOP+'1','TOPLAM',1));
+  for(const p of plan){
+    if(p.sec){satir.push(xc.t('A'+(satir.length+1),p.sec.k.toLocaleUpperCase('tr-TR'),6)+Array.from({length:13},(_,i)=>`<c r="${xCol(i+1)}${satir.length+1}" s="6"/>`).join(''));continue}
+    const {x}=p,R=p.xr,r=x.key;let h='';
+    const tur=x.type;const stT=tur==='sub'?5:(tur==='tot'||tur==='gm')?8:9,stN=tur==='sub'?3:(tur==='tot'||tur==='gm')?4:2;
+    h+=xc.t('A'+R,x.k,tur==='ratio'?11:stT);
+    for(let m=0;m<M;m++){const C=xCol(m+1),ref=C+R,v=x.v[m];let f=null;
+      if(tur==='sub'&&PL_SUM[r])f='SUM('+(xAralik(C,uyeler(r))||'0')+')';
+      else if(tur==='tot')f='SUM('+(xAralik(C,varX([72,61,52,18,14]))||'0')+')';
+      else if(tur==='gm'&&r===75)f=varX([7,73]).map(n=>C+n).join('+')||'0';
+      else if(tur==='gm'&&r===79)f=varX([75,77]).map(n=>C+n).join('+')||'0';
+      else if(tur==='ratio'&&X[7]){const s=ayniAd(r);f=s.length?`IFERROR(SUM(${xAralik(C,s)})/${C}${X[7]},"")`:null}
+      if(f)h+=xc.f(ref,f,v,tur==='ratio'?7:stN);else h+=xc.n(ref,v==null?null:Math.round(v*100)/100,tur==='ratio'?7:stN)}
+    if(tur==='ratio'){const s=ayniAd(r);const tv=(()=>{const g=val[7].reduce((a,n)=>a+(+n||0),0);if(!g)return null;return s.length?rows.filter(z=>X[z.r]&&s.includes(X[z.r])).reduce((a,z)=>a+val[z.r].reduce((q,n)=>q+(+n||0),0),0)/g:null})();
+      h+=s.length&&X[7]?xc.f(TOP+R,`IFERROR(SUM(${xAralik(TOP,s)})/${TOP}${X[7]},"")`,tv,12):xc.n(TOP+R,null,12)}
+    else h+=xc.f(TOP+R,`SUM(B${R}:${xCol(12)}${R})`,x.v.reduce((a,n)=>a+(+n||0),0),tur==='data'?3:stN);
+    satir.push(h);
+  }
+  satir.push('');satir.push(xc.t('A'+(satir.length+1),'Polaris · P&L 2026 · '+fmtD(TODAY)+' tarihinde indirildi. HİZMET SATIŞLARI İşlemler\'den gelir (sabit değer). Ara toplamlar, TOPLAM GİDERLER, GMDA, oranlar ve TOPLAM sütunu canlı formüldür.',11));
+  const s1=xSayfa(satir,{genislik:[38,...Array(12).fill(13),15]});
+  /* 2) Yıl karşılaştırması: aynı kalemler yan yana; 2026 sütunu birinci sayfaya bağlı (canlı) */
+  const arsivKal=y=>{const a=D.arsiv?.[y];if(!a)return null;const m=new Map();plItemsArchive(a.pl).forEach(z=>{if(z.type==='sec'||z.type==='ratio')return;const n=plAdNorm(z.k);if(!m.has(n))m.set(n,{k:z.k,t:z.t!=null?+z.t:z.v.reduce((q,v)=>q+(+v||0),0),type:z.type})});return m};
+  const A24=arsivKal('2024'),A25=arsivKal('2025');const kul=new Set();
+  const s2=[xc.t('A1','KALEMLER',10)+xc.t('B1','2024',1)+xc.t('C1','2025',1)+xc.t('D1','2026',1)+xc.t('E1','2026 − 2025',1)+xc.t('F1','Değişim %',1)];
+  const s2Satir=(ad,v24,v25,f26,v26,tur)=>{const R=s2.length+1;const stN=tur==='sub'?3:(tur==='tot'||tur==='gm')?4:2,stT=tur==='sub'?5:(tur==='tot'||tur==='gm')?8:9;
+    s2.push(xc.t('A'+R,ad,stT)+xc.n('B'+R,v24,stN)+xc.n('C'+R,v25,stN)+(f26?xc.f('D'+R,f26,v26,stN):xc.n('D'+R,v26,stN))+xc.f('E'+R,`IF(AND(ISNUMBER(D${R}),ISNUMBER(C${R})),D${R}-C${R},"")`,v26!=null&&v25!=null?v26-v25:null,stN)+xc.f('F'+R,`IFERROR((D${R}-C${R})/ABS(C${R}),"")`,v26!=null&&v25?(v26-v25)/Math.abs(v25):null,7))};
+  for(const p of plan){
+    if(p.sec){if(p.sec.k==='Gelire oranlar')continue;const R=s2.length+1;s2.push(xc.t('A'+R,p.sec.k.toLocaleUpperCase('tr-TR'),6)+['B','C','D','E','F'].map(c=>`<c r="${c}${R}" s="6"/>`).join(''));continue}
+    const {x}=p;if(x.type==='ratio')continue;const n=plAdNorm(x.k);kul.add(n);
+    const a24=A24?.get(n),a25=A25?.get(n);
+    s2Satir(x.k,a24?a24.t:null,a25?a25.t:null,`'P&L 2026'!${TOP}${p.xr}`,x.v.reduce((a,v)=>a+(+v||0),0),x.type);
+  }
+  const yalniz=[...new Map([...(A24||new Map()),...(A25||new Map())]).entries()].filter(([n])=>!kul.has(n));
+  if(yalniz.length){const R=s2.length+1;s2.push(xc.t('A'+R,'YALNIZ ÖNCEKİ YILLARDA OLAN KALEMLER',6)+['B','C','D','E','F'].map(c=>`<c r="${c}${R}" s="6"/>`).join(''));
+    yalniz.forEach(([n,z])=>s2Satir(z.k,A24?.get(n)?.t??null,A25?.get(n)?.t??null,null,null,z.type))}
+  s2.push('');s2.push(xc.t('A'+(s2.length+1),'2024 ve 2025 arşivden (yıl toplamı). 2026 sütunu "P&L 2026" sayfasının TOPLAM sütununa bağlı; orada değiştirdiğin rakam burada da değişir. 2026 yalnız girilen ayları içerir.',11));
+  const sh2=xSayfa(s2,{genislik:[38,15,15,15,15,12]});
+  const ad1='P&L 2026',ad2='Yıl karşılaştırması';
+  const blob=zipYaz([
+    ['[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`],
+    ['_rels/.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets><sheet name="${xk(ad1)}" sheetId="1" r:id="rId1"/><sheet name="${xk(ad2)}" sheetId="2" r:id="rId2"/></sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`],
+    ['xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml',XL_STIL],['xl/worksheets/sheet1.xml',s1],['xl/worksheets/sheet2.xml',sh2],
+  ]);
+  return blob;
+}
+$('#pXlsx').addEventListener('click',()=>{const b=plXlsx();if(b)offer('polaris-pnl-2026.xlsx',b)});
+
+/* ---- P&L grafikleri ---- */
+let PG_Y='2026';
+function plYil(y){
+  const bolumlu=(items,n,top)=>{let cur='';const kal=[];items.forEach(x=>{if(x.type==='sec'){cur=x.k;return}
+    if(x.type==='data'&&!['Gelir','Sonuç','Gelire oranlar'].includes(cur)){const t=Math.abs(top(x));if(t)kal.push({k:x.k,t})}});return kal};
+  if(y==='2026'){if(!D.pl)return null;const {val}=plCompute();const n=NOW.getFullYear()===2026?NOW.getMonth()+1:12;
+    const kes=a=>a.map((v,i)=>i<n?(+v||0):null);
+    return {y,n,gel:kes(val[7]),gid:kes(val[73]).map(v=>v==null?null:Math.abs(v)),kar:kes(val[75]),kal:bolumlu(plItems26(),n,x=>x.v.slice(0,n).reduce((a,v)=>a+(+v||0),0))}}
+  const a=D.arsiv?.[y];if(!a)return null;const f=k=>a.pl.find(x=>!x.bos&&plAdNorm(x.k)===plAdNorm(k));
+  const ay=r=>Array.from({length:12},(_,i)=>r&&r.v&&r.v[i]!=null?+r.v[i]:0);
+  return {y,n:12,gel:ay(f('BRÜT GELİR /SATIŞLAR')),gid:ay(f('TOPLAM GİDERLER')).map(Math.abs),kar:ay(f('GMDA')),kal:bolumlu(plItemsArchive(a.pl),12,x=>x.t!=null?+x.t:x.v.reduce((q,v)=>q+(+v||0),0))};
+}
+function lineChart(el,{labels,series,hline,onTip,aria}){
+  const W=Math.max(280,el.clientWidth||600),H=W<480?220:260,L=52,R=12,T=16,B=26;
+  const all=[0,...series.flatMap(s=>s.values),...(hline?[hline.v]:[])].filter(v=>v!=null&&isFinite(v));
+  let mn=Math.min(...all),mx=Math.max(...all);if(mx===mn)mx=mn+1;const st=niceStep(mx-mn);mn=Math.floor(mn/st)*st;mx=Math.ceil(mx/st)*st;
+  const n=labels.length,gw=(W-L-R)/n,x=i=>L+gw*i+gw/2,y=v=>T+(mx-v)/(mx-mn)*(H-T-B);
+  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria||'')}">`;
+  for(let v=mn;v<=mx+1e-9;v+=st)s+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" ${Math.abs(v)<1e-9?'style="stroke:var(--line2)"':''}/><text class="ax" x="${L-6}" y="${y(v)+4}" text-anchor="end">${tlS(v)}</text>`;
+  labels.forEach((lb,i)=>{if(W<420&&i%2)return;s+=`<text class="ax" x="${x(i)}" y="${H-8}" text-anchor="middle">${esc(lb)}</text>`});
+  if(hline&&isFinite(hline.v))s+=`<line x1="${L}" x2="${W-R}" y1="${y(hline.v)}" y2="${y(hline.v)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4"/><text class="ax" x="${W-R-4}" y="${y(hline.v)-6}" text-anchor="end" style="fill:var(--ink);font-weight:700">${esc(hline.ad)} ${tlS(hline.v)}</text>`;
+  series.forEach(se=>{let d='';let on=false;se.values.forEach((v,i)=>{if(v==null||!isFinite(v)){on=false;return}d+=(on?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1);on=true});
+    s+=`<path d="${d}" fill="none" stroke="${se.color}" stroke-width="${se.dash?1.6:2.4}" ${se.dash?'stroke-dasharray="5 4" opacity=".55"':''} stroke-linejoin="round" stroke-linecap="round"/>`;
+    if(!se.dash)se.values.forEach((v,i)=>{if(v!=null&&isFinite(v))s+=`<circle cx="${x(i)}" cy="${y(v)}" r="3.2" fill="${se.color}" stroke="var(--surface)" stroke-width="1.5"/>`})});
+  labels.forEach((lb,i)=>{s+=`<rect class="hit" x="${L+gw*i}" y="${T}" width="${gw}" height="${H-T-B}" data-tip="${esc(onTip(i))}"/>`});
+  el.innerHTML=s+'</svg>';el.classList.add('chart','lchart');
+}
+const leg=a=>`<div class="legend2">${a.map(([ad,c,d])=>`<span><i class="${d?'d':''}" style="--c:${c}"></i>${esc(ad)}</span>`).join('')}</div>`;
+function renderPlGrafik(){
+  const ys=['2024','2025','2026'].filter(y=>y==='2026'?!!D.pl:!!D.arsiv?.[y]);if(!ys.includes(PG_Y))PG_Y=ys[ys.length-1]||'2026';
+  $('#pgYears').innerHTML=ys.map(y=>`<button class="chip" type="button" data-pgy="${y}" aria-pressed="${y===PG_Y}">${y}</button>`).join('');
+  const d=plYil(PG_Y);if(!d){$('#pg1').innerHTML=$('#pg2').innerHTML=$('#pg3').innerHTML='<p class="hint">Bu yılın verisi yok.</p>';return}
+  const o=plYil(String(+PG_Y-1));const c1=cssv('--v1'),c2=cssv('--v2'),c3=cssv('--v3');const yl=PG_Y,ol=String(+PG_Y-1);
+  const ghost=a=>o?a.map((v,i)=>i<d.n?v:null):null;
+  const ser=[{values:d.gel,color:c1},{values:d.gid,color:c2},{values:d.kar,color:c3}];
+  if(o)ser.unshift({values:ghost(o.gel),color:c1,dash:1},{values:ghost(o.gid),color:c2,dash:1},{values:ghost(o.kar),color:c3,dash:1});
+  const k1=$('#pg1');let b1=k1.querySelector('.pc');if(!b1){k1.innerHTML='<div class="pc"></div><div class="lg"></div>';b1=k1.querySelector('.pc')}
+  const sat=(ad,a,b,i)=>`${ad}: ${tlx(a[i])}${b?` <span style="opacity:.7">(${ol}: ${tlx(b[i])})</span>`:''}`;
+  lineChart(b1,{labels:TRM,series:ser,aria:yl+' aylık gelir, gider ve kâr',onTip:i=>d.gel[i]==null?`<b>${TR_M[i]} ${yl}</b><br>Henüz girilmedi`:`<b>${TR_M[i]} ${yl}</b><br>${sat('Gelir',d.gel,o&&o.gel,i)}<br>${sat('Gider',d.gid,o&&o.gid,i)}<br>${sat('Kâr',d.kar,o&&o.kar,i)}`});
+  k1.querySelector('.lg').innerHTML=leg([['Gelir',c1],['Gider',c2],['Kâr (GMDA)',c3],...(o?[[ol+' aynı ay',cssv('--muted'),1]]:[])]);
+  $('#pg1n').textContent=PG_Y==='2026'&&d.n<12?'· Ocak–'+TR_M[d.n-1]:'';
+  const kum=a=>{let s=0;return a.map(v=>v==null?null:(s+=v))};const kk=kum(d.kar),ko=o?kum(o.kar).map((v,i)=>i<d.n?v:null):null;
+  const hd=+((A.karHedef||{})[PG_Y])||0;$('#pgHedef').value=hd||'';
+  const k2=$('#pg2');let b2=k2.querySelector('.pc');if(!b2){k2.innerHTML='<div class="pc"></div><div class="lg"></div>';b2=k2.querySelector('.pc')}
+  lineChart(b2,{labels:TRM,series:[...(ko?[{values:ko,color:c3,dash:1}]:[]),{values:kk,color:c3}],hline:hd?{v:hd,ad:'Hedef'}:null,aria:yl+' kümülatif kâr',
+    onTip:i=>kk[i]==null?`<b>${TR_M[i]} ${yl}</b><br>Henüz girilmedi`:`<b>Ocak–${TR_M[i]} ${yl}</b><br>Birikimli kâr: ${tlx(kk[i])}${ko&&ko[i]!=null?`<br><span style="opacity:.7">${ol} aynı dönem: ${tlx(ko[i])}</span>`:''}${hd?`<br>Hedefin %${Math.round(kk[i]/hd*100)}'i`:''}`});
+  k2.querySelector('.lg').innerHTML=leg([['Birikimli kâr '+yl,c3],...(ko?[[ol+' aynı dönem',c3,1]]:[]),...(hd?[['Yıl kâr hedefi',cssv('--ink'),1]]:[])]);
+  const last=kk.filter(v=>v!=null).pop();$('#pg2n').textContent=last!=null?'· '+tlx(last)+(hd?' / hedef '+tlx(hd):''):'';
+  const kal=d.kal.slice().sort((a,b)=>b.t-a.t);const top=kal.slice(0,8),kalan=kal.slice(8),toplam=kal.reduce((a,x)=>a+x.t,0),mx=top[0]?.t||1;
+  $('#pg3').innerHTML=top.length?`<ul class="hbars">${top.map(x=>`<li><span class="hl" title="${esc(x.k)}">${esc(x.k)}</span><span class="hb"><i style="width:${Math.max(2,x.t/mx*100)}%"></i></span><span class="hv">${tl(x.t)} TL<small>%${toplam?Math.round(x.t/toplam*100):0}</small></span></li>`).join('')}</ul>${kalan.length?`<p class="hint" style="margin-top:10px">Kalan ${kalan.length} kalem: ${tlx(kalan.reduce((a,x)=>a+x.t,0))}</p>`:''}`:'<p class="hint">Gider girilmemiş.</p>';
+  $('#pg3n').textContent=toplam?'· toplam '+tlx(toplam):'';
+}
+function plView(v){$$('[data-plview]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.plview===v)));$('#plViewTablo').hidden=v!=='tablo';$('#plViewGrafik').hidden=v!=='grafik';if(v==='grafik'){if(FS)fsOff();renderPlGrafik()}}
+$('#pgHedef').addEventListener('change',e=>{const v=+e.target.value||0;A.karHedef={...(A.karHedef||{})};if(v>0)A.karHedef[PG_Y]=v;else delete A.karHedef[PG_Y];saveDoc('ayar','genel',A);renderPlGrafik()});
+
+/* ---- AI ile P&L yorumu ----
+   Gemini'ye yalnızca P&L tablosunun özeti gider (kalem adı + aylar + toplam, geçen yıl özeti). Kişi adları SAMPLE içinde maskelenir.
+   Yorum yalnız ekranda tutulur; olay günlüğüne ve veritabanına yazılmaz. "Bu ayın notuna kaydet" yalnız kullanıcı basarsa P&L notuna yazar. */
+let PL_AI='';
+function plAiVeri(){
+  const {val}=plCompute();const n=NOW.getFullYear()===2026?NOW.getMonth()+1:12;const r0=v=>v==null?null:Math.round(+v);const sum=a=>a.reduce((x,y)=>x+(+y||0),0);
+  const kal=[];let cur='';plItems26().forEach(x=>{if(x.type==='sec'){cur=x.k;return}if(x.type==='ratio')return;const ay=x.v.slice(0,n).map(r0);if(x.type==='data'&&ay.every(v=>!v))return;
+    kal.push({k:x.k,bolum:cur,tur:x.type==='data'?'kalem':x.type==='sub'?'ara toplam':'sonuç',ay,toplam:sum(ay)})});
+  const gel=val[7].slice(0,n).map(r0).map(v=>v||0),gid=val[73].slice(0,n).map(r0).map(v=>v||0),kar=val[75].slice(0,n).map(r0).map(v=>v||0);
+  const ix=(a,f)=>a.reduce((b,v,i)=>f(v,a[b])?i:b,0);const gelT=sum(gel),gidT=sum(gid),karT=sum(kar);
+  const gider=kal.filter(x=>x.tur==='kalem'&&!['Gelir','Sonuç'].includes(x.bolum)).sort((a,b)=>Math.abs(b.toplam)-Math.abs(a.toplam)).slice(0,3)
+    .map(x=>{const h=Math.ceil(n/2);const o=a=>{const b=a.filter(v=>v!=null);return b.length?Math.round(sum(b)/b.length):null};return {k:x.k,toplam:x.toplam,ilk_yari_aylik_ort:o(x.ay.slice(0,h)),son_yari_aylik_ort:o(x.ay.slice(h))}});
+  let gecen='veri yok';const a=D.arsiv?.['2025'];
+  if(a){const f=k=>a.pl.find(z=>!z.bos&&plAdNorm(z.k)===plAdNorm(k));const g=f('BRÜT GELİR /SATIŞLAR'),t=f('TOPLAM GİDERLER'),m=f('GMDA');
+    const yil=r=>r?(r.t!=null?Math.round(+r.t):Math.round(sum(r.v||[]))):null,donem=r=>r?Math.round(sum((r.v||[]).slice(0,n))):null;
+    const ad={donem:'Ocak–'+TR_M[n-1],gelir:donem(g),gider:donem(t),kar:donem(m)};ad.kar_marji_yuzde=ad.gelir?Math.round(ad.kar/ad.gelir*1000)/10:null;
+    gecen={yil:2025,yil_toplami:{gelir:yil(g),gider:yil(t),kar:yil(m)},ayni_donem:ad};
+    gecen.aylik={gelir:(g?.v||[]).map(r0),gider:(t?.v||[]).map(r0),kar:(m?.v||[]).map(r0)}}
+  return {yil:2026,birim:'TL; giderler eksi işaretli',girilen_aylar:TR_M.slice(0,n),not:'Son ay ('+TR_M[n-1]+') henüz tamamlanmamış olabilir.',
+    ozet:{gelir_toplam:gelT,gider_toplam:gidT,kar_toplam:karT,kar_marji_yuzde:gelT?Math.round(karT/gelT*1000)/10:null,aylik:{gelir:gel,gider:gid,kar:kar}},
+    hesaplanan:{en_iyi_gelir_ayi:{ay:TR_M[ix(gel,(v,b)=>v>b)],gelir:Math.max(...gel)},en_dusuk_gelir_ayi:{ay:TR_M[ix(gel,(v,b)=>v<b)],gelir:Math.min(...gel)},giderin_gelirden_yuksek_oldugu_aylar:kar.map((v,i)=>v<0?{ay:TR_M[i],fark:v}:null).filter(Boolean),en_buyuk_3_gider:gider},
+    gecen_yil:gecen,bekleyen_tahsilat:'veri yok (Polaris\'te tahsil edilmemiş alacak kaydı tutulmuyor)',kalemler:kal};
+}
+function plAiIstem(){
+  return `Sen dikkatli bir mali analistsin. Aşağıda Antalya'da ticari gayrimenkul danışmanlığı yapan bir işletmenin 2026 P&L tablosu JSON olarak var.
+KURALLAR:
+- Yalnızca JSON'daki sayıları ve bunlardan hesaplanan oranları kullan. Hiçbir rakam uydurma, tahmin etme.
+- Hesaplanamayan ya da JSON'da olmayan bir şey için "veri yok" yaz.
+- Türkçe yaz, 150–250 kelime, madde madde, şu 5 başlıkla ve bu sırayla:
+  1. Gelirin aylık seyri (en iyi / en kötü ay, tahsilat yoğunluğu)
+  2. En büyük 3 gider kalemi ve yıl içindeki değişimleri
+  3. Kâr marjı ve geçen yılla fark (aynı dönemi karşılaştır)
+  4. Nakit riski (giderin gelirden yüksek olduğu aylar, bekleyen tahsilat)
+  5. Somut 3 öneri
+- Tutarları binlik ayraçla yaz (ör. 1.250.000 TL). Başlıkta markdown kullanma.
+VERİ:
+${JSON.stringify(plAiVeri())}`;
+}
+async function plPano(t){try{await navigator.clipboard.writeText(t);return true}catch{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch{}ta.remove();return ok}}
+async function plAiCalistir(){
+  if(!D.pl){toast('P&L henüz yüklenmedi');return}
+  if(!SAMPLE){toast('Yapay zekâ şu an kullanılamıyor. "AI\'ya göndermek için kopyala"yı kullan.');return}
+  let onay=false;try{onay=localStorage.getItem('polaris.plAiOnay')==='1'}catch{}
+  if(!onay){const ok=await confirmBox({title:'P&L Gemini\'ye gönderilecek',text:'Bu düğme P&L tablonu (maaş, prim, Redstone payı dahil tüm kalemler ve tutarlar) Google Gemini\'ye gönderir. Ücretsiz Gemini katmanında Google gönderilen içeriği ürün geliştirmek için kullanabilir ve insan incelemesine açabilir. Kişi adları maskelenir, tutarlar maskelenmez. Polaris yorumu hiçbir yere kaydetmez. İstemiyorsan Vazgeç de ve "AI\'ya göndermek için kopyala"yı kullan. Bu uyarı bu tarayıcıda bir daha sorulmaz.',ok:'Anladım, gönder'});
+    if(!ok)return;try{localStorage.setItem('polaris.plAiOnay','1')}catch{}}
+  const b=$('#plAiBtn');b.disabled=true;b.textContent='Yorumlanıyor…';$('#plAiOut').hidden=false;$('#plAiText').textContent='Yapay zekâ tabloyu okuyor…';$('#plAiInfo').textContent='';
+  try{const r=await SAMPLE(plAiIstem(),{cache:false});PL_AI=String(r.text||'').trim();$('#plAiText').textContent=PL_AI||'Boş cevap geldi.';
+    const kel=PL_AI.split(/\s+/).filter(Boolean).length;$('#plAiInfo').textContent=kel+' kelime'+(r.model?' · '+r.model:'')+' · yalnız ekranda, kaydedilmedi';}
+  catch(e){PL_AI='';$('#plAiText').textContent='Yapay zekâ şu an cevap vermedi: '+((e&&(e.message||e.text))||'hata')+'. "AI\'ya göndermek için kopyala" ile Claude\'a yapıştırabilirsin.'}
+  finally{b.disabled=false;b.textContent='AI ile P&L yorumla'}
+}
+function plAiKaydet(){
+  if(!PL_AI)return;const m=NOW.getMonth();const key=plnKey('p26',75,m);const eski=PLN.n[key]?.d;
+  const d=(eski?eski+'\n\n':'')+'AI yorumu ('+fmtD(TODAY)+'):\n'+PL_AI;PLN.n[key]={d:d.slice(0,4000),at:TODAY};plnSave();renderPL();
+  $('#plAiInfo').textContent='GMDA · '+TR_M[m]+' hücresinin notuna kaydedildi';toast('Yorum '+TR_M[m]+' ayının GMDA notuna eklendi');
+}
+$('#plAiBtn').addEventListener('click',plAiCalistir);
+$('#plAiCopy').addEventListener('click',async()=>{if(!D.pl){toast('P&L henüz yüklenmedi');return}toast(await plPano(plAiIstem())?'Talimat ve P&L verisi panoya kopyalandı. Claude\'a yapıştır.':'Kopyalanamadı')});
+$('#plAiTextCopy').addEventListener('click',async()=>{if(PL_AI)toast(await plPano(PL_AI)?'Yorum kopyalandı':'Kopyalanamadı')});
+$('#plAiSave').addEventListener('click',plAiKaydet);
+
+/* ---- Düğmeler ---- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest?.('[data-tfs],[data-tfull],[data-plview],[data-pgy],#plNotBtn');if(!b)return;
+  if(b.dataset.tfs){tfsStep(+b.dataset.tfs);return}
+  if(b.dataset.tfull){FS===b.dataset.tfull?fsOff():fsOn(b.dataset.tfull);return}
+  if(b.dataset.plview){plView(b.dataset.plview);return}
+  if(b.dataset.pgy){PG_Y=b.dataset.pgy;renderPlGrafik();return}
+  if(b.id==='plNotBtn'){gNot();return}
+});
+$('#kPickRol').addEventListener('change',e=>pickFilterSet({rol:e.target.value}));
+$('#kPickUz').addEventListener('change',e=>pickFilterSet({uz:e.target.value.trim()}));
+/* Geçen haftanın listesi: aynı kişi üst üste iki hafta gelmesin */
+(async()=>{let w=null;try{w=await loadDoc('weeks',addDays(WEEK_KEY,-7))}catch{}PREV_PICKS=[...(Array.isArray(w?.picks)?w.picks:[]),...(Array.isArray(w?.sh)?w.sh:[])];
+  if(D.loaded){renderToday();if(!$('#tab-kisiler').hidden)renderKisiler()}})();
 loadWeek(WEEK_KEY);
 </script>
 
