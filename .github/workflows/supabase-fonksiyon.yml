@@ -1,5 +1,6 @@
-# Anahtar CRM v3.42 · 23 Ekim 2026
+# Anahtar CRM v3.49 · 2 Aralık 2026
 # main'e her gönderimde sunucu kodunu Supabase Edge Function "api" olarak paketler ve yükler (ücretsiz plan mimarisi; bkz. src/canli/uzak.ts).
+# v3.49: Supabase CLI artık etkileşimsiz çalışırken onay istiyor ("Confirmation required… Re-run with --yes"); --yes eklendi, yoksa yükleme sessizce atlanıp iş başarısız oluyor.
 # Bir kez gerekli: GitHub › Settings › Secrets and variables › Actions › SUPABASE_ACCESS_TOKEN (Supabase › Account › Access Tokens).
 name: Supabase fonksiyonu (api)
 on:
@@ -36,7 +37,7 @@ jobs:
       - name: Supabase'e yükle
         run: |
           set +e
-          supabase functions deploy api --project-ref "$SUPABASE_PROJE" --no-verify-jwt --use-docker > /tmp/yukle.log 2>&1
+          supabase functions deploy api --project-ref "$SUPABASE_PROJE" --no-verify-jwt --use-docker --yes > /tmp/yukle.log 2>&1
           kod=$?
           cat /tmp/yukle.log
           if [ $kod -ne 0 ]; then
