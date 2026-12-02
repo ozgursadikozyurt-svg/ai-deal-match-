@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.48 · 2 Aralık 2026
+ * Anahtar CRM v3.49 · 2 Aralık 2026
  * Notion CRM → Anahtar.ai enum eşlemesi (tek yönlü import için).
  * Kaynak tablolar: "💯 CRM Listesi / Talepler Tablosu", "Mülkler ve Satış Tüneli",
  * "Müşteri-Yatırımcılar-Kişiler". Seçenek adları 30.09.2026 itibarıyla birebir alındı.
@@ -61,7 +61,7 @@ export const NOTION_ROL: Record<string, { roller: KisiRolu[]; ilanSahibi?: "EMLA
   "Müteahit": { roller: ["MUTEAHHIT"], ilanSahibi: "MUTEAHHIT" },
   "SATICI": { roller: ["SATICI"], ilanSahibi: "MALIK" },
   "YATIRIMCI": { roller: ["YATIRIMCI"] },
-  "YATIRIMCI++": { roller: ["YATIRIMCI"] },
+  "YATIRIMCI++": { roller: ["YATIRIMCI_VIP"] }, // v3.49: ++ ayrı rol (önce düz YATIRIMCI'ye düşüyordu)
 };
 
 /** Talep Durum → sistem durumu (pipeline aşamaları Match tarafında tutulur) */

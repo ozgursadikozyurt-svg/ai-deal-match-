@@ -1,4 +1,4 @@
-// Anahtar CRM v3.48 · 2 Aralık 2026
+// Anahtar CRM v3.49 · 2 Aralık 2026
 // GET   /api/kampanyalar              → yönetici: bütçe, harcama, kayıt sayısı ve maliyetle · diğer roller: yalnızca açık kampanya adları
 // POST  /api/kampanyalar              → { kanal, ad, butce?, baslangic?, bitis?, aciklama? } (ofis yöneticisi)
 // PATCH /api/kampanyalar?id=…         → { kanal?, butce?, baslangic?, bitis?, aktif?, aciklama? } (ad değişmez)

@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.48 · 2 Aralık 2026 (v3.13'ten)
+ * Anahtar CRM v3.49 · 2 Aralık 2026 (v3.13'ten)
  * Demo veri deposu: örnek veriyi gerçek doğrulama + konum çözücüden geçirerek yükler,
  * kullanıcının değişikliklerini tarayıcıda (localStorage) saklar.
  */

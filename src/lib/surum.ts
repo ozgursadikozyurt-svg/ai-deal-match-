@@ -1,13 +1,13 @@
 /**
- * Anahtar CRM v3.48 · 2 Aralık 2026
+ * Anahtar CRM v3.49 · 2 Aralık 2026
  * Sürüm bilgisinin TEK kaynağı. Demo ekranındaki sürüm etiketi, "Bu sürümde neler var" paneli
  * ve kök dizindeki SURUMLER.md bu dosyadan üretilir (npm run demo).
  * Yeni sürümde: SURUM + TARIH güncellenir, SURUM_GECMISI'nin BAŞINA yeni kayıt eklenir.
  */
-export const SURUM = "3.48";
+export const SURUM = "3.49";
 export const TARIH = "2 Aralık 2026";
 /** Dosya adlarında kullanılan biçim: schema_v3.5_30Eylul2026 */
-export const DOSYA_EKI = "v3.48_2Aralik2026";
+export const DOSYA_EKI = "v3.49_2Aralik2026";
 
 export interface SurumKaydi {
   surum: string;
@@ -19,6 +19,22 @@ export interface SurumKaydi {
 }
 
 export const SURUM_GECMISI: SurumKaydi[] = [
+  {
+    surum: "3.49",
+    tarih: "2 Aralık 2026",
+    baslik: "Rol çipi sayıları yanıltmıyor (rehberin tamamı yüklenir) · seçilen kişilere toplu rol ekleme · Notion \"YATIRIMCI++\" artık Yatırımcı ++",
+    degisenler: [
+      "Kişiler › Filtrele › Rol: bir rol (ör. Yatırımcı) seçilince rehberin tamamı kendiliğinden yüklenir. Önce yalnızca talebe / portföye bağlı kişiler yüklü olduğu için çip sayıları eksik görünüyordu (ör. 7.800 kişilik rehberde \"Yatırımcı 32\"); kişi silinmiş değildi, yalnızca yüklenmemişti.",
+      "Rol çiplerinin altında, rehber tam yüklenmemişken \"Sayılar yüklü N / M kişiye göre\" uyarısı ve \"Hepsini yükle\" bağlantısı çıkar.",
+      "Kişiler › Seç › \"Rol ekle / kaldır\": seçilen kişilere topluca rol eklenir ya da kaldırılır (varolan roller korunur). \"Rolü kaldır\" kutusu işaretlenince aynı çipler rolü kaldırır.",
+      "Notion içe aktarmasında \"YATIRIMCI++\" etiketi artık YATIRIMCI_VIP (Yatırımcı ++) rolüne düşer; önce düz Yatırımcı olarak aktarılıyordu, bu yüzden ++ ayrımı kayboluyordu. Google etiketlerinde (\"Yatırımcı ++\", \"VIP\") ayrım zaten doğruydu.",
+    ],
+    testEt: [
+      "Kişiler › Filtrele › Rol › Yatırımcı: rehber tam değilse kendiliğinden yüklenmeye başlar, sayı artar. Çiplerin altındaki \"Sayılar yüklü N / M kişiye göre\" satırı yüklenme bitince kaybolur.",
+      "Kişiler › Seç › listedekileri seç › \"Rol ekle / kaldır\" › \"Yatırımcı ++\" çipi: \"N kişide Yatırımcı ++ rolü eklendi\" bildirimi çıkmalı, kartlarda rozet görünmeli.",
+      "Aynı panelde \"Rolü kaldır\" kutusunu işaretleyip çipe basın: rol geri alınmalı.",
+    ],
+  },
   {
     surum: "3.48",
     tarih: "2 Aralık 2026",

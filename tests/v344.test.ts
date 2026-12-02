@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.48 · 2 Aralık 2026
+ * Anahtar CRM v3.49 · 2 Aralık 2026
  * İşlemler ekranı Polaris düzeninde: özet kutuları, tür / ay süzgeçleri, renkli tablo + TOTAL,
  * grafikler, "Kimden iş geldi?"; işlem detayında paylaşılan kişi, referans ve taraflar.
  */

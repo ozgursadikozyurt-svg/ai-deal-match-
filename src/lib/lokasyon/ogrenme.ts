@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.48 · 2 Aralık 2026
+ * Anahtar CRM v3.49 · 2 Aralık 2026
  * Konum öğrenme — veritabanı gerektirmeyen çekirdek (demo ve sunucu aynı kodu kullanır).
  *
  * Nasıl öğrenir:

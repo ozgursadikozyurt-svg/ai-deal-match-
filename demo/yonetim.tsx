@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.48 · 2 Aralık 2026
+ * Anahtar CRM v3.49 · 2 Aralık 2026
  * YÖNETİM ekranı — kullanıcılar, davetler, ofisler (çok ofisli altyapının arayüzü).
  *
  *  - Ofis yöneticisi: kendi ofisinin kullanıcıları (rol, aç/kapat) ve davet bağlantıları.

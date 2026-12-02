@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.48 · 2 Aralık 2026
+ * Anahtar CRM v3.49 · 2 Aralık 2026
  * Demo — Ayarlar ekranının v3.10 bölümleri: Yapay zekâ, Portföy paylaşım imzası, Çalışma ili.
  * Sunucu karşılığı: GET/PUT /api/ayarlar, POST /api/ai/dene. API anahtarı ekrana yazılmaz (sunucuda AI_API_KEY).
  */

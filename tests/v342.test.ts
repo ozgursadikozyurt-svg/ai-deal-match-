@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.48 · 2 Aralık 2026
+ * Anahtar CRM v3.49 · 2 Aralık 2026
  * Ücretsiz plan mimarisi: Cloudflare yalnızca aracı, asıl iş Supabase Edge Function'da.
  * (1) aracı başlıkları / ortam paketi  (2) Supabase geçit hatası ayrımı  (3) aracı: iletme + fonksiyon yoksa yerelde işleme
  * (4) fonksiyon: kapı doğrulaması, iç yollar kapı ister, ortam birleştirme

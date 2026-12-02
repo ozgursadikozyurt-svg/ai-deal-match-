@@ -1,4 +1,4 @@
-# Anahtar CRM (anahtarcrm) — v3.48 · 2 Aralık 2026
+# Anahtar CRM (anahtarcrm) — v3.49 · 2 Aralık 2026
 
 > Önceki adlar: Anakey, Anahtar.ai. Canlı proje/Worker/depo adı **anahtarcrm** (v3.14). (Bu dosya v3.5'ten beri güncellenmemişti; v3.9'da güncellendi.)
 
@@ -22,6 +22,7 @@ npm run canli:test && npm run canli:test:depo && npm run canli:test:giris && npm
 
 ## Google ile bağlan — çift yönlü Google Kişiler (v3.21)
 - Kullanıcı için tek adım: Bağlantılar › **Google ile bağlan** → Google'da "İzin ver". Kurallar ve platform kurulumu (bir kez): **`docs/GOOGLE_BAGLANTI_KURULUMU_v3.21_8Ekim2026.md`**; mimari: **`docs/ANAHTAR_CRM_EK_v3.21_8Ekim2026.md`**.
+- **Rol çipi sayıları ve toplu rol (v3.49):** Kişiler › Rol çipi seçilince rehberin tamamı yüklenir (eksik sayı yanılgısı bitti); çiplerin altında "Sayılar yüklü N / M kişiye göre" uyarısı; Seç › "Rol ekle / kaldır" ile toplu rol; Notion "YATIRIMCI++" → Yatırımcı ++. Ayrıntı: **`docs/ANAHTAR_CRM_EK_v3.49_2Aralik2026.md`**.
 - **Kim görür? düğmesi (v3.48):** Talep / portföy detayında "👥 Ofise açık" (varsayılan) ↔ "🔒 Yalnız ben". Sunucu, başkasının kaydının görünürlüğünün değiştirilmesini engeller. Ayrıntı: **`docs/ANAHTAR_CRM_EK_v3.48_2Aralik2026.md`**.
 - **Excel dışa aktarma, kapatılabilir uyarı şeridi, emlakçı uzmanlık filtresi, sade eşleşme kartı (v3.47):** İşlemler › "Excel indir" (.xlsx: işlem listesi + aylık P&L + özet; `src/lib/xlsx-yaz.ts`); Ana Sayfa Dikkat şeridi ✕ ile kalıcı kapanır, yalnızca yeni dolan / çakışan kayıt olunca geri gelir; Kişiler › Rol › Emlakçı altında uzmanlık çipleri; eşleşme kartında "müşteri istiyor / önerilen mülk" etiketi ve tutan kriterlerin kıyası kalktı. Ayrıntı: **`docs/ANAHTAR_CRM_EK_v3.47_2Aralik2026.md`**.
 - **Güvenlik denetimi (v3.46):** yapay zekâ anahtarı yalnızca bilinen sağlayıcılara gider (`AI_IZINLI_ALANLAR` ile genişletilir); kiracılıkta `upsert` de ofis süzgecinden geçer; plan sınırları (günlük yapay zekâ, fotoğraf, Google) sunucuda `src/lib/services/plan.ts`. Bulgular ve satış öncesi kalanlar: **`docs/ANAHTAR_CRM_EK_v3.46_28Ekim2026.md`**.

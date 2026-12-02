@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.48 · 2 Aralık 2026 (v3.31: hoşgörülü arama — birkaç harf, sırasız kelimeler, Türkçe harf duyarsız, notlar ve telefon rakamları)
+ * Anahtar CRM v3.49 · 2 Aralık 2026 (v3.31: hoşgörülü arama — birkaç harf, sırasız kelimeler, Türkçe harf duyarsız, notlar ve telefon rakamları)
  * (v3.13'ten; v3.7: ara / WhatsApp düğmeleri, sıralama, görüşme notları)
  * v3.21 — çift yönlü Google: elle eklenen kişi ve bağlı kişideki düzeltme "Google'a gönderilecek" olur; silinen kişi Google'dan silinmez.
  * Demo — Kişiler: kişi seçici (yazdıkça arama, çoklu seçim, rol, + ile anında ekleme), kişi listesi ve kişi kartı.
@@ -136,6 +136,9 @@ export function Kisiler() {
   const [roller, setRoller] = useKalici<string[]>("kisiler.roller", []);
   // v3.47 — Emlakçı seçiliyken uzmanlık alt filtresi (Depo / Fabrika / Konut…): yalnızca emlakçıları daraltır
   const [uzmanlik, setUzmanlik] = useKalici<string[]>("kisiler.uzmanlik", []);
+  // v3.49 — rol / uzmanlık süzgeci kullanılınca rehberin tamamı gelir: yoksa çip sayıları ve liste yalnızca yüklü kişileri gösterir ("32 yatırımcı" yanılgısı)
+  const rolSuzgecImzasi = [...roller, ...uzmanlik].join(",");
+  useEffect(() => { if (rolSuzgecImzasi && rehber.sonraki != null && !rehber.yukluyor && !rehber.hata) void rehberiYukle(guncelle, { hepsi: true }); }, [rolSuzgecImzasi]); // eslint-disable-line react-hooks/exhaustive-deps
   const [kaynaklar, setKaynaklar] = useKalici<string[]>("kisiler.kaynaklar", []);
   const [bag, setBag] = useKalici<"" | "TALEP" | "PORTFOY" | "YOK">("kisiler.bag", "");   // v3.15: bağlı kayıt türü
   const [tel, setTel] = useKalici<"" | "VAR" | "YOK">("kisiler.tel", "");                  // v3.15: telefonu var / yok
@@ -157,6 +160,8 @@ export function Kisiler() {
   const [secili, setSecili] = useState<Set<string>>(new Set());            // v3.15: toplu işlem seçimi
   const [silOnay, setSilOnay] = useState(false);
   const [secimModu, setSecimModu] = useState(false);                         // v3.19: onay kutuları yalnızca "Seç" modunda görünür (kartlarda yer açar)
+  const [rolAcik, setRolAcik] = useState(false);                             // v3.49: seçilenlere toplu rol ekleme paneli
+  const [rolKaldir, setRolKaldir] = useState(false);
   const [duzenId, setDuzenId] = useState<string | null>(null);
   const [filtreAcik, setFiltreAcik] = useState(false);              // v3.15: listede hızlı düzenleme
   // v3.22.2 — 7.800 kişide ekran donuyordu: (1) her kart için TÜM kayıtlar baştan taranıyordu (kişi × kayıt ≈ 2,5 milyon karşılaştırma, her çizimde
@@ -235,6 +240,20 @@ export function Kisiler() {
   const gGorunur = !CANLI.acik || !!d.googleCanli?.hazir;                       // canlıda Google bu kurulumda açılmadıysa düğme yok
   const gYetkili = !CANLI.acik || !!d.googleCanli?.yetkili;
   const [gMesgul, setGMesgul] = useState(false);
+  // v3.49 — seçilen kişilere topluca rol ekler / kaldırır (ör. Polaris'teki yatırımcıları "Yatırımcı ++" işaretlemek)
+  const topluRol = (kod: string, etiket: string) => {
+    const ids = new Set(gorunenSecili.map((k) => k.id));
+    if (!ids.size) return;
+    let n = 0;
+    guncelle((x) => ({ ...x, kisiler: x.kisiler.map((k) => {
+      if (!ids.has(k.id)) return k;
+      const var_ = k.roller.includes(kod);
+      if (rolKaldir ? !var_ : var_) return k;
+      n++;
+      return { ...k, roller: rolKaldir ? k.roller.filter((r) => r !== kod) : [...k.roller, kod] };
+    }) }));
+    bildir(n ? `${n} kişide "${etiket}" rolü ${rolKaldir ? "kaldırıldı" : "eklendi"}` : "Seçilen kişilerde değişiklik olmadı");
+  };
   const topluSil = () => {
     const ids = new Set(gorunenSecili.map((k) => k.id));
     guncelle((x) => kisileriSil(x, ids));
@@ -286,6 +305,7 @@ export function Kisiler() {
       </details>
       <details open><summary>Rol <small className="ipucu">{roller.length ? `${roller.length} seçili` : "Tümü"}</small></summary>
         <div className="cip-satir">{[...KISI_ROLLERI, [ROLSUZ, "Rolü yok"] as [string, string]].map(([r, l]) => { const n = r === ROLSUZ ? d.kisiler.filter((k) => !k.roller.length).length : d.kisiler.filter((k) => k.roller.includes(r)).length; const on = roller.includes(r); if (!n && !on && r === ROLSUZ) return null; return <button key={r} className={cx("cip secilir", on && "on")} style={!n && !on ? { opacity: 0.55 } : undefined} onClick={() => setRoller(on ? roller.filter((x) => x !== r) : [...roller, r])}>{l} <small>{n}</small></button>; })}</div>
+        {rehber.sonraki != null && <p className="ipucu" id="rol-sayi-uyari">Sayılar <b>yüklü {d.kisiler.length.toLocaleString("tr-TR")}{rehber.toplam ? ` / ${rehber.toplam.toLocaleString("tr-TR")}` : ""} kişiye</b> göre. {rehber.yukluyor ? "Rehberin tamamı yükleniyor…" : <button type="button" className="link-btn" onClick={() => void rehberiYukle(guncelle, { hepsi: true })}>Hepsini yükle</button>}</p>}
         {roller.includes("EMLAKCI") && <div className="fp-uzmanlik" id="fp-uzmanlik">
           <div className="alan-etiket">Emlakçı uzmanlığı <small className="ipucu">{uzmanlik.length ? `${uzmanlik.length} seçili` : "Tümü"} · yalnızca emlakçıları daraltır</small></div>
           <div className="cip-satir">{[...MULK_AILELERI.map((a) => [a.kod, a.etiket] as [string, string]), [UZMANLIK_YOK, "Uzmanlığı girilmemiş"] as [string, string]].map(([kod, l]) => {
@@ -313,9 +333,16 @@ export function Kisiler() {
       {!secimModu ? <button className="btn kucuk" onClick={() => setSecimModu(true)} disabled={!sirali.length}>Seç</button> : <div className="kisi-arac-sec">
         <label className="kisi-hepsi"><input type="checkbox" aria-label="Listedeki tüm kişileri seç" checked={hepsiSecili} onChange={(e) => setSecili(e.target.checked ? new Set([...secili, ...sirali.map((k) => k.id)]) : new Set([...secili].filter((id) => !sirali.some((k) => k.id === id))))} /> {filtreVar ? "Süzülenlerin" : "Tümünün"} seçimi ({sirali.length})</label>
         {gorunenSecili.length > 0 && !silOnay && <><button className="btn kucuk" onClick={() => setSecili(new Set())}>Seçimi kaldır</button>{googleCiftYonlu(d) && gonderilebilir.length > 0 && <button className="btn kucuk" onClick={googleaGonder}>Google'a gönder ({gonderilebilir.length})</button>}{yetkiAktif("kayit.sil") && <button className="btn kucuk tehlike" onClick={() => setSilOnay(true)}>Toplu sil ({gorunenSecili.length})</button>}</>}
-        <button className="btn kucuk" onClick={() => { setSecimModu(false); setSecili(new Set()); setSilOnay(false); }}>Bitti</button>
+        {gorunenSecili.length > 0 && !silOnay && <button className="btn kucuk" id="toplu-rol-ac" onClick={() => setRolAcik(!rolAcik)}>{rolAcik ? "Rolü kapat" : "Rol ekle / kaldır"}</button>}
+        <button className="btn kucuk" onClick={() => { setSecimModu(false); setSecili(new Set()); setSilOnay(false); setRolAcik(false); }}>Bitti</button>
       </div>}
     </div>
+    {secimModu && rolAcik && gorunenSecili.length > 0 && !silOnay && <div className="kart yigin kucuk-bosluk" id="toplu-rol">
+      <div className="satir" style={{ justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}><b>{gorunenSecili.length} seçili kişiye rol</b>
+        <label className="satir" style={{ gap: 6 }}><input type="checkbox" id="toplu-rol-kaldir" checked={rolKaldir} onChange={(e) => setRolKaldir(e.target.checked)} /> Rolü kaldır</label></div>
+      <div className="cip-satir">{KISI_ROLLERI.map(([r, l]) => <button key={r} type="button" className="cip secilir" data-rol={r} onClick={() => topluRol(r, l)}>{rolKaldir ? "− " : "+ "}{l}</button>)}</div>
+      <p className="ipucu">Çipe dokununca seçili kişilere o rol {rolKaldir ? "kaldırılır" : "eklenir"}; diğer rolleri olduğu gibi kalır.</p>
+    </div>}
     {silOnay && <div className="hata-kutu" role="alert"><b>{gorunenSecili.length} kişi silinecek.</b> Bağlı oldukları {toplamBag} kayıttan kişi bağı kalkar (kayıtların kendisi silinmez).{gBagli ? <> <b>Google rehberinizden silinmez</b>{harici > 0 ? ` (${harici} kişi Google'a bağlı)` : ""}; silinen kişiler bir sonraki eşitlemede Anahtar'a geri de gelmez. İsterseniz Bağlantılar › "Silinenleri yeniden getir" ile geri alırsınız.</> : null}
       <div className="satir"><button className="btn tehlike" onClick={topluSil}>Evet, sil</button><button className="btn" onClick={() => setSilOnay(false)}>Vazgeç</button></div></div>}
     {gorunen.map((k) => { const sy = sayilar.get(k.id); return <React.Fragment key={k.id}>

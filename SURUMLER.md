@@ -5,6 +5,19 @@
 > Bu dosya `src/lib/surum.ts`'ten otomatik üretilir (`npm run demo`). Elle düzenlemeyin.
 > Dağıtılan dosyaların adı `ad_v<sürüm>_<gün><Ay><yıl>` biçimindedir (örn. `schema_v3.2_30Eylul2026.prisma`).
 
+## v3.49 · 2 Aralık 2026 — Rol çipi sayıları yanıltmıyor (rehberin tamamı yüklenir) · seçilen kişilere toplu rol ekleme · Notion "YATIRIMCI++" artık Yatırımcı ++
+
+- Kişiler › Filtrele › Rol: bir rol (ör. Yatırımcı) seçilince rehberin tamamı kendiliğinden yüklenir. Önce yalnızca talebe / portföye bağlı kişiler yüklü olduğu için çip sayıları eksik görünüyordu (ör. 7.800 kişilik rehberde "Yatırımcı 32"); kişi silinmiş değildi, yalnızca yüklenmemişti.
+- Rol çiplerinin altında, rehber tam yüklenmemişken "Sayılar yüklü N / M kişiye göre" uyarısı ve "Hepsini yükle" bağlantısı çıkar.
+- Kişiler › Seç › "Rol ekle / kaldır": seçilen kişilere topluca rol eklenir ya da kaldırılır (varolan roller korunur). "Rolü kaldır" kutusu işaretlenince aynı çipler rolü kaldırır.
+- Notion içe aktarmasında "YATIRIMCI++" etiketi artık YATIRIMCI_VIP (Yatırımcı ++) rolüne düşer; önce düz Yatırımcı olarak aktarılıyordu, bu yüzden ++ ayrımı kayboluyordu. Google etiketlerinde ("Yatırımcı ++", "VIP") ayrım zaten doğruydu.
+
+**Demo'da test edilecekler**
+
+- [ ] Kişiler › Filtrele › Rol › Yatırımcı: rehber tam değilse kendiliğinden yüklenmeye başlar, sayı artar. Çiplerin altındaki "Sayılar yüklü N / M kişiye göre" satırı yüklenme bitince kaybolur.
+- [ ] Kişiler › Seç › listedekileri seç › "Rol ekle / kaldır" › "Yatırımcı ++" çipi: "N kişide Yatırımcı ++ rolü eklendi" bildirimi çıkmalı, kartlarda rozet görünmeli.
+- [ ] Aynı panelde "Rolü kaldır" kutusunu işaretleyip çipe basın: rol geri alınmalı.
+
 ## v3.48 · 2 Aralık 2026 — Kayıt detayında "Kim görür?" düğmesi: Ofise açık (varsayılan) · Yalnız ben
 
 - Talep / portföy detayında küçük bir düğme: "👥 Ofise açık" (varsayılan) ↔ "🔒 Yalnız ben". Yalnız ben seçilince kayıtı ofisteki diğer danışmanlar (ve onların eşleşmeleri) görmez; kaydı giren ve ofis yöneticisi görmeye devam eder.

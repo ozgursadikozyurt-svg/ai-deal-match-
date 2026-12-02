@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.48 · 2 Aralık 2026 Anahtar CRM v3.48 — "Kim görür?" düğmesi (Ofise açık / Yalnız ben) */
+ * Anahtar CRM v3.49 · 2 Aralık 2026 Anahtar CRM v3.48 — "Kim görür?" düğmesi (Ofise açık / Yalnız ben) */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import React from "react";
@@ -11,7 +11,7 @@ import { ac } from "./yardimci-arayuz";
 
 const ornek = ornekVeriyiKur();
 
-test("sürüm 3.48 kayıtlı", () => { assert.equal(SURUM_GECMISI[0].surum, "3.48"); });
+test("sürüm 3.48 kayıtlı", () => { assert.ok(SURUM_GECMISI.some((x) => x.surum === "3.48")); });
 
 test("doğrulama: gorunurluk OFIS / OZEL kabul edilir, boş olabilir, başka değer reddedilir", () => {
   const sema = KayitTemel.shape.gorunurluk;

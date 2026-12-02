@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.48 · 2 Aralık 2026
+ * Anahtar CRM v3.49 · 2 Aralık 2026
  * İzleme ekranında ayrıntılı arama + filtre + sıralama; "Sırala" düğmesi uzun etiket yazmaz;
  * eşleşme kartında kıyas şeridi (istenen → olan + fark); mobil sağlamlaştırma kuralları.
  */

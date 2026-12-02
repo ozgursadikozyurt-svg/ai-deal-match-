@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.48 · 2 Aralık 2026 Anahtar CRM v3.19 — puanlama (eksik veri) ve fırsat önceliği */
+ * Anahtar CRM v3.49 · 2 Aralık 2026 Anahtar CRM v3.19 — puanlama (eksik veri) ve fırsat önceliği */
 import { test } from "node:test";
 import { ac } from "./yardimci-arayuz";
 import assert from "node:assert/strict";
