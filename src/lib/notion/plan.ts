@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.43 · 25 Ekim 2026
+ * Anahtar CRM v3.48 · 2 Aralık 2026
  * Notion → Anahtar içe aktarma planlayıcısı (saf). Ne ekleneceğine, neyin güncelleneceğine, neyin çakıştığına
  * karar verir; uygulamayı sunucu (Prisma) ya da demo (tarayıcı deposu) yapar.
  *

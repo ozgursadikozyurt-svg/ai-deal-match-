@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.43 · 25 Ekim 2026 (v3.31: hoşgörülü arama — birkaç harf, sırasız kelimeler, Türkçe harf duyarsız, notlar ve telefon rakamları)
+ * Anahtar CRM v3.48 · 2 Aralık 2026 (v3.31: hoşgörülü arama — birkaç harf, sırasız kelimeler, Türkçe harf duyarsız, notlar ve telefon rakamları)
  * (v3.13'ten; v3.7: ara / WhatsApp düğmeleri, sıralama, görüşme notları)
  * v3.21 — çift yönlü Google: elle eklenen kişi ve bağlı kişideki düzeltme "Google'a gönderilecek" olur; silinen kişi Google'dan silinmez.
  * Demo — Kişiler: kişi seçici (yazdıkça arama, çoklu seçim, rol, + ile anında ekleme), kişi listesi ve kişi kartı.
@@ -134,6 +134,8 @@ export function Kisiler() {
   // arama yazılınca rehberin kalanı da gelir: yoksa yüklenmemiş kişi "yok" sanılırdı
   useEffect(() => { if (q.trim() && rehber.sonraki != null && !rehber.yukluyor && !rehber.hata) void rehberiYukle(guncelle, { hepsi: true }); }, [q]); // eslint-disable-line react-hooks/exhaustive-deps
   const [roller, setRoller] = useKalici<string[]>("kisiler.roller", []);
+  // v3.47 — Emlakçı seçiliyken uzmanlık alt filtresi (Depo / Fabrika / Konut…): yalnızca emlakçıları daraltır
+  const [uzmanlik, setUzmanlik] = useKalici<string[]>("kisiler.uzmanlik", []);
   const [kaynaklar, setKaynaklar] = useKalici<string[]>("kisiler.kaynaklar", []);
   const [bag, setBag] = useKalici<"" | "TALEP" | "PORTFOY" | "YOK">("kisiler.bag", "");   // v3.15: bağlı kayıt türü
   const [tel, setTel] = useKalici<"" | "VAR" | "YOK">("kisiler.tel", "");                  // v3.15: telefonu var / yok
@@ -187,6 +189,7 @@ export function Kisiler() {
   const kayitSay = (id: string, tip?: string) => { const x = sayilar.get(id); return !x ? 0 : tip === "TALEP" ? x.t : tip === "PORTFOY" ? x.p : tip ? 0 : x.n; };
   const kSay = (id: string) => kayitSay(id);
   const kaynakTutar = (k: Kisi, x: string) => (x === "GOOGLE" ? !!k.googleResourceName : x === "NOTION" ? !!k.notionId : kaynakOf(k) === x);
+  const uzmanlikAktif = useMemo(() => (roller.includes("EMLAKCI") ? uzmanlik : []), [roller, uzmanlik]); // Emlakçı seçili değilse uzmanlık süzgeci uygulanmaz
   const liste = useMemo(() => d.kisiler.filter((k) => {
     if (!sorgu.bos) {
       // v3.15: arama ad, şirket, telefonlar, e-posta, referans, not ve rol adlarında (v3.22.2: kişi başına metin bir kez üretilir)
@@ -198,17 +201,21 @@ export function Kisiler() {
       }
     }
     if (roller.length) { const rolsuz = roller.includes(ROLSUZ) && !k.roller.length; if (!rolsuz && !k.roller.some((r) => roller.includes(r))) return false; }
+    if (uzmanlikAktif.length) { // v3.47 — emlakçı uzmanlığı: başka bir seçili rolü de olan kişi bu süzgeçle elenmez
+      const digerRol = k.roller.some((r) => r !== "EMLAKCI" && roller.includes(r));
+      if (!digerRol && !uzmanlikUyar(k, uzmanlikAktif)) return false;
+    }
     if (kaynaklar.length && !kaynaklar.some((x) => kaynakTutar(k, x))) return false;
     if (bag === "YOK" ? kayitSay(k.id) > 0 : bag ? kayitSay(k.id, bag) === 0 : false) return false;
     if ((tel === "VAR" && !k.telefon) || (tel === "YOK" && k.telefon)) return false;
     if (!sahipSuzgeciUyar(sahipler.get(k.id), sahip, sahipAile)) return false; // v3.37
     return true;
-  }), [d.kisiler, sorgu, gorusmeNorm, roller, kaynaklar, bag, tel, sayilar, sahipler, sahip, sahipAile]); // eslint-disable-line react-hooks/exhaustive-deps
+  }), [d.kisiler, sorgu, gorusmeNorm, roller, uzmanlikAktif, kaynaklar, bag, tel, sayilar, sahipler, sahip, sahipAile]); // eslint-disable-line react-hooks/exhaustive-deps
   const siralamaSecenekleri = useMemo(() => kisiSiralama((id) => sayilar.get(id)?.n ?? 0, (id) => sahipler.get(id)?.enEskiKapanma ?? null), [sayilar, sahipler]);
   const sirali = useMemo(() => siralaUygula(liste, sr, siralamaSecenekleri), [liste, sr, siralamaSecenekleri]);
   const gorunen = sirali.length > limit ? sirali.slice(0, limit) : sirali;
   // Süzgeç / arama / sıralama gerçekten değişince liste başa (ilk parçaya) döner; kişi kartından Geri dönüşte açık parça korunur
-  const suzImzasi = JSON.stringify([qGec, roller, kaynaklar, bag, tel, sr, sahip, sahipAile]);
+  const suzImzasi = JSON.stringify([qGec, roller, uzmanlikAktif, kaynaklar, bag, tel, sr, sahip, sahipAile]);
   const oncekiSuz = useRef(suzImzasi);
   useEffect(() => { if (oncekiSuz.current !== suzImzasi) { oncekiSuz.current = suzImzasi; setLimit(KISI_SAYFA); } }, [suzImzasi, setLimit]);
   const sonRef = useRef<HTMLDivElement>(null);
@@ -218,9 +225,9 @@ export function Kisiler() {
     o.observe(el); return () => o.disconnect();
   }, [gorunen.length, sirali.length, setLimit]);
   const gorunenSecili = sirali.filter((k) => secili.has(k.id)); // yalnızca ekranda görünen ve seçili olanlar işlenir (filtre değişince gizli seçimler silinmez)
-  const filtreSayisi = roller.length + kaynaklar.length + (bag ? 1 : 0) + (tel ? 1 : 0) + (sahip ? 1 : 0) + sahipAile.length;
+  const filtreSayisi = roller.length + uzmanlikAktif.length + kaynaklar.length + (bag ? 1 : 0) + (tel ? 1 : 0) + (sahip ? 1 : 0) + sahipAile.length;
   const filtreVar = !!(q || filtreSayisi);
-  const temizle = () => { setQ(""); setRoller([]); setKaynaklar([]); setBag(""); setTel(""); setSahip(""); setSahipAile([]); };
+  const temizle = () => { setQ(""); setRoller([]); setUzmanlik([]); setKaynaklar([]); setBag(""); setTel(""); setSahip(""); setSahipAile([]); };
   const aileAd = (kod: string) => MULK_AILELERI.find((a) => a.kod === kod)?.etiket ?? kod;
   const sahipSay = (tur: SahipSuzgeci) => d.kisiler.filter((k) => sahipSuzgeciUyar(sahipler.get(k.id), tur, sahipAile)).length;
   // v3.21 — Google
@@ -261,6 +268,7 @@ export function Kisiler() {
     {/* v3.16 — dağınık çip satırları tek "Filtrele" menüsünde toplandı (rol · kaynak · kayıt · telefon) */}
     {filtreSayisi > 0 && <div className="aktif-filtreler">{[
       ...roller.map((r) => ({ e: r === ROLSUZ ? "Rolü yok" : rolAd(r), k: () => setRoller(roller.filter((x) => x !== r)) })),
+      ...uzmanlikAktif.map((a) => ({ e: `Emlakçı uzmanlığı: ${a === UZMANLIK_YOK ? "girilmemiş" : aileAd(a)}`, k: () => setUzmanlik(uzmanlik.filter((x) => x !== a)) })),
       ...kaynaklar.map((x) => ({ e: KAYNAK_ETIKET[x], k: () => setKaynaklar(kaynaklar.filter((y) => y !== x)) })),
       ...(bag ? [{ e: bag === "YOK" ? "Kaydı olmayanlar" : bag === "TALEP" ? "Talebi olanlar" : "Portföyü olanlar", k: () => setBag("") }] : []),
       ...(tel ? [{ e: tel === "VAR" ? "Telefonu olanlar" : "Telefonu olmayanlar", k: () => setTel("") }] : []),
@@ -278,6 +286,14 @@ export function Kisiler() {
       </details>
       <details open><summary>Rol <small className="ipucu">{roller.length ? `${roller.length} seçili` : "Tümü"}</small></summary>
         <div className="cip-satir">{[...KISI_ROLLERI, [ROLSUZ, "Rolü yok"] as [string, string]].map(([r, l]) => { const n = r === ROLSUZ ? d.kisiler.filter((k) => !k.roller.length).length : d.kisiler.filter((k) => k.roller.includes(r)).length; const on = roller.includes(r); if (!n && !on && r === ROLSUZ) return null; return <button key={r} className={cx("cip secilir", on && "on")} style={!n && !on ? { opacity: 0.55 } : undefined} onClick={() => setRoller(on ? roller.filter((x) => x !== r) : [...roller, r])}>{l} <small>{n}</small></button>; })}</div>
+        {roller.includes("EMLAKCI") && <div className="fp-uzmanlik" id="fp-uzmanlik">
+          <div className="alan-etiket">Emlakçı uzmanlığı <small className="ipucu">{uzmanlik.length ? `${uzmanlik.length} seçili` : "Tümü"} · yalnızca emlakçıları daraltır</small></div>
+          <div className="cip-satir">{[...MULK_AILELERI.map((a) => [a.kod, a.etiket] as [string, string]), [UZMANLIK_YOK, "Uzmanlığı girilmemiş"] as [string, string]].map(([kod, l]) => {
+            const n = d.kisiler.filter((k) => k.roller.includes("EMLAKCI") && uzmanlikUyar(k, [kod])).length; const on = uzmanlik.includes(kod);
+            if (!n && !on) return null;
+            return <button key={kod} type="button" className={cx("cip secilir", on && "on")} aria-pressed={on} onClick={() => setUzmanlik(on ? uzmanlik.filter((x) => x !== kod) : [...uzmanlik, kod])}>{l} <small>{n}</small></button>;
+          })}</div>
+        </div>}
       </details>
       <details><summary>Kaynak <small className="ipucu">{kaynaklar.length ? `${kaynaklar.length} seçili` : "Tümü"}</small></summary>
         <div className="cip-satir">{["GOOGLE", ...(notionAcik() ? ["NOTION"] : []), "WHATSAPP", "MANUEL"].map((x) => { const n = d.kisiler.filter((k) => kaynakTutar(k, x)).length; if (!n) return null; const on = kaynaklar.includes(x); return <button key={x} className={cx("cip secilir", on && "on")} onClick={() => setKaynaklar(on ? kaynaklar.filter((y) => y !== x) : [...kaynaklar, x])}>{KAYNAK_ETIKET[x]} <small>{n}</small></button>; })}</div>
@@ -326,6 +342,11 @@ export function Kisiler() {
 }
 
 const ROLSUZ = "__ROLSUZ";
+/** v3.47 — emlakçının uzmanlığı hiç girilmemişse (içe aktarılan binlerce kişide çoğu böyle) */
+export const UZMANLIK_YOK = "__UZMANLIKSIZ";
+/** Kişi, seçilen uzmanlık kodlarından birine sahip mi? (UZMANLIK_YOK: hiç uzmanlığı girilmemiş) */
+export const uzmanlikUyar = (k: { uzmanlikAileleri: string[] }, kodlar: string[]): boolean =>
+  kodlar.some((c) => (c === UZMANLIK_YOK ? !k.uzmanlikAileleri.length : k.uzmanlikAileleri.includes(c)));
 /** v3.22.2 — Kişiler listesi bu kadarlık parçalarla çizilir (7.800 kartın hepsi birden DOM'a girince telefon donuyordu) */
 const KISI_SAYFA = 60;
 /** Arama dizini kişi başına bir kez üretilir (kişi nesnesi değişmedikçe); rol adları ve görüşme notları ayrıca eklenir (özel roller yeniden adlandırılabilir) */

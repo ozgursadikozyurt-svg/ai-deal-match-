@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.46 · 28 Ekim 2026
+ * Anahtar CRM v3.48 · 2 Aralık 2026
  * Demo uygulaması — gerçek uygulamanın kurallarını (doğrulama, konum çözücü + öğrenme, teknik alanlar,
  * eşleştirme önizlemesi, WhatsApp içe aktarma, Gemini şeması) tarayıcıda örnek veriyle çalıştırır.
  * Derleme: npm run demo  →  dist/anahtar-ai-demo_<sürüm>.html
@@ -64,7 +64,7 @@ import { PaylasimAyarlari, CalismaIliAyari } from "./ayarlar-ek";
 import { CanliAyarKarti } from "./canli-ayar";
 import { Fotograflar } from "./fotograflar";
 import { PortfoyPaylas } from "./paylas";
-import { useSahiplik, SahiplikCipleri, SahiplikRozeti, SahiplikSecici, SahiplikAyarlari, sahiplikSay } from "./sahiplik";
+import { useSahiplik, SahiplikCipleri, SahiplikRozeti, SahiplikSecici, GorunurlukDugmesi, SahiplikAyarlari, sahiplikSay } from "./sahiplik";
 import { KapakKucuk } from "./fotograflar";
 import { GelenKutusuKarti, useGelenRozet, kutuOzetYukle } from "./gelen-kutusu";
 import { TopluKaynakSecici } from "./kaynak-secici";
@@ -92,7 +92,7 @@ function AnaSayfa({ donus }: { donus?: boolean } = {}) {
   return <div className="yigin">
     <div className="karsilama"><h1>{(() => { const h = new Date().getHours(); return h < 11 ? "Günaydın" : h < 18 ? "İyi günler" : "İyi akşamlar"; })()} Özgür</h1></div>
     {/* v3.30 — gözden kaçmasın: süre ve eşitleme uyarıları en üstte */}
-    <DikkatSeridi ek={cakismaSay > 0 ? <button type="button" className="dikkat-cip uyari" onClick={() => git({ ad: "baglantilar" })}><b>{cakismaSay}</b> eşitleme çakışması</button> : undefined} />
+    <DikkatSeridi cakisma={cakismaSay} />
     {/* v3.36 — Özgür (19 Eki 2026): Benim ve ofisim / Bugün, Anahtar AI kutusunun altında */}
     <AkilliKutu donus={donus} />
     <section className="kart benim-kisayol" aria-label="Benim ve ofisim">
@@ -292,6 +292,7 @@ function Detay({ id }: { id: string }) {
       <h2 className="d-baslik">{baslikOf(v)}</h2>
       {v.aciklama && <p className="d-aciklama">{v.aciklama}</p>}
       <SahiplikSecici k={k} />
+      <GorunurlukDugmesi k={k} />
       <div className="izgara">
         <div><span>{talep ? "Bütçe" : "Fiyat"}</span><b>{fiyatOf(v)}</b></div>
         {/* v3.37 — ilan numarası fiyatın yanında; dokununca portalda açılır, numara kopyalanır */}

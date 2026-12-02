@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.44 · 27 Ekim 2026
+ * Anahtar CRM v3.48 · 2 Aralık 2026
  * İşlemler ekranı Polaris düzeninde: özet kutuları, tür / ay süzgeçleri, renkli tablo + TOTAL,
  * grafikler, "Kimden iş geldi?"; işlem detayında paylaşılan kişi, referans ve taraflar.
  */
@@ -90,7 +90,7 @@ test("ekran: altı rakam, tür cipleri, ay seçimi ve CSV düğmesi", () => {
   // v3.45 — altı renkli kutu tek bir rakam şeridine dönüştü; rakamların kendisi aynı
   for (const s of ["bana kalan (tahsil edilen)", "Aylık ortalama", "Yıl hedefine kalan", "Satış", "Kiralama", "Reklamdan gelen"]) assert.ok(h.includes(s), s + " rakamı yok");
   assert.equal((h.match(/class="rakam[ "]/g) ?? []).length, 6);
-  for (const s of ["Hepsi", "Bütün aylar", "CSV indir", "+ Yeni işlem"]) assert.ok(h.includes(s), s + " yok");
+  for (const s of ["Hepsi", "Bütün aylar", "Excel indir", "+ Yeni işlem"]) assert.ok(h.includes(s), s + " yok");
 });
 
 test("ekran: tablo sütunları, TOTAL satırı ve kart listesi birlikte var", () => {

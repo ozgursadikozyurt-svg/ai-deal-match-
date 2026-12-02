@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.44.1 · 27 Ekim 2026
+ * Anahtar CRM v3.48 · 2 Aralık 2026
  * İŞLEMLER — kapanan satış / kiralama ve komisyon (yalnızca ofis yöneticisi: islem.yonet).
  *
  * v3.44 — ekran Polaris'teki "İş planı · İşlemler" düzeninde yeniden kuruldu:
@@ -8,7 +8,7 @@
  *   · renkli tablo (geniş ekran) ve kart listesi (telefon), altında TOTAL satırı
  *   · aylara göre gelir çubuk grafiği (çubuğa dokun → o ay) ve gelirin paylaşımı halka grafiği
  *   · "Kimden iş geldi?" — referans ve taraflara göre kişi bazlı özet
- *   · CSV indir
+ *   · Excel indir (v3.47: CSV yerine .xlsx — işlem listesi + aylık P&L)
  * Form Polaris'teki kadar ayrıntılı: tür (Satış/Kiralama/Diğer), paylaşılan kişi + telefonu,
  * referans (işi kim getirdi) ve rehberden taraflar.
  * P&L kuralı değişmedi: "bana kalan" tahsilat ayına yazılır; tahsilat tarihi boşsa "bekleyen" (src/lib/domain/islem.ts).
@@ -27,6 +27,8 @@ import {
   type IslemTuru, type TarafRolu,
 } from "../src/lib/domain/islem";
 import { YIL_HEDEFI_VARSAYILAN } from "../src/lib/domain/ayarlar";
+import { xlsxIndir } from "../src/lib/xlsx-yaz";
+import { islemSayfalari } from "../src/lib/islem-excel";
 
 export interface IslemTarafi { kisiId: string | null; rol: TarafRolu; ad?: string; telefon?: string | null }
 export interface Islem {
@@ -230,15 +232,12 @@ export function IslemlerEkrani() {
   });
   const tarafSil = (i: number) => setDuzen((x) => x && { ...x, f: { ...x.f, taraflar: x.f.taraflar.filter((_, j) => j !== i) } });
 
-  const csvIndir = () => {
-    const bas = ["Tarih", "Ay", "Tür", "Liste (işlem)", "Bana Kalan", "Fiyat", "Paylaşımlı", "Ofise", "Paylaşılan kişi", "Telefonu", "Referans", "Taraflar", "Açıklama", "Reklamdan gelen"];
-    const alan = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const satir = (x: Islem) => [gunYaz(x.tarih), Number((x.tahsilatTarihi ?? x.tarih).slice(5, 7)), ISLEM_TURU_ETIKET[x.tur], x.baslik, x.banaKalan ?? "", x.bedel ?? "", x.paylasilan ?? "", x.ofisPayi ?? "",
-      x.paylasilanAd ?? "", x.paylasilanTelefon ?? "", x.referansAd ?? "", (x.taraflar ?? []).map((t) => `${t.ad} (${TARAF_ROLU_ETIKET[t.rol]})`).join("; "), x.aciklama ?? "", x.reklam ? "EVET" : ""].map(alan).join(";");
-    const csv = "﻿" + [bas.map(alan).join(";"), ...gorunen.map(satir)].join("\r\n");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-    a.download = `islemler-${yil}.csv`; a.click(); URL.revokeObjectURL(a.href);
+  // v3.47 (Özgür, 2 Ara 2026): CSV değil gerçek Excel — iki sayfa: işlem listesi (ekrandaki süzgece göre, altında canlı toplam) + aylık P&L
+  const excelIndir = () => {
+    try {
+      xlsxIndir(`islemler-${yil}`, islemSayfalari(gorunen, yilinkiler, yil, hedef));
+      bildir(`Excel indirildi — ${gorunen.length} işlem + Aylık P&L ${yil}`);
+    } catch (e: any) { setHata(`Excel hazırlanamadı: ${e?.message ?? e}`); }
   };
 
   const kisiGit = (id?: string | null) => id && kisiler.some((k) => k.id === id) ? () => git({ ad: "kisi", id }) : undefined;
@@ -253,7 +252,7 @@ export function IslemlerEkrani() {
       <div><div className="ust-etiket">İş planı {yil} · işlemler</div><h2>İşlemler {yil}</h2></div>
       <div className="satir sar">
         <button className="btn birincil" onClick={() => ac()}>+ Yeni işlem</button>
-        <button className="btn" onClick={csvIndir} disabled={!gorunen.length}>CSV indir</button>
+        <button className="btn" id="islem-excel" onClick={excelIndir} disabled={!gorunen.length} title="Excel (.xlsx): işlem listesi + aylık P&L sayfası">Excel indir</button>
       </div>
     </div>
     <p className="ipucu">Kapanan satış ve kiralamalar ile komisyonu. "Bana kalan" tahsilat ayına yazılır; tahsilatı girilmeyen işlem "bekleyen"de durur. Polaris'in İşlemler ve P&amp;L sekmeleri bu kayıtları okur. Bu ekranı yalnızca ofis yöneticisi görür.</p>

@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.46 · 28 Ekim 2026
+ * Anahtar CRM v3.48 · 2 Aralık 2026
  * ÇOK OFİSLİ ÇEKİRDEK (kiracılık / multi-tenancy).
  *
  * Tek Supabase veritabanında birden çok emlak ofisi barınır. Her ofise ait satırda "ofisId" vardır.

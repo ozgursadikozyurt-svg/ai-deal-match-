@@ -1,3 +1,4 @@
+// Anahtar CRM v3.48 · 2 Aralık 2026
 // Anahtar CRM — tanıtım sitesi üreticisi.
 // site/sayfalar/**/*.html parçalarını ortak <head>, üst menü ve alt bilgiyle sarar; site.css / site.js'i, sitemap.xml'i
 // ve IndexNow anahtar dosyasını yazar.

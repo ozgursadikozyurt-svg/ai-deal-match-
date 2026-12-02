@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.43 · 25 Ekim 2026
+ * Anahtar CRM v3.48 · 2 Aralık 2026
  * KAMPANYA — reklam kampanyaları ve elle girilen aylık harcama.
  *
  * Basit bağ: bir kayıt kampanyaya `kayit.ilkKaynakDetay` = kampanya adı ile bağlanır. Bu yüzden ad oluşturulduktan sonra

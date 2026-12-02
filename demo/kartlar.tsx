@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.43 · 25 Ekim 2026
+ * Anahtar CRM v3.48 · 2 Aralık 2026
  * Demo — eşleşme kartı, eşleştirme tercihleri (eski "Talep DNA" kartı), kapatılabilir bilgi kutusu.
  */
 import React, { useState } from "react";
@@ -131,8 +131,14 @@ export function kiyaslar(e: Eslesme): Kiyas[] {
   }
   return l;
 }
+/**
+ * v3.47 (Özgür, 2 Ara 2026): "eşleşen kriterler varsa fazla açıklama ve bilgiye gerek yok" — kriter tutuyorsa
+ * (bütçe içinde, alan aralıkta, istenen oda / kat) kartta yazılmaz; yalnızca TUTMAYAN ya da doğrulanamayan kriterler
+ * "istenen → olan" olarak görünür. Hepsi tutuyorsa şerit hiç çıkmaz. Eşleşme detayındaki kriter dökümü tümünü göstermeye devam eder.
+ */
+export const sapmalar = (l: Kiyas[]): Kiyas[] => l.filter((k) => k.ton !== "iyi");
 function KiyasSeridi({ e }: { e: Eslesme }) {
-  const l = kiyaslar(e);
+  const l = sapmalar(kiyaslar(e));
   if (!l.length) return null;
   return <div className="es2-kiyas" aria-label="Talep ile portföyün karşılaştırması">
     {l.map((k) => <div key={k.ad} className={"ek-satir" + (k.ton ? " t-" + k.ton : "")}>
@@ -165,7 +171,7 @@ export function EslesmeKarti({ e, sec }: { e: Eslesme; sec?: { acik: boolean; de
     return (
       <div className={"es2-taraf " + (talep ? "t" : "p")}>
         <div className="es2-et">
-          <span>{ad}</span><i className="es2-et-alt">{talep ? "müşteri istiyor" : "önerilen mülk"}</i>
+          <span>{ad}</span>
           <SahiplikRozeti s={sahip(k.veri).tur} /><KimPill v={k.veri} />
           {acil && <Pill ton="kotu">{etiket(k.veri.aciliyet)}</Pill>}
           {!talep && e.s.tipUyumu.oran < 0.9 && <span className="benzer-rozet">benzer tip</span>}

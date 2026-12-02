@@ -5,6 +5,32 @@
 > Bu dosya `src/lib/surum.ts`'ten otomatik üretilir (`npm run demo`). Elle düzenlemeyin.
 > Dağıtılan dosyaların adı `ad_v<sürüm>_<gün><Ay><yıl>` biçimindedir (örn. `schema_v3.2_30Eylul2026.prisma`).
 
+## v3.48 · 2 Aralık 2026 — Kayıt detayında "Kim görür?" düğmesi: Ofise açık (varsayılan) · Yalnız ben
+
+- Talep / portföy detayında küçük bir düğme: "👥 Ofise açık" (varsayılan) ↔ "🔒 Yalnız ben". Yalnız ben seçilince kayıtı ofisteki diğer danışmanlar (ve onların eşleşmeleri) görmez; kaydı giren ve ofis yöneticisi görmeye devam eder.
+- Yeni kayıtlar her zaman "Ofise açık" başlar (veritabanı varsayılanı değişmedi). Kişiler daha önce olduğu gibi yalnızca ekleyene özel kalır.
+- Sunucu koruması: bir danışman başkasının kaydının görünürlüğünü değiştiremez (kaydı sahibinden gizleyemez); yönetici ve kaydı giren değiştirebilir.
+
+**Demo'da test edilecekler**
+
+- [ ] Bir talebi / portföyü açın → "Kim görür?" satırında "👥 Ofise açık" yazar. Düğmeye dokunun → "🔒 Yalnız ben", altta açıklama değişir. Tekrar dokunun → ofise açılır.
+- [ ] Canlıda: ikinci bir danışman hesabıyla girin; "Yalnız ben" yaptığınız kayıt onun listesinde ve eşleşmelerinde görünmemeli; ofis yöneticisi hesabında görünmeli.
+
+## v3.47 · 2 Aralık 2026 — İşlemler Excel (.xlsx) olarak indirilir; Ana Sayfa uyarı şeridi kapatılabilir; Kişiler'de emlakçı uzmanlık filtresi; eşleşme kartı sadeleşti
+
+- İşlemler › "Excel indir": CSV yerine gerçek Excel (.xlsx). Sayfa 1 "İşlemler {yıl}" — ekrandaki liste (arama / tür / ay süzgecine göre), tarihler gerçek tarih, tutarlar gerçek sayı (₺ biçimli), başlık satırı sabit ve süzgeçli, altında canlı SUM toplamı (Bana kalan, Fiyat, Paylaşımlı, Ofise). Sayfa 2 "Aylık P&L {yıl}" — 12 ayın "bana kalan" toplamı (tahsilat ayına göre, Polaris P&L ile aynı kural), işlem / satış / kiralama adedi, kümülatif. Sayfa 3 "Özet" — tahsil edilen, bekleyen, yıl hedefi ve hedefe kalan. Dış kütüphane yok (yalnızca pakette olan fflate); src/lib/xlsx-yaz.ts.
+- Ana Sayfa Dikkat şeridi ("234 kaydın süresi doldu · 31 kayıt 5 gün içinde… · 91 eşitleme çakışması") sağ üstte ✕ ile kapatılır. Kapatma kalıcıdır (tarayıcı hatırlar): her açılışta yeniden çıkmaz. Yalnızca YENİ bir şey olunca geri gelir — süresi dolan kayıt sayısı kapatıldığı andakinden artarsa ya da eşitleme çakışması artarsa. Sarı / gri (5 ve 14 gün) sayıları tek başına şeridi geri getirmez. Süre uzatılıp sayı azalırsa eşik de aşağı iner.
+- Kişiler › Filtrele › Rol: "Emlakçı" seçilince altında "Emlakçı uzmanlığı" çipleri (Depo / Fabrika / Konut… ve sayıları, ayrıca "Uzmanlığı girilmemiş") çıkar. Birden çok uzmanlık seçilebilir (veya). Yalnızca emlakçıları daraltır: emlakçı + alıcı birlikte seçiliyse alıcılar elenmez. Seçim aktif filtre çipinde görünür, Temizle ile kalkar.
+- Eşleşme kartı: Talep / Portföy başlıklarındaki "müşteri istiyor" ve "önerilen mülk" yazıları kaldırıldı (başlıklar zaten Talep ve Portföy diyor).
+- Eşleşme kartı kıyas şeridi: tutan kriterler artık yazılmaz ("Bütçe ≤ 4,3 mn ₺ → 3,3 mn ₺ bütçe içinde", "Oda 1+1 → 1+1 istenen oda" gibi). Yalnızca TUTMAYAN ya da doğrulanamayan kriter "istenen → olan" olarak görünür; hepsi tutuyorsa şerit hiç çıkmaz. Eşleşme detayındaki kriter dökümü tümünü göstermeye devam eder.
+
+**Demo'da test edilecekler**
+
+- [ ] Ayarlar › İşlemler › "Excel indir": islemler-2026.xlsx inmeli; Excel'de açınca iki-üç sayfa (İşlemler, Aylık P&L, Özet), tarihler tarih, tutarlar sayı, altta TOPLAM satırı olmalı. Bir ay seçip tekrar indirin: İşlemler sayfası yalnızca o ayı, Aylık P&L yılın tamamını göstermeli.
+- [ ] Ana Sayfa: Dikkat şeridinin sağ üstündeki ✕'e basın → şerit kapanmalı; sayfayı yenileyin → kapalı kalmalı. (Yeni bir kaydın süresi dolunca ya da çakışma artınca yeniden çıkar.)
+- [ ] Kişiler › Filtrele › Rol: Emlakçı'ya basın → altında "Emlakçı uzmanlığı" çipleri çıkmalı; "Depo" seçince yalnızca depo uzmanı emlakçılar kalmalı. "Uzmanlığı girilmemiş" ile eksik olanları bulun.
+- [ ] Eşleşmeler: kartlarda "müşteri istiyor" / "önerilen mülk" yazmamalı; bütçe ve oda tutan kartta kıyas şeridi hiç görünmemeli, bütçeyi aşan kartta yalnızca "Bütçe … %12 üstünde" satırı çıkmalı.
+
 ## v3.46 · 28 Ekim 2026 — Güvenlik denetimi: yapay zekâ anahtarı sızıntısı ve ofisler arası yazma açığı kapatıldı; plan sınırları sunucuda uygulanıyor
 
 - KRİTİK — yapay zekâ anahtarı: "Bağlantıyı dene" (/api/ai/dene) gövdeden gelen adresi kabul ediyordu; giriş yapmış herhangi bir kullanıcı kendi sunucusunun adresini yazıp platformun AI_API_KEY anahtarını ele geçirebilirdi. Anahtar artık yalnızca bilinen sağlayıcılara (Gemini, Groq, Cerebras, Mistral, OpenRouter, OpenAI) gider; ek adres gerekirse Cloudflare değişkeni AI_IZINLI_ALANLAR.

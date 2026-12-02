@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.43 · 25 Ekim 2026
+ * Anahtar CRM v3.48 · 2 Aralık 2026
  * Demo — "Benim / Ofisim" işareti: kart rozeti, kayıt detayındaki seçici, hızlı süzgeç ve Ayarlar kartı.
  * Kural src/lib/domain/sahiplik.ts'de (saf fonksiyon). Burada yalnızca arayüz ve depo bağlantısı var.
  */
@@ -60,6 +60,18 @@ export function SahiplikSecici({ k }: { k: Kayit }) {
     <span className="ipucu">Kimin?</span>
     <div className="sahip-seg">{SEC.map(([x, l]) => <button key={String(x)} type="button" className={cx((v.isaret ?? null) === x && "on")} onClick={() => isaretle(x)}>{l}</button>)}</div>
     <small className="ipucu">{sonuc.tur ? `${sonuc.tur === "BENIM" ? "Benim" : "Ofisim"} · ${NEDEN[sonuc.neden ?? ""] ?? ""}` : v.isaret === "DIS" ? "Başkasının (elle)" : "Benim / ofisim değil"}{bos && !v.isaret ? <> · <button type="button" className="link-btn" onClick={() => git({ ad: "ayarlar" })}>telefonlarınızı tanıtın</button></> : null}</small>
+  </div>;
+}
+
+/** v3.48 — Kayıt detayında: kim görür? Varsayılan "Ofise açık"; "Yalnız ben" kaydı meslektaşlardan gizler (ofis yöneticisi yine görür). */
+export function GorunurlukDugmesi({ k }: { k: Kayit }) {
+  const { kayitKaydet, bildir } = useDepo();
+  const ozel = k.veri.gorunurluk === "OZEL";
+  const degistir = () => { const y = ozel ? "OFIS" : "OZEL"; kayitKaydet({ ...k, veri: { ...k.veri, gorunurluk: y } as Veri }); bildir(y === "OZEL" ? "Kayıt yalnızca size görünür" : "Kayıt ofise açıldı"); };
+  return <div className="sahip-secici" role="group" aria-label="Kim görür">
+    <span className="ipucu">Kim görür?</span>
+    <div className="sahip-seg"><button type="button" id="gorunurluk-dugme" className={cx(ozel && "on")} aria-pressed={ozel} onClick={degistir} title={ozel ? "Tekrar ofise açmak için dokunun" : "Meslektaşlarınızdan gizlemek için dokunun"}>{ozel ? "🔒 Yalnız ben" : "👥 Ofise açık"}</button></div>
+    <small className="ipucu">{ozel ? "Yalnızca siz ve ofis yöneticisi görür; eşleşmelere de yalnızca sizin ekranınızda girer." : "Ofisteki herkes görür; eşleşmelere girer."}</small>
   </div>;
 }
 

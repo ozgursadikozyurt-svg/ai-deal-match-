@@ -1,13 +1,13 @@
 /**
- * Anahtar CRM v3.46 · 28 Ekim 2026
+ * Anahtar CRM v3.48 · 2 Aralık 2026
  * Sürüm bilgisinin TEK kaynağı. Demo ekranındaki sürüm etiketi, "Bu sürümde neler var" paneli
  * ve kök dizindeki SURUMLER.md bu dosyadan üretilir (npm run demo).
  * Yeni sürümde: SURUM + TARIH güncellenir, SURUM_GECMISI'nin BAŞINA yeni kayıt eklenir.
  */
-export const SURUM = "3.46";
-export const TARIH = "28 Ekim 2026";
+export const SURUM = "3.48";
+export const TARIH = "2 Aralık 2026";
 /** Dosya adlarında kullanılan biçim: schema_v3.5_30Eylul2026 */
-export const DOSYA_EKI = "v3.46_28Ekim2026";
+export const DOSYA_EKI = "v3.48_2Aralik2026";
 
 export interface SurumKaydi {
   surum: string;
@@ -19,6 +19,38 @@ export interface SurumKaydi {
 }
 
 export const SURUM_GECMISI: SurumKaydi[] = [
+  {
+    surum: "3.48",
+    tarih: "2 Aralık 2026",
+    baslik: "Kayıt detayında \"Kim görür?\" düğmesi: Ofise açık (varsayılan) · Yalnız ben",
+    degisenler: [
+      "Talep / portföy detayında küçük bir düğme: \"👥 Ofise açık\" (varsayılan) ↔ \"🔒 Yalnız ben\". Yalnız ben seçilince kayıtı ofisteki diğer danışmanlar (ve onların eşleşmeleri) görmez; kaydı giren ve ofis yöneticisi görmeye devam eder.",
+      "Yeni kayıtlar her zaman \"Ofise açık\" başlar (veritabanı varsayılanı değişmedi). Kişiler daha önce olduğu gibi yalnızca ekleyene özel kalır.",
+      "Sunucu koruması: bir danışman başkasının kaydının görünürlüğünü değiştiremez (kaydı sahibinden gizleyemez); yönetici ve kaydı giren değiştirebilir.",
+    ],
+    testEt: [
+      "Bir talebi / portföyü açın → \"Kim görür?\" satırında \"👥 Ofise açık\" yazar. Düğmeye dokunun → \"🔒 Yalnız ben\", altta açıklama değişir. Tekrar dokunun → ofise açılır.",
+      "Canlıda: ikinci bir danışman hesabıyla girin; \"Yalnız ben\" yaptığınız kayıt onun listesinde ve eşleşmelerinde görünmemeli; ofis yöneticisi hesabında görünmeli.",
+    ],
+  },
+  {
+    surum: "3.47",
+    tarih: "2 Aralık 2026",
+    baslik: "İşlemler Excel (.xlsx) olarak indirilir; Ana Sayfa uyarı şeridi kapatılabilir; Kişiler'de emlakçı uzmanlık filtresi; eşleşme kartı sadeleşti",
+    degisenler: [
+      "İşlemler › \"Excel indir\": CSV yerine gerçek Excel (.xlsx). Sayfa 1 \"İşlemler {yıl}\" — ekrandaki liste (arama / tür / ay süzgecine göre), tarihler gerçek tarih, tutarlar gerçek sayı (₺ biçimli), başlık satırı sabit ve süzgeçli, altında canlı SUM toplamı (Bana kalan, Fiyat, Paylaşımlı, Ofise). Sayfa 2 \"Aylık P&L {yıl}\" — 12 ayın \"bana kalan\" toplamı (tahsilat ayına göre, Polaris P&L ile aynı kural), işlem / satış / kiralama adedi, kümülatif. Sayfa 3 \"Özet\" — tahsil edilen, bekleyen, yıl hedefi ve hedefe kalan. Dış kütüphane yok (yalnızca pakette olan fflate); src/lib/xlsx-yaz.ts.",
+      "Ana Sayfa Dikkat şeridi (\"234 kaydın süresi doldu · 31 kayıt 5 gün içinde… · 91 eşitleme çakışması\") sağ üstte ✕ ile kapatılır. Kapatma kalıcıdır (tarayıcı hatırlar): her açılışta yeniden çıkmaz. Yalnızca YENİ bir şey olunca geri gelir — süresi dolan kayıt sayısı kapatıldığı andakinden artarsa ya da eşitleme çakışması artarsa. Sarı / gri (5 ve 14 gün) sayıları tek başına şeridi geri getirmez. Süre uzatılıp sayı azalırsa eşik de aşağı iner.",
+      "Kişiler › Filtrele › Rol: \"Emlakçı\" seçilince altında \"Emlakçı uzmanlığı\" çipleri (Depo / Fabrika / Konut… ve sayıları, ayrıca \"Uzmanlığı girilmemiş\") çıkar. Birden çok uzmanlık seçilebilir (veya). Yalnızca emlakçıları daraltır: emlakçı + alıcı birlikte seçiliyse alıcılar elenmez. Seçim aktif filtre çipinde görünür, Temizle ile kalkar.",
+      "Eşleşme kartı: Talep / Portföy başlıklarındaki \"müşteri istiyor\" ve \"önerilen mülk\" yazıları kaldırıldı (başlıklar zaten Talep ve Portföy diyor).",
+      "Eşleşme kartı kıyas şeridi: tutan kriterler artık yazılmaz (\"Bütçe ≤ 4,3 mn ₺ → 3,3 mn ₺ bütçe içinde\", \"Oda 1+1 → 1+1 istenen oda\" gibi). Yalnızca TUTMAYAN ya da doğrulanamayan kriter \"istenen → olan\" olarak görünür; hepsi tutuyorsa şerit hiç çıkmaz. Eşleşme detayındaki kriter dökümü tümünü göstermeye devam eder.",
+    ],
+    testEt: [
+      "Ayarlar › İşlemler › \"Excel indir\": islemler-2026.xlsx inmeli; Excel'de açınca iki-üç sayfa (İşlemler, Aylık P&L, Özet), tarihler tarih, tutarlar sayı, altta TOPLAM satırı olmalı. Bir ay seçip tekrar indirin: İşlemler sayfası yalnızca o ayı, Aylık P&L yılın tamamını göstermeli.",
+      "Ana Sayfa: Dikkat şeridinin sağ üstündeki ✕'e basın → şerit kapanmalı; sayfayı yenileyin → kapalı kalmalı. (Yeni bir kaydın süresi dolunca ya da çakışma artınca yeniden çıkar.)",
+      "Kişiler › Filtrele › Rol: Emlakçı'ya basın → altında \"Emlakçı uzmanlığı\" çipleri çıkmalı; \"Depo\" seçince yalnızca depo uzmanı emlakçılar kalmalı. \"Uzmanlığı girilmemiş\" ile eksik olanları bulun.",
+      "Eşleşmeler: kartlarda \"müşteri istiyor\" / \"önerilen mülk\" yazmamalı; bütçe ve oda tutan kartta kıyas şeridi hiç görünmemeli, bütçeyi aşan kartta yalnızca \"Bütçe … %12 üstünde\" satırı çıkmalı.",
+    ],
+  },
   {
     surum: "3.46",
     tarih: "28 Ekim 2026",
