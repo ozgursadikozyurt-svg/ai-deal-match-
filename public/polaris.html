@@ -674,9 +674,97 @@ details.nasil[open]>summary{margin-bottom:4px}
   .yonlen .yh{margin-bottom:8px;gap:4px 10px}
   .yonlen .yh b{font-size:16px}
   .yonlen .yh span{font-size:12.5px;flex-basis:100%;order:3}
+  .yonlen .ytum{display:block;margin-top:8px}
   .dblok .r1{grid-template-columns:1fr 1fr;}
   .dblok .r1 .tt{grid-column:1/-1}
   .dblok .r1 .ok{grid-column:1/-1;justify-content:flex-end}
+}
+
+/* ===== v13.1 · telefon için sade akış ===== */
+.digerbtn,.tdiger,.modbilgibtn{display:none}
+.ksa{display:none}
+#wGridTel{display:none}
+.adet{font-size:12px;font-weight:700;background:var(--bad-soft);color:var(--bad);border-radius:999px;padding:1px 8px;vertical-align:middle;margin-left:4px;font-family:var(--f-body)}
+.hero .gt{min-width:0}
+.wgun{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.wgun::-webkit-scrollbar{display:none}
+.wgun .chip{white-space:nowrap}
+.wgun .chip.dolu::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-left:5px;vertical-align:middle}
+.wtl{display:grid}
+.wtr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.wtr:first-child{border-top:0}
+.wtr .nm{font-weight:600;font-size:14.5px;min-width:0}
+.wtr .nm small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.wtr input{width:84px;flex:none;text-align:center;font-size:18px;font-weight:700;min-height:44px}
+@media (max-width:760px){
+  body:not([data-tab="bugun"]) .weekchip{display:none}
+  .uzun{display:none}
+  .ksa{display:inline}
+  /* Üst kart */
+  .hero{padding:14px 14px 12px;gap:6px;border-radius:16px}
+  .hero .k{font-size:11px}
+  .hero h2{font-size:19px;line-height:1.25}
+  .hero p.hw{font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+  .hero p.hw.acik{display:block;-webkit-line-clamp:unset}
+  .hero .goalbig{display:flex;flex-wrap:nowrap;align-self:stretch;justify-content:space-between;gap:8px;padding:5px 5px 5px 12px;font-size:13.5px;border-radius:12px}
+  .hero .goalbig .stepper button{width:34px;height:34px}
+  .hero .row{gap:8px;margin-top:2px!important}
+  .hero .btn{min-height:40px;padding:8px 14px;font-size:14px}
+  .hero .progress{font-size:12px;margin-top:0!important}
+  /* Adımlar */
+  .steps{gap:8px}
+  .step{grid-template-columns:32px minmax(0,1fr);gap:10px;padding:12px 12px 12px 10px}
+  .step .n{width:28px;height:28px;font-size:13px;margin-left:2px}
+  .step h4{font-size:16px}
+  .step .why{font-size:14px}
+  .step .foot{gap:6px 8px;margin-top:8px}
+  .step .donebtn,.step .howto{padding:7px 12px}
+  .step .ikincil{display:none}
+  .step.diger .ikincil{display:inline-flex}
+  .step.diger .digerbtn{background:var(--sunk)}
+  .digerbtn{display:inline-flex}
+  .step.kisa{padding:9px 34px 9px 10px;cursor:pointer;box-shadow:none}
+  .step.kisa>div:last-child>:not(.meta):not(h4){display:none!important}
+  .step.kisa h4{font-size:15px;margin:0;line-height:1.3}
+  .step.kisa .meta{margin-bottom:1px}
+  .step.kisa .meta .tag:not(.now):not(.bad){display:none}
+  .step.kisa::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:24px;line-height:1;color:var(--muted)}
+  .step.kisa.done h4{color:var(--muted);text-decoration:line-through}
+  /* Görev satırları: ikincil işler ⋯ arkasında */
+  .mini li{flex-wrap:wrap}
+  .mini li .acts{display:none!important}
+  .mini li.diger .acts{display:flex!important;flex-direction:row;flex-wrap:wrap;gap:14px;width:100%;padding-left:32px;align-items:center}
+  .tdiger{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:var(--surface);font-weight:800;color:var(--muted);flex:none}
+  .mini li.diger .tdiger{background:var(--sunk)}
+  /* Günün durumu kartı */
+  #st-durum .modlar{flex-wrap:wrap;gap:5px}
+  #st-durum .modlar [data-gmodsil]{flex-basis:100%;text-align:left;padding:4px 0!important}
+  #st-durum .modlar button{padding:7px 10px;font-size:13px;white-space:nowrap}
+  #st-durum:not(.done) .why{display:none}
+  #st-durum .modbilgi{display:none}
+  #st-durum.bilgiacik .modbilgi{display:grid}
+  .modbilgibtn{display:inline;margin-top:6px}
+  .oto li.bilgi{display:none}
+  .oto li{padding:7px 9px;font-size:13px}
+  /* Sonuç gir: açıklama isme dokununca */
+  .res .nm small{display:none}
+  .res.acik .nm small{display:block}
+  .res .nm{cursor:pointer}
+  .res{padding:6px 0}
+  .quote{padding:14px}
+  .quote p{font-size:15px}
+  /* Sayı kutuları */
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .tile{padding:9px 11px}
+  .tile b{font-size:19px}
+  .tile span{font-size:12px}
+  /* Hafta: gün seç, sayıları gir */
+  #wGridBox{display:none}
+  #wGridTel{display:block}
+  /* Rapor tablosu */
+  table.rpt td .small{display:none}
+  table.rpt th,table.rpt td{padding:7px 6px;font-size:13px}
+  table.rpt td:first-child{min-width:0;max-width:130px}
 }
 </style>
 
@@ -828,7 +916,7 @@ details.nasil[open]>summary{margin-bottom:4px}
   <section id="tab-hafta" hidden>
     <div class="sechead"><div><span class="label" id="hwLabel"></span><h2 id="hwTitle"></h2></div><div class="weeknav"><button class="btn ghost sm" type="button" id="wPrev">‹ Önceki hafta</button><button class="btn ghost sm" type="button" id="wNow">Bu hafta</button><button class="btn ghost sm" type="button" id="wNext">Sonraki ›</button></div></div>
     <div class="bigtask" id="bigTask"></div>
-    <div class="card" style="margin-top:16px"><h3>Günlük sonuçlar <span class="hint" style="font-weight:400">Unuttuğun günleri buradan gir. Her kutuya o günün sayısını yaz.</span></h3><div class="tbox" style="max-height:none;min-height:0"><table class="grid" id="wGrid"></table></div></div>
+    <div class="card" style="margin-top:16px"><h3>Günlük sonuçlar <span class="hint" style="font-weight:400">Unuttuğun günleri buradan gir. Her kutuya o günün sayısını yaz.</span></h3><div class="tbox" id="wGridBox" style="max-height:none;min-height:0"><table class="grid" id="wGrid"></table></div><div id="wGridTel"></div></div>
     <div class="card" id="wGunler" style="margin-top:16px"><h3>Günler <button class="link small" type="button" data-duzen="1">Haftalık iş düzenini değiştir</button></h3><p class="hint" style="margin-bottom:8px">Güne dokun: çalışmadığın (izin, hastalık, tatil), yarım gün ya da ofiste olduğun günü işaretle. Geçmiş ve gelecek günler için de olur; çalışmadığın gün hedefe girmez.</p><div class="wd7" id="week7"></div></div>
     <div class="card" style="margin-top:16px"><h3>Yeni portföyler nereden geldi?</h3><div id="srcWeek"></div></div>
     <div class="card review" style="margin-top:16px">
@@ -944,7 +1032,7 @@ details.nasil[open]>summary{margin-bottom:4px}
     <div class="card" style="margin-top:16px"><h3>Yol haritası <span class="spacer"></span><button class="btn sm ghost" type="button" id="wkAdd">+ Hafta ekle</button><button class="btn sm ghost" type="button" id="wkReset">Varsayılana dön</button></h3><p class="hint" style="margin-bottom:8px">Her hafta tek bir büyük iş. Tarih o haftanın Pazartesi günü.</p><div id="setWeeks"></div></div>
   </section>
 
-  <footer class="footer"><span>Polaris · anahtarcrm.com/polaris</span><button class="link small" type="button" id="backupBtn">Tüm verilerimin yedeğini indir</button><span id="backupState"></span><button class="link small" type="button" onclick="polarisTasima()" title="Yedek dosyasından (.json) verileri geri yükler; dosyadaki aynı adlı veriler buradakilerin yerine geçer">Taşıma dosyasından geri yükle</button><span class="small muted">(yedek dosyasından verileri geri yükler — mevcut veriler silinir, önce yedek indir)</span><a class="link small" href="/uygulama">Anahtar CRM</a><button class="link small" type="button" onclick="polarisCikis()">Çıkış yap</button><span class="small muted" title="Sürüm notları: Polaris_SURUMLER.md">Polaris v13 · 5 Aralık 2026</span></footer>
+  <footer class="footer"><span>Polaris · anahtarcrm.com/polaris</span><button class="link small" type="button" id="backupBtn">Tüm verilerimin yedeğini indir</button><span id="backupState"></span><button class="link small" type="button" onclick="polarisTasima()" title="Yedek dosyasından (.json) verileri geri yükler; dosyadaki aynı adlı veriler buradakilerin yerine geçer">Taşıma dosyasından geri yükle</button><span class="small muted">(yedek dosyasından verileri geri yükler — mevcut veriler silinir, önce yedek indir)</span><a class="link small" href="/uygulama">Anahtar CRM</a><button class="link small" type="button" onclick="polarisCikis()">Çıkış yap</button><span class="small muted" title="Sürüm notları: Polaris_SURUMLER.md">Polaris v13.1 · 5 Aralık 2026</span></footer>
 </div>
 
 <div class="drawer" id="drawer" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="pbTitle"><button class="close" type="button" data-closedrawer="1">Kapat</button><div class="label" id="pbGroup"></div><h2 id="pbTitle"></h2><div id="pbBody"></div></div></div>
@@ -1993,7 +2081,7 @@ function renderHero(){
   const K={now:'Şimdi',next:'Sıradaki · '+(pick.s||''),late:'Gecikmiş iş',first:'Güne başlamadan',close:'Günü kapat',missed:'Kalan iş',alldone:'Tamam',rest:'Bugün'}[mode]||'';
   box.className='hero '+(mode==='now'||mode==='late'||mode==='first'?'':mode==='alldone'?'done':'calm');
   const m=S.day?.m||{};
-  const goal=pick.g?`<span class="goalbig">Hedef: ${esc(GOALTXT[pick.g[0]](pick.g[1]))} · <b>${m[pick.g[0]]||0}/${pick.g[1]}</b><span class="stepper"><button type="button" data-dec="${pick.g[0]}" aria-label="azalt">−</button><button type="button" data-inc="${pick.g[0]}" aria-label="artır">+</button></span></span>`:'';
+  const goal=pick.g?`<span class="goalbig"><span class="gt">Hedef: ${esc(GOALTXT[pick.g[0]](pick.g[1]))} · <b>${m[pick.g[0]]||0}/${pick.g[1]}</b></span><span class="stepper"><button type="button" data-dec="${pick.g[0]}" aria-label="azalt">−</button><button type="button" data-inc="${pick.g[0]}" aria-label="artır">+</button></span></span>`:'';
   const btns=[];
   if(pick.key==='durum'&&mode==='first')btns.push('<button class="btn" type="button" data-gmod="yarim">Yarım gün çalışıyorum</button><button class="btn ghost" type="button" data-gmod="normal">Tam gün</button><button class="btn ghost" type="button" data-gmod="izin">Çalışmıyorum</button>');
   else if(pick.key==='durum')btns.push('<button class="btn ghost" type="button" data-scroll="durum">Durumu değiştir</button>');
@@ -2001,7 +2089,7 @@ function renderHero(){
   if(pick.task&&mode==='late')btns.push(`<button class="btn ghost" type="button" data-tpush="${esc(pick.task.id)}" data-n="1">Yarına ertele</button>`);
   if(pick.pb)btns.push(`<button class="btn ghost" type="button" data-pb="${pick.pb}">Nasıl yapılır?</button>`);
   if(pick.review)btns.push('<button class="btn ghost" type="button" data-tabgo="hafta">Soruları aç</button>');
-  box.innerHTML=`<span class="k">${esc(K)}${pick.s&&mode==='now'?' · '+pick.s+'–'+pick.e:''}</span><h2>${esc(pick.t)}</h2>${pick.w?`<p>${esc(pick.w)}</p>`:''}${goal}${btns.length?`<div class="row" style="margin-top:6px">${btns.join('')}</div>`:''}
+  box.innerHTML=`<span class="k">${esc(K)}${pick.s&&mode==='now'?' · '+pick.s+'–'+pick.e:''}</span><h2>${esc(pick.t)}</h2>${pick.w?`<p class="hw" title="Dokun: tamamını göster">${esc(pick.w)}</p>`:''}${goal}${btns.length?`<div class="row" style="margin-top:6px">${btns.join('')}</div>`:''}
    <div class="progress" style="margin-top:6px" ${mode==='rest'||!total?'hidden':''}><span>Bugün ${doneN}/${total} adım</span><span class="bar"><i style="width:${Math.round(doneN/Math.max(1,total)*100)}%"></i></span></div>`;
 }
 function stepHTML(n,it,state){
@@ -2018,23 +2106,23 @@ function stepHTML(n,it,state){
    <div class="n">${it.done?'✓':n}</div>
    <div><div class="meta"><span class="time">${it.s}–${it.e}</span><span class="tag cat" style="--c:${catVar(it.cat)}">${esc(CATS[it.cat]?.[0]||'')}</span>${prio}${kind}${st}</div>
     <h4>${esc(it.t)}</h4>${it.w?`<p class="why">${esc(it.w)}</p>`:''}${it.changed?`<p class="changed">${esc(it.changed)}</p>`:''}${extra}
-    <div class="foot">${goal}<button class="donebtn" type="button" data-mark="${esc(it.key)}">${it.done?'Bitti ✓':'Bitti olarak işaretle'}</button>${it.pb?`<button class="howto" type="button" data-pb="${it.pb}">Nasıl yapılır?</button>`:''}${it.review?'<button class="howto" type="button" data-tabgo="hafta">Soruları aç</button>':''}${it.kind!=='task'?`<button class="howto" type="button" data-calone="${esc(it.key)}" style="--c:var(--muted)">Takvime ekle</button>`:''}${!it.done&&it.id!=='kapat'?`<button class="howto" type="button" data-post="${esc(it.key)}" style="--c:var(--muted)">Ertele</button><button class="howto" type="button" data-cancel="${esc(it.key)}" style="--c:var(--bad)">İptal</button>`:''}</div></div></li>`;
+    <div class="foot">${goal}<button class="donebtn" type="button" data-mark="${esc(it.key)}">${it.done?'Bitti ✓':'Bitti olarak işaretle'}</button>${it.pb?`<button class="howto" type="button" data-pb="${it.pb}">Nasıl yapılır?</button>`:''}${it.review?'<button class="howto" type="button" data-tabgo="hafta">Soruları aç</button>':''}${it.kind!=='task'?`<button class="howto ikincil" type="button" data-calone="${esc(it.key)}" style="--c:var(--muted)">Takvime ekle</button>`:''}${!it.done&&it.id!=='kapat'?`<button class="howto ikincil" type="button" data-post="${esc(it.key)}" style="--c:var(--muted)">Ertele</button><button class="howto ikincil" type="button" data-cancel="${esc(it.key)}" style="--c:var(--bad)">İptal</button>`:''}${it.kind!=='task'||(!it.done&&it.id!=='kapat')?'<button class="howto digerbtn" type="button" data-diger="1" style="--c:var(--muted)" aria-label="Diğer: takvim, ertele, iptal">⋯ Diğer</button>':''}</div></div></li>`;
 }
 function tasksStep(n){
   const today=openTasks().filter(t=>isoOk(t.tarih)&&t.tarih<=TODAY&&!(t.tarih===TODAY&&t.saat)).sort((a,b)=>a.tarih.localeCompare(b.tarih)||prioN(a)-prioN(b));
   const doneToday=D.gorev.filter(t=>!t.silindi&&t.durum==='bitti'&&t.bitis===TODAY&&!(t.tarih===TODAY&&t.saat));
   const und=openTasks().filter(t=>!isoOk(t.tarih));
   const all=today.length+doneToday.length;const fin=doneToday.length;
-  return `<li class="step ${all&&fin===all?'done':''} ${today.some(t=>t.tarih<TODAY)?'late':''}" style="--c:var(--c-musteri)"><div class="n">${all&&fin===all?'✓':n}</div><div>
+  return `<li class="step ${all&&fin===all?'done':''} ${today.some(t=>t.tarih<TODAY)?'late':''}" id="st-gorevler" style="--c:var(--c-musteri)"><div class="n">${all&&fin===all?'✓':n}</div><div>
    <div class="meta"><span class="time">Gün içinde</span><span class="tag cat" style="--c:var(--c-musteri)">Görevler</span>${today.some(t=>t.tarih<TODAY)?'<span class="tag bad">Gecikmiş var</span>':''}</div>
-   <h4>Bugünün görevleri ve plan dışı işler</h4><p class="why">Saati olmayan, bugüne ya da önceki günlere düşen işler. Planda olmayan bir iş çıkarsa aşağıdan ekle.</p>
+   <h4>Bugünün görevleri ve plan dışı işler${today.length?` <span class="adet">${today.length} açık</span>`:''}</h4><p class="why">Saati olmayan, bugüne ya da önceki günlere düşen işler. Planda olmayan bir iş çıkarsa aşağıdan ekle.</p>
    <ul class="mini">${today.concat(doneToday).map(t=>taskMini(t)).join('')||'<li class="hint">Bugün için saatsiz görev yok.</li>'}</ul>
    <form class="addline" id="quickAdd"><input type="text" id="qaText" placeholder="Plan dışı iş: Örn. Tapuya evrak götür" aria-label="Plan dışı iş"><input type="time" id="qaTime" aria-label="Saat (isteğe bağlı)"><button class="btn sm" type="submit">Ekle</button></form>
    ${und.length?`<p class="hint" style="margin-top:10px">Tarihi olmayan ${und.length} açık görev var. Görev tarih alınca kendi gününde rehbere girer. <button class="link small" type="button" data-tarihsiz="1">Görevler'de tarih ver</button></p>`:''}
   </div></li>`;
 }
 const prioN=t=>({yuksek:0,orta:1,dusuk:2})[t.oncelik]??1;
-function taskMini(t){const late=t.tarih<TODAY&&t.durum!=='bitti';return `<li class="${t.durum==='bitti'?'ok':''}"><input type="checkbox" data-tdone="${esc(t.id)}" ${t.durum==='bitti'?'checked':''} aria-label="Bitti"><span class="t">${esc(t.baslik)}<span class="sub">${t.kaynak==='ilkis'?'<b style="color:var(--now)">Dünden: ilk iş</b> · ':''}${late?`<b style="color:var(--bad)">${fmtDay(t.tarih)} gününden kaldı</b> · `:''}${CATS[t.kat]?.[0]||''}${t.oncelik==='yuksek'?' · yüksek öncelik':''}</span></span>${t.durum!=='bitti'?`<span class="acts"><button class="link small" type="button" data-tcal="${esc(t.id)}" ${t.cal?'style="color:var(--ok)"':''}>${t.cal?'Takvimde ✓':'Takvime ekle'}</button><button class="link small" type="button" data-post="t:${esc(t.id)}">Ertele</button><button class="link small" type="button" data-cancel="t:${esc(t.id)}" style="color:var(--bad)">İptal</button></span>`:''}</li>`}
+function taskMini(t){const late=t.tarih<TODAY&&t.durum!=='bitti';return `<li class="${t.durum==='bitti'?'ok':''}"><input type="checkbox" data-tdone="${esc(t.id)}" ${t.durum==='bitti'?'checked':''} aria-label="Bitti"><span class="t">${esc(t.baslik)}<span class="sub">${t.kaynak==='ilkis'?'<b style="color:var(--now)">Dünden: ilk iş</b> · ':''}${late?`<b style="color:var(--bad)">${fmtDay(t.tarih)} gününden kaldı</b> · `:''}${CATS[t.kat]?.[0]||''}${t.oncelik==='yuksek'?' · yüksek öncelik':''}</span></span>${t.durum!=='bitti'?`<button class="tdiger" type="button" data-diger="1" aria-label="Takvim, ertele, iptal">⋯</button><span class="acts"><button class="link small" type="button" data-tcal="${esc(t.id)}" ${t.cal?'style="color:var(--ok)"':''}>${t.cal?'Takvimde ✓':'Takvime ekle'}</button><button class="link small" type="button" data-post="t:${esc(t.id)}">Ertele</button><button class="link small" type="button" data-cancel="t:${esc(t.id)}" style="color:var(--bad)">İptal</button></span>`:''}</li>`}
 function closeUI(){
   const nm=nowMin();
   const items=ITEMS.filter(i=>!i.rest&&!i.done&&i.id!=='kapat'&&i.id!=='bas'&&i.kind!=='task');
@@ -2049,7 +2137,7 @@ function renderGuide(){
   const def=HOLIDAYS[TODAY]?{t:HOLIDAYS[TODAY],goal:'Resmî tatil'}:dayTpl(NOW.getDay());const md=S.day?.mod;
   $('#dayTitle').textContent=TR_D[NOW.getDay()]+' · '+(md&&OFF.has(md)?MOD_BY[md].ad:def.t);$('#dayGoal').textContent=md&&OFF.has(md)?'Plan durduruldu · hedefe girmez':(md==='yarim'?'Yarım gün · '+(def.goal||''):def.goal||'');
   const nm=nowMin();let n=1;let h=modeStep();n++;
-  if(md&&OFF.has(md)){h+=offStep(n);h+=logBox();$('#guide').innerHTML=h;return}
+  if(md&&OFF.has(md)){h+=offStep(n);h+=logBox();$('#guide').innerHTML=h;if(typeof adimKatla==='function')adimKatla();return}
   h+=tasksStep(n);n++;
   const ps=prepStep(n);if(ps){h+=ps;n++}
   ITEMS.forEach(it=>{
@@ -2060,6 +2148,7 @@ function renderGuide(){
   if((!HOLIDAYS[TODAY]&&NOW.getDay()!==0)||S.day?.mod)h+=tomorrowStep(n++);
   h+=logBox();
   $('#guide').innerHTML=h;
+  if(typeof adimKatla==='function')adimKatla();
 }
 function pickLine(){
   if(!D.loaded||!D.kisi.length)return '';
@@ -2459,6 +2548,7 @@ function renderWeek(){
   const f=cur?weekFrac():1;const igw=haftaIzin(key,docs);
   $('#wGrid').innerHTML=`<thead><tr><th>Ne</th>${days.map(d=>{const md=gunModu(wkDay(d),d);return `<th class="n ${d===TODAY?'cur':''}">${TR_DS[parseIso(d).getDay()]} ${parseIso(d).getDate()}${wkDay(d)?.mod&&MOD_BY[wkDay(d).mod]&&wkDay(d).mod!=='normal'?`<div class="hint" style="color:var(--${OFF.has(md)?'bad':'warn'})">${esc(MOD_BY[wkDay(d).mod].kisa)}</div>`:''}</th>`}).join('')}<th class="n">Toplam</th><th>Durum</th></tr></thead><tbody>${MET.filter(x=>x.wa).map(x=>{const tot=docs.reduce((a,d)=>a+(+d.m?.[x.id]||0),0);const h=hwAdj(x.id,igw.f);const [c,l]=stat(tot,h.wa,h.wh,f);
     return `<tr><td>${esc(x.ad)}<div class="hint">asgari ${h.wa} · hedef ${h.wh}</div></td>${docs.map(d=>`<td class="n"><input type="number" min="0" inputmode="numeric" value="${d.m?.[x.id]||''}" data-gd="${d.date}" data-gm="${x.id}" aria-label="${esc(x.ad)} ${d.date}" ${d.date>TODAY?'disabled':''}></td>`).join('')}<td class="n sum" style="color:var(--${c})">${tot}</td><td><span class="tag ${c}">${l}</span></td></tr>`}).join('')}</tbody>`;
+  try{haftaTelCiz(key,docs,igw,f)}catch(e){console.warn(e)}
   let h='';for(let i=0;i<7;i++){const d=addDays(key,i);const doc=wkDay(d);const bl=gunBloklari(parseIso(d),doc).filter(b=>!b.rest);const dn=bl.filter(b=>(doc?.done||{})[b.id]).length;const def=HOLIDAYS[d]?{t:HOLIDAYS[d]}:dayTpl(parseIso(d).getDay());const md=doc?.mod;
     h+=`<div class="wd ${d===TODAY?'cur':''} ${md&&OFF.has(md)?'off':''}" data-gmodgun="${d}" role="button" tabindex="0" title="Dokun: bu günü işaretle"><b>${TR_D[parseIso(d).getDay()]} ${parseIso(d).getDate()}</b><span class="muted">${esc(def.t)}</span>${md&&MOD_BY[md]&&md!=='normal'?`<span class="mt ${md==='yarim'?'y':md==='ofis'?'o':''}">${esc(MOD_BY[md].kisa)}</span>`:''}<div class="bar"><i style="width:${bl.length?Math.round(dn/bl.length*100):0}%"></i></div><span class="small muted">${md&&OFF.has(md)?'plan yok':dn+'/'+bl.length+' adım'}</span></div>`}
   $('#week7').innerHTML=(igw.lost?`<div class="izinbilgi" style="grid-column:1/-1">${izinMetni(igw,'hafta')}</div>`:'')+h;
@@ -3771,7 +3861,7 @@ function renderRapor(){
   $('#rpSkor').innerHTML=(v.izin.lost?`<div class="izinbilgi">${izinMetni(v.izin,'ay')}</div>`:'')+`<div class="rpskor"><div class="rpbig st-${c}"><span class="label">Ay skoru</span><b>${v.skor}</b><span class="small muted">100 üzerinden · ${ayAdi(RP.ay)}</span>
    <div class="meter st-${c}" style="height:12px;margin-top:8px"><i style="width:${v.skor}%"></i></div>
    <p class="small" style="margin-top:8px">${v.skor>=80?'Ay hedefte gidiyor.':v.skor>=55?'Orta. En düşük iki satıra bak, haftaya onlara yüklen.':'Geride. Aşağıdaki tabloda kırmızı satırlar ayın gerçek sorunu.'}</p>${v.izin.kismi?'<p class="small" style="margin-top:6px"><span class="tag warn">Kısmi ay</span> 8 ya da daha fazla iş günü yok; bu ayı diğer aylarla doğrudan karşılaştırma.</p>':''}</div>
-   <div style="overflow-x:auto;flex:1;min-width:280px"><table class="pfk"><thead><tr><th>Ölçüt</th><th class="n">Gerçekleşen</th><th class="n">Hedef</th><th class="n">%</th><th class="n">Puan</th></tr></thead><tbody>
+   <div style="overflow-x:auto;flex:1;min-width:280px"><table class="pfk rpt"><thead><tr><th>Ölçüt</th><th class="n"><span class="uzun">Gerçekleşen</span><span class="ksa">Yapılan</span></th><th class="n">Hedef</th><th class="n">%</th><th class="n">Puan</th></tr></thead><tbody>
    ${v.satir.map(s=>{const sc=s.o>=100?'ok':s.o>=60?'warn':'bad';return `<tr><td>${esc(s.ad)}${s.ac?`<br><span class="small muted">${esc(s.ac)}</span>`:''}</td><td class="n">${s.tip==='tl'?tlx(s.g):s.g}</td><td class="n">${s.tip==='tl'?tlx(s.h):s.h}</td><td class="n"><span class="tag ${sc}">${s.o}%</span></td><td class="n">${s.puan}/${s.ag}</td></tr>`}).join('')}
    </tbody></table></div></div>`;
   const kutu=(a,b,c2,col)=>`<div class="tile" style="--c:${col||'var(--line2)'}"><span>${esc(a)}</span><b>${esc(String(b))}</b><span>${esc(c2)}</span></div>`;
@@ -3968,18 +4058,18 @@ function modeStep(){
   const oto=[];
   if(!(md&&OFF.has(md))){
     if(conds.has('gosterim')){const r=randevular(TODAY);
-      oto.push(`<li><span class="dot" style="--c:var(--c-gosterim)"></span><span class="sp"><b>Gösterim randevusu:</b> ${r.length?r.length+' randevu ('+r.map(t=>t.saat||'saatsiz').join(', ')+'), gösterim bloğu açık':'bugün yok, o blok "randevu oluştur" işine dönüştü'}</span><button class="link small" type="button" data-appt="1">+ Randevu ekle</button></li>`)}
+      oto.push(`<li><span class="dot" style="--c:var(--c-gosterim)"></span><span class="sp"><b>Gösterim randevusu:</b> ${r.length?r.length+' randevu ('+r.map(t=>t.saat||'saatsiz').join(', ')+')<span class="uzun">, gösterim bloğu açık</span>':'bugün yok<span class="uzun">, o blok "randevu oluştur" işine dönüştü</span>'}</span><button class="link small" type="button" data-appt="1">+ Randevu ekle</button></li>`)}
     if(conds.has('pazarlik')){const p=pazarlikIsleri();const man=S.day?.pz;const v=man!=null?!!man:p.length>0;
       oto.push(`<li><span class="dot" style="--c:var(--c-musteri)"></span><span class="sp"><b>Bekleyen teklif / pazarlık:</b> ${man!=null?(v?'var (sen işaretledin)':'yok (sen işaretledin)'):(p.length?p.length+' açık görevde teklif ya da pazarlık geçiyor':'açık görevlerde bulunamadı')}. ${v?'Teklif bloğu açık.':'Blok "kararsız müşterilere dön" oldu.'}</span><span class="seg" role="group" aria-label="Bekleyen teklif"><button type="button" class="sy" data-gpz="1" aria-pressed="${man===true}">Var</button><button type="button" class="sn" data-gpz="0" aria-pressed="${man===false}">Yok</button></span></li>`)}
-    if(conds.has('saha')&&cur!=='ofis')oto.push(`<li><span class="dot" style="--c:var(--c-portfoy)"></span><span class="sp">Bugün dışarı çıkman gereken iş var. Çıkamayacaksan <b>Ofisteyim</b>'i seç; o işler ofisten yapılacak işe dönüşür.</span></li>`);
+    if(conds.has('saha')&&cur!=='ofis')oto.push(`<li class="bilgi"><span class="dot" style="--c:var(--c-portfoy)"></span><span class="sp">Bugün dışarı çıkman gereken iş var. Çıkamayacaksan <b>Ofisteyim</b>'i seç; o işler ofisten yapılacak işe dönüşür.</span></li>`);
   }
   return `<li class="step ${set?'done':''}" style="--c:var(--now)" id="st-durum"><div class="n">${set?'✓':1}</div><div>
    <div class="meta"><span class="time">Gün boyu</span><span class="tag now">Durum</span>${set&&md!=='normal'?`<span class="tag ${OFF.has(md)?'bad':'warn'}">${esc(MOD_BY[md].ad)}</span>`:''}</div>
    <h4>Bugün nasıl bir gün?</h4><p class="why">${set&&md!=='normal'?esc(MOD_BY[md].acik):'Bir şey seçmezsen normal gün: plan ve hedefler olduğu gibi. Gün farklıysa tek dokunuş yeter.'}</p>
    <div class="modlar" role="group" aria-label="Günün durumu">${MOD_GOSTER.map(m=>`<button type="button" class="${OFF.has(m.k)?'off':''}" data-gmod="${m.k}" aria-pressed="${modSecili(md,m.k)}">${esc(m.ad)}</button>`).join('')}${set&&md!=='normal'?'<button type="button" class="link small" data-gmodsil="1" style="border:0;background:none;color:var(--brand)">Normal güne dön</button>':''}</div>
-   ${set&&md!=='normal'?'':'<ul class="oto" style="margin-top:8px"><li style="display:block;font-size:12.5px;color:var(--muted)"><b style="color:var(--ink)">Ofisteyim:</b> dışarı işleri ofis işine döner, hedef aynı. <b style="color:var(--ink)">Yarım gün:</b> yalnız sabah blokları, hedef yarım gün azalır. <b style="color:var(--ink)">Çalışmıyorum:</b> izin, hastalık, tatil; plan durur, gün hedefe girmez.</li></ul>'}
+   ${set&&md!=='normal'?'':'<button type="button" class="link small modbilgibtn" data-modbilgi="1">Ne işe yarar?</button><ul class="oto modbilgi" style="margin-top:8px"><li style="display:block;font-size:12.5px;color:var(--muted)"><b style="color:var(--ink)">Ofisteyim:</b> dışarı işleri ofis işine döner, hedef aynı. <b style="color:var(--ink)">Yarım gün:</b> yalnız sabah blokları, hedef yarım gün azalır. <b style="color:var(--ink)">Çalışmıyorum:</b> izin, hastalık, tatil; plan durur, gün hedefe girmez.</li></ul>'}
    ${oto.length?`<ul class="oto">${oto.join('')}</ul>`:''}
-   <div class="foot"><button class="link small" type="button" data-gmodgun="${TODAY}">Başka bir günü işaretle (dün çalışmadım, haftaya izinliyim…)</button></div></div></li>`;
+   <div class="foot"><button class="link small" type="button" data-gmodgun="${TODAY}">Başka bir günü işaretle<span class="uzun"> (dün çalışmadım, haftaya izinliyim…)</span></button></div></div></li>`;
 }
 function sonrakiIsGunu(s){let d=s;do{d=addDays(d,1)}while([0,6].includes(parseIso(d).getDay())||HOLIDAYS[d]);return d}
 function offStep(n){
@@ -4065,6 +4155,7 @@ function durakCiz(t){
   const g=TAB_DURAK[t]||'bugun';if(g!=='ek'){DURAK_SON[g]=t;try{localStorage.setItem('pus:durak',JSON.stringify(DURAK_SON))}catch{}}
   $$('nav.durak [data-durak]').forEach(b=>b.setAttribute('aria-selected',b.dataset.durak===g?'true':'false'));
   $$('.topacts [data-tab]').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===t?'true':'false'));
+  document.body.dataset.tab=t;
   const G=DURAK.find(x=>x.id===g);const ab=$('#altbar');
   if(!G||G.tabs.length<2){ab.hidden=true;ab.innerHTML='';return}
   ab.hidden=false;
@@ -4078,7 +4169,7 @@ function durakAc(g){
 
 /* ---------- Yönlendirme kartı: "Burada ne yapacaksın?" ----------
    Her ekranın üstünde 3–5 adım. Adıma dokununca ilgili yere gider ve orayı parlatır. */
-let Y_GIZLI={};try{Y_GIZLI=JSON.parse(localStorage.getItem('pus:ygizle')||'{}')||{}}catch{}
+const Y_TUM=new Set();let Y_GIZLI={};try{Y_GIZLI=JSON.parse(localStorage.getItem('pus:ygizle')||'{}')||{}}catch{}
 const kisalt=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n-1)+'…':s};
 function yonAdimlar(t){
   const wd=NOW.getDay();const nm=nowMin();
@@ -4171,11 +4262,13 @@ function yonlenCiz(){
   if(!Y){box.hidden=true;box.innerHTML='';return}
   box.hidden=false;
   if(Y_GIZLI[t]){box.innerHTML=`<div class="yh" style="margin:0"><span>${esc(Y.ne)}</span><button class="link small gizle" type="button" data-yac="${t}">Yol göster</button></div>`;return}
-  let simdi=false;
+  let simdi=false;const tumu=!DAR()||Y_TUM.has(t);const bitti=Y.adim.filter(a=>a.d).length;
   const li=Y.adim.map((a,i)=>{let c=a.d?'tamam':'';if(!a.d&&!simdi&&(a.s||(!a.bilgi&&!a.d))){c=a.u?'simdi uyari':'simdi';simdi=true}else if(a.u&&!a.d)c='uyari';
+    if(!tumu&&!c.includes('simdi'))return '';
     const hedef=a.git||('act:'+a.act);
     return `<li class="${c}" data-ygit="${esc(hedef)}" role="button" tabindex="0"><span class="yn">${a.d?'✓':i+1}</span><div><div class="yt">${esc(a.t)}</div>${a.a?`<div class="ya">${esc(a.a)}</div>`:''}<span class="yg">${a.d?'Bak':'Git'} →</span></div></li>`}).join('');
-  box.innerHTML=`<div class="yh"><b>Burada ne yapacaksın?</b><span>${esc(Y.ne)}</span><button class="link small gizle" type="button" data-ygizle="${t}">Gizle</button></div><ol class="yol">${li}</ol>`;
+  const liTop=li||(!tumu?Y.adim.slice(0,1).map((a,i)=>`<li class="${a.d?'tamam':''}" data-ygit="${esc(a.git||('act:'+a.act))}" role="button" tabindex="0"><span class="yn">${a.d?'✓':1}</span><div><div class="yt">${esc(a.t)}</div>${a.a?`<div class="ya">${esc(a.a)}</div>`:''}</div></li>`).join(''):'');
+  box.innerHTML=`<div class="yh"><b>Burada ne yapacaksın?</b><span>${esc(Y.ne)}</span><button class="link small gizle" type="button" data-ygizle="${t}">Gizle</button></div><ol class="yol">${liTop}</ol>${DAR()?`<button type="button" class="link small ytum" data-ytum="${t}">${tumu?'Yalnız sıradakini göster':'Tüm adımlar ('+Y.adim.length+' adım · '+bitti+' tamam)'}</button>`:''}`;
 }
 function yonGit(h){
   if(h.startsWith('act:')){const a=h.slice(4);
@@ -4288,7 +4381,7 @@ function renderSetDuzen(){
 /* ---------- Tıklamalar ---------- */
 document.addEventListener('click',async e=>{
   const h3=e.target.closest('.card.katla>h3');if(h3&&!e.target.closest('button,a,input,select,label')){const c=h3.parentElement;katlaAc(c,c.classList.contains('kapali'));return}
-  const b=e.target.closest('[data-durak],[data-gmod],[data-gmodsil],[data-gpz],[data-gmodgun],[data-gofftasi],[data-ygit],[data-ygizle],[data-yac],[data-duzen],[data-dgun],[data-dact],[data-msec]');
+  const b=e.target.closest('[data-durak],[data-gmod],[data-gmodsil],[data-gpz],[data-gmodgun],[data-gofftasi],[data-ygit],[data-ygizle],[data-yac],[data-ytum],[data-duzen],[data-dgun],[data-dact],[data-msec]');
   if(!b)return;const d=b.dataset;
   if(d.durak){durakAc(d.durak);return}
   if(d.gmod){const v=d.gmod;await gunModYaz(TODAY,modSecili(S.day?.mod,v)&&v!=='normal'?null:v);return}
@@ -4303,6 +4396,7 @@ document.addEventListener('click',async e=>{
     refreshTaskViews();toast(L.length+' görev '+fmtDay(hedef)+' gününe taşındı');return}
   if(d.ygit){yonGit(d.ygit);return}
   if(d.ygizle){Y_GIZLI[d.ygizle]=1;try{localStorage.setItem('pus:ygizle',JSON.stringify(Y_GIZLI))}catch{}yonlenCiz();return}
+  if(d.ytum){Y_TUM.has(d.ytum)?Y_TUM.delete(d.ytum):Y_TUM.add(d.ytum);yonlenCiz();return}
   if(d.yac){delete Y_GIZLI[d.yac];try{localStorage.setItem('pus:ygizle',JSON.stringify(Y_GIZLI))}catch{}yonlenCiz();return}
   if(d.duzen){openDuzen(d.duzen==='bugun'?NOW.getDay():null);return}
   if(d.msec){MOD_SEC=modSecili(MOD_SEC,d.msec)?null:d.msec;modCiz($('#modTarih').value);return}
@@ -4344,6 +4438,48 @@ document.addEventListener('keydown',e=>{
 });
 $('#modKaydet').addEventListener('click',async()=>{const d=$('#modTarih').value;if(!isoOk(d))return;$('#modModal').hidden=true;await gunModYaz(d,MOD_SEC)});
 $('#modTemizle').addEventListener('click',async()=>{const d=$('#modTarih').value;if(!isoOk(d))return;MOD_SEC=null;$('#modModal').hidden=true;await gunModYaz(d,null)});
+
+
+/* ---------- v13.1 · telefon: adım akordeonu, ⋯ menüsü, hafta gün görünümü ---------- */
+const ADIM_ACIK=new Set(),ADIM_KAPALI=new Set();
+function adimKatla(){
+  const L=[...document.querySelectorAll('#guide li.step:not(.rest)')];
+  if(!DAR()){L.forEach(li=>li.classList.remove('kisa'));return}
+  const saatli=li=>/^\d\d:\d\d/.test(li.querySelector('.time')?.textContent||'');
+  let odak=L.find(li=>li.classList.contains('now'))||L.find(li=>saatli(li)&&!li.classList.contains('done')&&!li.classList.contains('late'));
+  L.forEach((li,i)=>{const id=li.id||('i'+i);let kapat=true;
+    if(id==='st-durum'||li===odak)kapat=false;
+    else if(id==='st-gorevler')kapat=li.classList.contains('done');
+    else if(id==='st-yarin'&&nowMin()>=toMin('17:00'))kapat=false;
+    if(ADIM_ACIK.has(id))kapat=false;if(ADIM_KAPALI.has(id))kapat=true;
+    li.classList.toggle('kisa',kapat)});
+}
+let WG_GUN=null;
+function haftaTelCiz(key,docs,igw,f){
+  const box=$('#wGridTel');if(!box)return;
+  const gunler=[0,1,2,3,4,5,6].map(i=>addDays(key,i));
+  if(!WG_GUN||!gunler.includes(WG_GUN))WG_GUN=gunler.includes(TODAY)?TODAY:gunler[0];
+  const d=WG_GUN;const doc=docs.find(x=>x&&x.date===d)||{m:{}};const gelecek=d>TODAY;
+  box.innerHTML=`<div class="wgun" role="group" aria-label="Gün seç">${gunler.map(g=>{const dc=docs.find(x=>x&&x.date===g);const dolu=Object.values(dc?.m||{}).some(v=>+v>0);const md=dc?.mod;
+      return `<button type="button" class="chip ${dolu?'dolu':''}" data-wgun="${g}" aria-pressed="${g===d}">${TR_DS[parseIso(g).getDay()]} ${parseIso(g).getDate()}${md&&OFF.has(md)?' · izin':''}</button>`}).join('')}</div>
+   <p class="hint" style="margin:8px 0 4px">${esc(TR_D[parseIso(d).getDay()])}, ${fmtD(d)}${doc.mod&&MOD_BY[doc.mod]&&doc.mod!=='normal'?' · '+esc(MOD_BY[doc.mod].kisa):''}${gelecek?' · bu gün henüz gelmedi':' · sayıyı yaz, kutudan çıkınca kaydedilir'}</p>
+   <div class="wtl">${MET.filter(x=>x.wa).map(x=>{const tot=docs.reduce((a,dd)=>a+(+dd?.m?.[x.id]||0),0);const h=hwAdj(x.id,igw.f);const [c,l]=stat(tot,h.wa,h.wh,f);
+     return `<div class="wtr"><div class="nm">${esc(x.ad)}<small>Hafta <b style="color:var(--${c})">${tot}</b> / hedef ${h.wh} · <span style="color:var(--${c});font-weight:700">${esc(l)}</span></small></div><input type="number" min="0" inputmode="numeric" value="${doc.m?.[x.id]||''}" placeholder="0" data-gd="${d}" data-gm="${x.id}" aria-label="${esc(x.ad)} ${d}" ${gelecek?'disabled':''}></div>`}).join('')}</div>`;
+}
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const dg=t.closest('[data-diger]');if(dg){const li=dg.closest('li');if(li)li.classList.toggle('diger');return}
+  const mb=t.closest('[data-modbilgi]');if(mb){mb.closest('.step')?.classList.toggle('bilgiacik');return}
+  const wg=t.closest('[data-wgun]');if(wg){WG_GUN=wg.dataset.wgun;renderWeek();return}
+  const hw=t.closest('#hero p.hw');if(hw){hw.classList.toggle('acik');return}
+  if(!DAR())return;
+  const nm=t.closest('#results .res .nm');if(nm){nm.parentElement.classList.toggle('acik');return}
+  const li=t.closest('#guide li.step:not(.rest)');if(!li||t.closest('button,a,input,select,textarea,label,form,.stepper'))return;
+  const L=[...document.querySelectorAll('#guide li.step:not(.rest)')];const id=li.id||('i'+L.indexOf(li));
+  if(li.classList.contains('kisa')){li.classList.remove('kisa');ADIM_ACIK.add(id);ADIM_KAPALI.delete(id)}
+  else if(t.closest('.meta,h4')){li.classList.add('kisa');ADIM_KAPALI.add(id);ADIM_ACIK.delete(id)}
+});
+let DAR_ONCE=DAR();window.addEventListener('resize',()=>{const d=DAR();if(d!==DAR_ONCE){DAR_ONCE=d;adimKatla()}});
 
 /* =========================================================
    BAŞLANGIÇ
