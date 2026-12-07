@@ -36,3 +36,8 @@ Yeni API `durum` sorgusu `kayit_belge` tablosunu okur. **Tablo canlı veritaban�
 3. Ada dokun → PDF açılır. İndir / Paylaş / Tümünü indir (.zip).
 4. Sil → "Emin misiniz?" → sil.
 5. 20 MB üstü ya da .exe → neden eklenemediği yazar.
+
+## Yayın durumu (7 Aralık 2026, 16:20)
+- ✔ Migration canlı veritabanına uygulandı (`kayit_belge` var, `_anahtarcrm_migrasyon` satırı yazıldı).
+- ✔ main'e alındı (commit `1d584d3`); Supabase fonksiyonu yüklendi, "Ayakta mı?" 401 ✔, uçtan uca anahtarcrm.com → Cloudflare → Supabase → veritabanı `{"ok":true,"vt":true}` ✔.
+- `belge` depolama kovası ilk dosya yüklendiğinde kendiliğinden açılır.
