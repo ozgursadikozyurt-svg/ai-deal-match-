@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.49 · 2 Aralık 2026
+ * Anahtar CRM v3.50 · 7 Aralık 2026
  * v3.25 — veritabanlı: Bugün panosu görevleri ve İlgilenenler, ofis ayarı (Ayar) içinde saklanır; göç yok.
  */
 import { test } from "node:test";

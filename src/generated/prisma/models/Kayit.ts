@@ -787,6 +787,7 @@ export type KayitWhereInput = {
   kisiBaglari?: Prisma.KayitKisiListRelationFilter
   gorusmeNotlari?: Prisma.KayitNotListRelationFilter
   fotolar?: Prisma.KayitFotoListRelationFilter
+  belgeler?: Prisma.KayitBelgeListRelationFilter
   ozellik?: Prisma.XOR<Prisma.MulkOzellikNullableScalarRelationFilter, Prisma.MulkOzellikWhereInput> | null
   talepMatchleri?: Prisma.MatchListRelationFilter
   portfoyMatchleri?: Prisma.MatchListRelationFilter
@@ -876,6 +877,7 @@ export type KayitOrderByWithRelationInput = {
   kisiBaglari?: Prisma.KayitKisiOrderByRelationAggregateInput
   gorusmeNotlari?: Prisma.KayitNotOrderByRelationAggregateInput
   fotolar?: Prisma.KayitFotoOrderByRelationAggregateInput
+  belgeler?: Prisma.KayitBelgeOrderByRelationAggregateInput
   ozellik?: Prisma.MulkOzellikOrderByWithRelationInput
   talepMatchleri?: Prisma.MatchOrderByRelationAggregateInput
   portfoyMatchleri?: Prisma.MatchOrderByRelationAggregateInput
@@ -970,6 +972,7 @@ export type KayitWhereUniqueInput = Prisma.AtLeast<{
   kisiBaglari?: Prisma.KayitKisiListRelationFilter
   gorusmeNotlari?: Prisma.KayitNotListRelationFilter
   fotolar?: Prisma.KayitFotoListRelationFilter
+  belgeler?: Prisma.KayitBelgeListRelationFilter
   ozellik?: Prisma.XOR<Prisma.MulkOzellikNullableScalarRelationFilter, Prisma.MulkOzellikWhereInput> | null
   talepMatchleri?: Prisma.MatchListRelationFilter
   portfoyMatchleri?: Prisma.MatchListRelationFilter
@@ -1218,6 +1221,7 @@ export type KayitCreateInput = {
   kisiBaglari?: Prisma.KayitKisiCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchCreateNestedManyWithoutPortfoyInput
@@ -1304,6 +1308,7 @@ export type KayitUncheckedCreateInput = {
   kisiBaglari?: Prisma.KayitKisiUncheckedCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikUncheckedCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutPortfoyInput
@@ -1390,6 +1395,7 @@ export type KayitUpdateInput = {
   kisiBaglari?: Prisma.KayitKisiUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUpdateManyWithoutPortfoyNestedInput
@@ -1476,6 +1482,7 @@ export type KayitUncheckedUpdateInput = {
   kisiBaglari?: Prisma.KayitKisiUncheckedUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUncheckedUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUncheckedUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUncheckedUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutPortfoyNestedInput
@@ -2355,6 +2362,20 @@ export type KayitUpdateOneRequiredWithoutFotolarNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.KayitUpdateToOneWithWhereWithoutFotolarInput, Prisma.KayitUpdateWithoutFotolarInput>, Prisma.KayitUncheckedUpdateWithoutFotolarInput>
 }
 
+export type KayitCreateNestedOneWithoutBelgelerInput = {
+  create?: Prisma.XOR<Prisma.KayitCreateWithoutBelgelerInput, Prisma.KayitUncheckedCreateWithoutBelgelerInput>
+  connectOrCreate?: Prisma.KayitCreateOrConnectWithoutBelgelerInput
+  connect?: Prisma.KayitWhereUniqueInput
+}
+
+export type KayitUpdateOneRequiredWithoutBelgelerNestedInput = {
+  create?: Prisma.XOR<Prisma.KayitCreateWithoutBelgelerInput, Prisma.KayitUncheckedCreateWithoutBelgelerInput>
+  connectOrCreate?: Prisma.KayitCreateOrConnectWithoutBelgelerInput
+  upsert?: Prisma.KayitUpsertWithoutBelgelerInput
+  connect?: Prisma.KayitWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.KayitUpdateToOneWithWhereWithoutBelgelerInput, Prisma.KayitUpdateWithoutBelgelerInput>, Prisma.KayitUncheckedUpdateWithoutBelgelerInput>
+}
+
 export type KayitCreateWithoutOfisInput = {
   id?: string
   gorunurluk?: $Enums.Gorunurluk
@@ -2433,6 +2454,7 @@ export type KayitCreateWithoutOfisInput = {
   kisiBaglari?: Prisma.KayitKisiCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchCreateNestedManyWithoutPortfoyInput
@@ -2518,6 +2540,7 @@ export type KayitUncheckedCreateWithoutOfisInput = {
   kisiBaglari?: Prisma.KayitKisiUncheckedCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikUncheckedCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutPortfoyInput
@@ -2709,6 +2732,7 @@ export type KayitCreateWithoutSahipKullaniciInput = {
   kisiBaglari?: Prisma.KayitKisiCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchCreateNestedManyWithoutPortfoyInput
@@ -2794,6 +2818,7 @@ export type KayitUncheckedCreateWithoutSahipKullaniciInput = {
   kisiBaglari?: Prisma.KayitKisiUncheckedCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikUncheckedCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutPortfoyInput
@@ -2905,6 +2930,7 @@ export type KayitCreateWithoutLokasyonlarInput = {
   kisiBaglari?: Prisma.KayitKisiCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchCreateNestedManyWithoutPortfoyInput
@@ -2990,6 +3016,7 @@ export type KayitUncheckedCreateWithoutLokasyonlarInput = {
   kisiBaglari?: Prisma.KayitKisiUncheckedCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikUncheckedCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutPortfoyInput
@@ -3091,6 +3118,7 @@ export type KayitUpdateWithoutLokasyonlarInput = {
   kisiBaglari?: Prisma.KayitKisiUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUpdateManyWithoutPortfoyNestedInput
@@ -3176,6 +3204,7 @@ export type KayitUncheckedUpdateWithoutLokasyonlarInput = {
   kisiBaglari?: Prisma.KayitKisiUncheckedUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUncheckedUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUncheckedUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUncheckedUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutPortfoyNestedInput
@@ -3262,6 +3291,7 @@ export type KayitCreateWithoutOzellikInput = {
   kisiBaglari?: Prisma.KayitKisiCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeCreateNestedManyWithoutKayitInput
   talepMatchleri?: Prisma.MatchCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchCreateNestedManyWithoutPortfoyInput
   portalKaynagi?: Prisma.PortalIlanCreateNestedOneWithoutKayitInput
@@ -3347,6 +3377,7 @@ export type KayitUncheckedCreateWithoutOzellikInput = {
   kisiBaglari?: Prisma.KayitKisiUncheckedCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutKayitInput
   talepMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutPortfoyInput
   portalKaynagi?: Prisma.PortalIlanUncheckedCreateNestedOneWithoutKayitInput
@@ -3448,6 +3479,7 @@ export type KayitUpdateWithoutOzellikInput = {
   kisiBaglari?: Prisma.KayitKisiUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUpdateManyWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUpdateManyWithoutPortfoyNestedInput
   portalKaynagi?: Prisma.PortalIlanUpdateOneWithoutKayitNestedInput
@@ -3533,6 +3565,7 @@ export type KayitUncheckedUpdateWithoutOzellikInput = {
   kisiBaglari?: Prisma.KayitKisiUncheckedUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUncheckedUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUncheckedUpdateManyWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutPortfoyNestedInput
   portalKaynagi?: Prisma.PortalIlanUncheckedUpdateOneWithoutKayitNestedInput
@@ -3617,6 +3650,7 @@ export type KayitCreateWithoutKisiInput = {
   kisiBaglari?: Prisma.KayitKisiCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchCreateNestedManyWithoutPortfoyInput
@@ -3702,6 +3736,7 @@ export type KayitUncheckedCreateWithoutKisiInput = {
   kisiBaglari?: Prisma.KayitKisiUncheckedCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikUncheckedCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutPortfoyInput
@@ -3813,6 +3848,7 @@ export type KayitCreateWithoutKisiBaglariInput = {
   kisi?: Prisma.KisiCreateNestedOneWithoutKayitlarInput
   gorusmeNotlari?: Prisma.KayitNotCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchCreateNestedManyWithoutPortfoyInput
@@ -3898,6 +3934,7 @@ export type KayitUncheckedCreateWithoutKisiBaglariInput = {
   lokasyonlar?: Prisma.KayitLokasyonUncheckedCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikUncheckedCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutPortfoyInput
@@ -3999,6 +4036,7 @@ export type KayitUpdateWithoutKisiBaglariInput = {
   kisi?: Prisma.KisiUpdateOneWithoutKayitlarNestedInput
   gorusmeNotlari?: Prisma.KayitNotUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUpdateManyWithoutPortfoyNestedInput
@@ -4084,6 +4122,7 @@ export type KayitUncheckedUpdateWithoutKisiBaglariInput = {
   lokasyonlar?: Prisma.KayitLokasyonUncheckedUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUncheckedUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUncheckedUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUncheckedUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutPortfoyNestedInput
@@ -4170,6 +4209,7 @@ export type KayitCreateWithoutTalepMatchleriInput = {
   kisiBaglari?: Prisma.KayitKisiCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikCreateNestedOneWithoutKayitInput
   portfoyMatchleri?: Prisma.MatchCreateNestedManyWithoutPortfoyInput
   portalKaynagi?: Prisma.PortalIlanCreateNestedOneWithoutKayitInput
@@ -4255,6 +4295,7 @@ export type KayitUncheckedCreateWithoutTalepMatchleriInput = {
   kisiBaglari?: Prisma.KayitKisiUncheckedCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikUncheckedCreateNestedOneWithoutKayitInput
   portfoyMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutPortfoyInput
   portalKaynagi?: Prisma.PortalIlanUncheckedCreateNestedOneWithoutKayitInput
@@ -4345,6 +4386,7 @@ export type KayitCreateWithoutPortfoyMatchleriInput = {
   kisiBaglari?: Prisma.KayitKisiCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchCreateNestedManyWithoutTalepInput
   portalKaynagi?: Prisma.PortalIlanCreateNestedOneWithoutKayitInput
@@ -4430,6 +4472,7 @@ export type KayitUncheckedCreateWithoutPortfoyMatchleriInput = {
   kisiBaglari?: Prisma.KayitKisiUncheckedCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikUncheckedCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutTalepInput
   portalKaynagi?: Prisma.PortalIlanUncheckedCreateNestedOneWithoutKayitInput
@@ -4531,6 +4574,7 @@ export type KayitUpdateWithoutTalepMatchleriInput = {
   kisiBaglari?: Prisma.KayitKisiUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUpdateOneWithoutKayitNestedInput
   portfoyMatchleri?: Prisma.MatchUpdateManyWithoutPortfoyNestedInput
   portalKaynagi?: Prisma.PortalIlanUpdateOneWithoutKayitNestedInput
@@ -4616,6 +4660,7 @@ export type KayitUncheckedUpdateWithoutTalepMatchleriInput = {
   kisiBaglari?: Prisma.KayitKisiUncheckedUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUncheckedUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUncheckedUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUncheckedUpdateOneWithoutKayitNestedInput
   portfoyMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutPortfoyNestedInput
   portalKaynagi?: Prisma.PortalIlanUncheckedUpdateOneWithoutKayitNestedInput
@@ -4712,6 +4757,7 @@ export type KayitUpdateWithoutPortfoyMatchleriInput = {
   kisiBaglari?: Prisma.KayitKisiUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUpdateManyWithoutTalepNestedInput
   portalKaynagi?: Prisma.PortalIlanUpdateOneWithoutKayitNestedInput
@@ -4797,6 +4843,7 @@ export type KayitUncheckedUpdateWithoutPortfoyMatchleriInput = {
   kisiBaglari?: Prisma.KayitKisiUncheckedUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUncheckedUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUncheckedUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUncheckedUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutTalepNestedInput
   portalKaynagi?: Prisma.PortalIlanUncheckedUpdateOneWithoutKayitNestedInput
@@ -4882,6 +4929,7 @@ export type KayitCreateWithoutPortalKaynagiInput = {
   kisiBaglari?: Prisma.KayitKisiCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchCreateNestedManyWithoutPortfoyInput
@@ -4967,6 +5015,7 @@ export type KayitUncheckedCreateWithoutPortalKaynagiInput = {
   kisiBaglari?: Prisma.KayitKisiUncheckedCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikUncheckedCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutPortfoyInput
@@ -5068,6 +5117,7 @@ export type KayitUpdateWithoutPortalKaynagiInput = {
   kisiBaglari?: Prisma.KayitKisiUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUpdateManyWithoutPortfoyNestedInput
@@ -5153,6 +5203,7 @@ export type KayitUncheckedUpdateWithoutPortalKaynagiInput = {
   kisiBaglari?: Prisma.KayitKisiUncheckedUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUncheckedUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUncheckedUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUncheckedUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutPortfoyNestedInput
@@ -5238,6 +5289,7 @@ export type KayitCreateWithoutAuditLoglariInput = {
   kisiBaglari?: Prisma.KayitKisiCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchCreateNestedManyWithoutPortfoyInput
@@ -5323,6 +5375,7 @@ export type KayitUncheckedCreateWithoutAuditLoglariInput = {
   kisiBaglari?: Prisma.KayitKisiUncheckedCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikUncheckedCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutPortfoyInput
@@ -5424,6 +5477,7 @@ export type KayitUpdateWithoutAuditLoglariInput = {
   kisiBaglari?: Prisma.KayitKisiUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUpdateManyWithoutPortfoyNestedInput
@@ -5509,6 +5563,7 @@ export type KayitUncheckedUpdateWithoutAuditLoglariInput = {
   kisiBaglari?: Prisma.KayitKisiUncheckedUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUncheckedUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUncheckedUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUncheckedUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutPortfoyNestedInput
@@ -5593,6 +5648,7 @@ export type KayitCreateWithoutGorusmeNotlariInput = {
   kisi?: Prisma.KisiCreateNestedOneWithoutKayitlarInput
   kisiBaglari?: Prisma.KayitKisiCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchCreateNestedManyWithoutPortfoyInput
@@ -5678,6 +5734,7 @@ export type KayitUncheckedCreateWithoutGorusmeNotlariInput = {
   lokasyonlar?: Prisma.KayitLokasyonUncheckedCreateNestedManyWithoutKayitInput
   kisiBaglari?: Prisma.KayitKisiUncheckedCreateNestedManyWithoutKayitInput
   fotolar?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikUncheckedCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutPortfoyInput
@@ -5779,6 +5836,7 @@ export type KayitUpdateWithoutGorusmeNotlariInput = {
   kisi?: Prisma.KisiUpdateOneWithoutKayitlarNestedInput
   kisiBaglari?: Prisma.KayitKisiUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUpdateManyWithoutPortfoyNestedInput
@@ -5864,6 +5922,7 @@ export type KayitUncheckedUpdateWithoutGorusmeNotlariInput = {
   lokasyonlar?: Prisma.KayitLokasyonUncheckedUpdateManyWithoutKayitNestedInput
   kisiBaglari?: Prisma.KayitKisiUncheckedUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUncheckedUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUncheckedUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUncheckedUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutPortfoyNestedInput
@@ -5949,6 +6008,7 @@ export type KayitCreateWithoutFotolarInput = {
   kisi?: Prisma.KisiCreateNestedOneWithoutKayitlarInput
   kisiBaglari?: Prisma.KayitKisiCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchCreateNestedManyWithoutPortfoyInput
@@ -6034,6 +6094,7 @@ export type KayitUncheckedCreateWithoutFotolarInput = {
   lokasyonlar?: Prisma.KayitLokasyonUncheckedCreateNestedManyWithoutKayitInput
   kisiBaglari?: Prisma.KayitKisiUncheckedCreateNestedManyWithoutKayitInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutKayitInput
+  belgeler?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutKayitInput
   ozellik?: Prisma.MulkOzellikUncheckedCreateNestedOneWithoutKayitInput
   talepMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutTalepInput
   portfoyMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutPortfoyInput
@@ -6135,6 +6196,7 @@ export type KayitUpdateWithoutFotolarInput = {
   kisi?: Prisma.KisiUpdateOneWithoutKayitlarNestedInput
   kisiBaglari?: Prisma.KayitKisiUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUpdateManyWithoutPortfoyNestedInput
@@ -6220,6 +6282,367 @@ export type KayitUncheckedUpdateWithoutFotolarInput = {
   lokasyonlar?: Prisma.KayitLokasyonUncheckedUpdateManyWithoutKayitNestedInput
   kisiBaglari?: Prisma.KayitKisiUncheckedUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUncheckedUpdateManyWithoutKayitNestedInput
+  ozellik?: Prisma.MulkOzellikUncheckedUpdateOneWithoutKayitNestedInput
+  talepMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutTalepNestedInput
+  portfoyMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutPortfoyNestedInput
+  portalKaynagi?: Prisma.PortalIlanUncheckedUpdateOneWithoutKayitNestedInput
+  auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutKayitNestedInput
+}
+
+export type KayitCreateWithoutBelgelerInput = {
+  id?: string
+  gorunurluk?: $Enums.Gorunurluk
+  isaret?: string | null
+  tip: $Enums.KayitTipi
+  durum?: $Enums.Durum
+  durumTarihi?: Date | string | null
+  butceSerbest?: boolean | null
+  aciliyet?: $Enums.Aciliyet
+  anaKategori: $Enums.AnaKategori
+  mulkTipi: $Enums.MulkTipi
+  alternatifMulkTipleri?: Prisma.KayitCreatealternatifMulkTipleriInput | $Enums.MulkTipi[]
+  islemTipi: $Enums.IslemTipi
+  alternatifIslemTipleri?: Prisma.KayitCreatealternatifIslemTipleriInput | $Enums.IslemTipi[]
+  fiyat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minFiyat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxFiyat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  paraBirimi?: $Enums.ParaBirimi
+  fiyatPeriyodu?: $Enums.FiyatPeriyodu
+  krediyeUygun?: boolean | null
+  takasaAcik?: boolean | null
+  m2?: number | null
+  netM2?: number | null
+  minM2?: number | null
+  maxM2?: number | null
+  m2ToleransYuzde?: number | null
+  odaSayisi?: string | null
+  lokasyonHam?: string | null
+  adres?: string | null
+  enlem?: number | null
+  boylam?: number | null
+  veriKanali?: $Enums.VeriKanali
+  ilanSahibiTipi?: $Enums.IlanSahibiTipi
+  havuz?: $Enums.Havuz
+  yetkili?: boolean
+  yetkiBitis?: Date | string | null
+  yetkiBelgeNo?: string | null
+  tasinmazNo?: string | null
+  musteriKaynagi?: $Enums.MusteriKaynagi | null
+  ilkKaynak?: string | null
+  ilkKaynakDetay?: string | null
+  ilkKaynakTarihi?: Date | string | null
+  ilkYanit?: Date | string | null
+  portfoyAlinabilirlik?: $Enums.PortfoyAlinabilirlik
+  gondeAdi?: string | null
+  gondeTelefon?: string | null
+  gondeSirket?: string | null
+  kayitGrubu?: string | null
+  mesajTarihi?: Date | string | null
+  kaynakDosya?: string | null
+  ingestionId?: string | null
+  portalUrl?: string | null
+  portalIlanNo?: string | null
+  portalIlanSahibi?: string | null
+  baslik?: string | null
+  ozet?: string | null
+  aciklama?: string | null
+  hamMetin?: string | null
+  operasyonNotu?: string | null
+  arsivNotu?: string | null
+  ozelSartlar?: Prisma.KayitCreateozelSartlarInput | string[]
+  validUntil: Date | string
+  ttlUyariGonderildi?: boolean
+  fingerprint: string
+  notionId?: string | null
+  notionSonSync?: Date | string | null
+  notionSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  notionGeriYazim?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  alanGuvenleri?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  aiModelVersiyon?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ofis?: Prisma.OfisCreateNestedOneWithoutKayitlarInput
+  sahipKullanici?: Prisma.KullaniciCreateNestedOneWithoutSahipKayitlarInput
+  lokasyonlar?: Prisma.KayitLokasyonCreateNestedManyWithoutKayitInput
+  kisi?: Prisma.KisiCreateNestedOneWithoutKayitlarInput
+  kisiBaglari?: Prisma.KayitKisiCreateNestedManyWithoutKayitInput
+  gorusmeNotlari?: Prisma.KayitNotCreateNestedManyWithoutKayitInput
+  fotolar?: Prisma.KayitFotoCreateNestedManyWithoutKayitInput
+  ozellik?: Prisma.MulkOzellikCreateNestedOneWithoutKayitInput
+  talepMatchleri?: Prisma.MatchCreateNestedManyWithoutTalepInput
+  portfoyMatchleri?: Prisma.MatchCreateNestedManyWithoutPortfoyInput
+  portalKaynagi?: Prisma.PortalIlanCreateNestedOneWithoutKayitInput
+  auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutKayitInput
+}
+
+export type KayitUncheckedCreateWithoutBelgelerInput = {
+  id?: string
+  ofisId?: string
+  sahipKullaniciId?: string | null
+  gorunurluk?: $Enums.Gorunurluk
+  isaret?: string | null
+  tip: $Enums.KayitTipi
+  durum?: $Enums.Durum
+  durumTarihi?: Date | string | null
+  butceSerbest?: boolean | null
+  aciliyet?: $Enums.Aciliyet
+  anaKategori: $Enums.AnaKategori
+  mulkTipi: $Enums.MulkTipi
+  alternatifMulkTipleri?: Prisma.KayitCreatealternatifMulkTipleriInput | $Enums.MulkTipi[]
+  islemTipi: $Enums.IslemTipi
+  alternatifIslemTipleri?: Prisma.KayitCreatealternatifIslemTipleriInput | $Enums.IslemTipi[]
+  fiyat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minFiyat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxFiyat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  paraBirimi?: $Enums.ParaBirimi
+  fiyatPeriyodu?: $Enums.FiyatPeriyodu
+  krediyeUygun?: boolean | null
+  takasaAcik?: boolean | null
+  m2?: number | null
+  netM2?: number | null
+  minM2?: number | null
+  maxM2?: number | null
+  m2ToleransYuzde?: number | null
+  odaSayisi?: string | null
+  lokasyonHam?: string | null
+  adres?: string | null
+  enlem?: number | null
+  boylam?: number | null
+  veriKanali?: $Enums.VeriKanali
+  ilanSahibiTipi?: $Enums.IlanSahibiTipi
+  havuz?: $Enums.Havuz
+  yetkili?: boolean
+  yetkiBitis?: Date | string | null
+  yetkiBelgeNo?: string | null
+  tasinmazNo?: string | null
+  musteriKaynagi?: $Enums.MusteriKaynagi | null
+  ilkKaynak?: string | null
+  ilkKaynakDetay?: string | null
+  ilkKaynakTarihi?: Date | string | null
+  ilkYanit?: Date | string | null
+  portfoyAlinabilirlik?: $Enums.PortfoyAlinabilirlik
+  kisiId?: string | null
+  gondeAdi?: string | null
+  gondeTelefon?: string | null
+  gondeSirket?: string | null
+  kayitGrubu?: string | null
+  mesajTarihi?: Date | string | null
+  kaynakDosya?: string | null
+  ingestionId?: string | null
+  portalUrl?: string | null
+  portalIlanNo?: string | null
+  portalIlanSahibi?: string | null
+  baslik?: string | null
+  ozet?: string | null
+  aciklama?: string | null
+  hamMetin?: string | null
+  operasyonNotu?: string | null
+  arsivNotu?: string | null
+  ozelSartlar?: Prisma.KayitCreateozelSartlarInput | string[]
+  validUntil: Date | string
+  ttlUyariGonderildi?: boolean
+  fingerprint: string
+  notionId?: string | null
+  notionSonSync?: Date | string | null
+  notionSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  notionGeriYazim?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  alanGuvenleri?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  aiModelVersiyon?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lokasyonlar?: Prisma.KayitLokasyonUncheckedCreateNestedManyWithoutKayitInput
+  kisiBaglari?: Prisma.KayitKisiUncheckedCreateNestedManyWithoutKayitInput
+  gorusmeNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutKayitInput
+  fotolar?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutKayitInput
+  ozellik?: Prisma.MulkOzellikUncheckedCreateNestedOneWithoutKayitInput
+  talepMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutTalepInput
+  portfoyMatchleri?: Prisma.MatchUncheckedCreateNestedManyWithoutPortfoyInput
+  portalKaynagi?: Prisma.PortalIlanUncheckedCreateNestedOneWithoutKayitInput
+  auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutKayitInput
+}
+
+export type KayitCreateOrConnectWithoutBelgelerInput = {
+  where: Prisma.KayitWhereUniqueInput
+  create: Prisma.XOR<Prisma.KayitCreateWithoutBelgelerInput, Prisma.KayitUncheckedCreateWithoutBelgelerInput>
+}
+
+export type KayitUpsertWithoutBelgelerInput = {
+  update: Prisma.XOR<Prisma.KayitUpdateWithoutBelgelerInput, Prisma.KayitUncheckedUpdateWithoutBelgelerInput>
+  create: Prisma.XOR<Prisma.KayitCreateWithoutBelgelerInput, Prisma.KayitUncheckedCreateWithoutBelgelerInput>
+  where?: Prisma.KayitWhereInput
+}
+
+export type KayitUpdateToOneWithWhereWithoutBelgelerInput = {
+  where?: Prisma.KayitWhereInput
+  data: Prisma.XOR<Prisma.KayitUpdateWithoutBelgelerInput, Prisma.KayitUncheckedUpdateWithoutBelgelerInput>
+}
+
+export type KayitUpdateWithoutBelgelerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  gorunurluk?: Prisma.EnumGorunurlukFieldUpdateOperationsInput | $Enums.Gorunurluk
+  isaret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tip?: Prisma.EnumKayitTipiFieldUpdateOperationsInput | $Enums.KayitTipi
+  durum?: Prisma.EnumDurumFieldUpdateOperationsInput | $Enums.Durum
+  durumTarihi?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  butceSerbest?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  aciliyet?: Prisma.EnumAciliyetFieldUpdateOperationsInput | $Enums.Aciliyet
+  anaKategori?: Prisma.EnumAnaKategoriFieldUpdateOperationsInput | $Enums.AnaKategori
+  mulkTipi?: Prisma.EnumMulkTipiFieldUpdateOperationsInput | $Enums.MulkTipi
+  alternatifMulkTipleri?: Prisma.KayitUpdatealternatifMulkTipleriInput | $Enums.MulkTipi[]
+  islemTipi?: Prisma.EnumIslemTipiFieldUpdateOperationsInput | $Enums.IslemTipi
+  alternatifIslemTipleri?: Prisma.KayitUpdatealternatifIslemTipleriInput | $Enums.IslemTipi[]
+  fiyat?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minFiyat?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxFiyat?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  paraBirimi?: Prisma.EnumParaBirimiFieldUpdateOperationsInput | $Enums.ParaBirimi
+  fiyatPeriyodu?: Prisma.EnumFiyatPeriyoduFieldUpdateOperationsInput | $Enums.FiyatPeriyodu
+  krediyeUygun?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  takasaAcik?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  m2?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  netM2?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  minM2?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  maxM2?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  m2ToleransYuzde?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  odaSayisi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lokasyonHam?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adres?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enlem?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  boylam?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  veriKanali?: Prisma.EnumVeriKanaliFieldUpdateOperationsInput | $Enums.VeriKanali
+  ilanSahibiTipi?: Prisma.EnumIlanSahibiTipiFieldUpdateOperationsInput | $Enums.IlanSahibiTipi
+  havuz?: Prisma.EnumHavuzFieldUpdateOperationsInput | $Enums.Havuz
+  yetkili?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  yetkiBitis?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  yetkiBelgeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tasinmazNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  musteriKaynagi?: Prisma.NullableEnumMusteriKaynagiFieldUpdateOperationsInput | $Enums.MusteriKaynagi | null
+  ilkKaynak?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ilkKaynakDetay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ilkKaynakTarihi?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ilkYanit?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portfoyAlinabilirlik?: Prisma.EnumPortfoyAlinabilirlikFieldUpdateOperationsInput | $Enums.PortfoyAlinabilirlik
+  gondeAdi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gondeTelefon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gondeSirket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kayitGrubu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mesajTarihi?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kaynakDosya?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ingestionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portalUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portalIlanNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portalIlanSahibi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baslik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ozet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aciklama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hamMetin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  operasyonNotu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arsivNotu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ozelSartlar?: Prisma.KayitUpdateozelSartlarInput | string[]
+  validUntil?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ttlUyariGonderildi?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fingerprint?: Prisma.StringFieldUpdateOperationsInput | string
+  notionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notionSonSync?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notionSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  notionGeriYazim?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  alanGuvenleri?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  aiModelVersiyon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ofis?: Prisma.OfisUpdateOneRequiredWithoutKayitlarNestedInput
+  sahipKullanici?: Prisma.KullaniciUpdateOneWithoutSahipKayitlarNestedInput
+  lokasyonlar?: Prisma.KayitLokasyonUpdateManyWithoutKayitNestedInput
+  kisi?: Prisma.KisiUpdateOneWithoutKayitlarNestedInput
+  kisiBaglari?: Prisma.KayitKisiUpdateManyWithoutKayitNestedInput
+  gorusmeNotlari?: Prisma.KayitNotUpdateManyWithoutKayitNestedInput
+  fotolar?: Prisma.KayitFotoUpdateManyWithoutKayitNestedInput
+  ozellik?: Prisma.MulkOzellikUpdateOneWithoutKayitNestedInput
+  talepMatchleri?: Prisma.MatchUpdateManyWithoutTalepNestedInput
+  portfoyMatchleri?: Prisma.MatchUpdateManyWithoutPortfoyNestedInput
+  portalKaynagi?: Prisma.PortalIlanUpdateOneWithoutKayitNestedInput
+  auditLoglari?: Prisma.AuditLogUpdateManyWithoutKayitNestedInput
+}
+
+export type KayitUncheckedUpdateWithoutBelgelerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ofisId?: Prisma.StringFieldUpdateOperationsInput | string
+  sahipKullaniciId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gorunurluk?: Prisma.EnumGorunurlukFieldUpdateOperationsInput | $Enums.Gorunurluk
+  isaret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tip?: Prisma.EnumKayitTipiFieldUpdateOperationsInput | $Enums.KayitTipi
+  durum?: Prisma.EnumDurumFieldUpdateOperationsInput | $Enums.Durum
+  durumTarihi?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  butceSerbest?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  aciliyet?: Prisma.EnumAciliyetFieldUpdateOperationsInput | $Enums.Aciliyet
+  anaKategori?: Prisma.EnumAnaKategoriFieldUpdateOperationsInput | $Enums.AnaKategori
+  mulkTipi?: Prisma.EnumMulkTipiFieldUpdateOperationsInput | $Enums.MulkTipi
+  alternatifMulkTipleri?: Prisma.KayitUpdatealternatifMulkTipleriInput | $Enums.MulkTipi[]
+  islemTipi?: Prisma.EnumIslemTipiFieldUpdateOperationsInput | $Enums.IslemTipi
+  alternatifIslemTipleri?: Prisma.KayitUpdatealternatifIslemTipleriInput | $Enums.IslemTipi[]
+  fiyat?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minFiyat?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxFiyat?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  paraBirimi?: Prisma.EnumParaBirimiFieldUpdateOperationsInput | $Enums.ParaBirimi
+  fiyatPeriyodu?: Prisma.EnumFiyatPeriyoduFieldUpdateOperationsInput | $Enums.FiyatPeriyodu
+  krediyeUygun?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  takasaAcik?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  m2?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  netM2?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  minM2?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  maxM2?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  m2ToleransYuzde?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  odaSayisi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lokasyonHam?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adres?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enlem?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  boylam?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  veriKanali?: Prisma.EnumVeriKanaliFieldUpdateOperationsInput | $Enums.VeriKanali
+  ilanSahibiTipi?: Prisma.EnumIlanSahibiTipiFieldUpdateOperationsInput | $Enums.IlanSahibiTipi
+  havuz?: Prisma.EnumHavuzFieldUpdateOperationsInput | $Enums.Havuz
+  yetkili?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  yetkiBitis?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  yetkiBelgeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tasinmazNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  musteriKaynagi?: Prisma.NullableEnumMusteriKaynagiFieldUpdateOperationsInput | $Enums.MusteriKaynagi | null
+  ilkKaynak?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ilkKaynakDetay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ilkKaynakTarihi?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ilkYanit?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portfoyAlinabilirlik?: Prisma.EnumPortfoyAlinabilirlikFieldUpdateOperationsInput | $Enums.PortfoyAlinabilirlik
+  kisiId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gondeAdi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gondeTelefon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gondeSirket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kayitGrubu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mesajTarihi?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kaynakDosya?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ingestionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portalUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portalIlanNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  portalIlanSahibi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baslik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ozet?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aciklama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hamMetin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  operasyonNotu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  arsivNotu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ozelSartlar?: Prisma.KayitUpdateozelSartlarInput | string[]
+  validUntil?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ttlUyariGonderildi?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fingerprint?: Prisma.StringFieldUpdateOperationsInput | string
+  notionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notionSonSync?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notionSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  notionGeriYazim?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  alanGuvenleri?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  aiModelVersiyon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lokasyonlar?: Prisma.KayitLokasyonUncheckedUpdateManyWithoutKayitNestedInput
+  kisiBaglari?: Prisma.KayitKisiUncheckedUpdateManyWithoutKayitNestedInput
+  gorusmeNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutKayitNestedInput
+  fotolar?: Prisma.KayitFotoUncheckedUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUncheckedUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutPortfoyNestedInput
@@ -6381,6 +6804,7 @@ export type KayitUpdateWithoutOfisInput = {
   kisiBaglari?: Prisma.KayitKisiUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUpdateManyWithoutPortfoyNestedInput
@@ -6466,6 +6890,7 @@ export type KayitUncheckedUpdateWithoutOfisInput = {
   kisiBaglari?: Prisma.KayitKisiUncheckedUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUncheckedUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUncheckedUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUncheckedUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutPortfoyNestedInput
@@ -6703,6 +7128,7 @@ export type KayitUpdateWithoutSahipKullaniciInput = {
   kisiBaglari?: Prisma.KayitKisiUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUpdateManyWithoutPortfoyNestedInput
@@ -6788,6 +7214,7 @@ export type KayitUncheckedUpdateWithoutSahipKullaniciInput = {
   kisiBaglari?: Prisma.KayitKisiUncheckedUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUncheckedUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUncheckedUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUncheckedUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutPortfoyNestedInput
@@ -7025,6 +7452,7 @@ export type KayitUpdateWithoutKisiInput = {
   kisiBaglari?: Prisma.KayitKisiUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUpdateManyWithoutPortfoyNestedInput
@@ -7110,6 +7538,7 @@ export type KayitUncheckedUpdateWithoutKisiInput = {
   kisiBaglari?: Prisma.KayitKisiUncheckedUpdateManyWithoutKayitNestedInput
   gorusmeNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutKayitNestedInput
   fotolar?: Prisma.KayitFotoUncheckedUpdateManyWithoutKayitNestedInput
+  belgeler?: Prisma.KayitBelgeUncheckedUpdateManyWithoutKayitNestedInput
   ozellik?: Prisma.MulkOzellikUncheckedUpdateOneWithoutKayitNestedInput
   talepMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutTalepNestedInput
   portfoyMatchleri?: Prisma.MatchUncheckedUpdateManyWithoutPortfoyNestedInput
@@ -7203,6 +7632,7 @@ export type KayitCountOutputType = {
   kisiBaglari: number
   gorusmeNotlari: number
   fotolar: number
+  belgeler: number
   talepMatchleri: number
   portfoyMatchleri: number
   auditLoglari: number
@@ -7213,6 +7643,7 @@ export type KayitCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   kisiBaglari?: boolean | KayitCountOutputTypeCountKisiBaglariArgs
   gorusmeNotlari?: boolean | KayitCountOutputTypeCountGorusmeNotlariArgs
   fotolar?: boolean | KayitCountOutputTypeCountFotolarArgs
+  belgeler?: boolean | KayitCountOutputTypeCountBelgelerArgs
   talepMatchleri?: boolean | KayitCountOutputTypeCountTalepMatchleriArgs
   portfoyMatchleri?: boolean | KayitCountOutputTypeCountPortfoyMatchleriArgs
   auditLoglari?: boolean | KayitCountOutputTypeCountAuditLoglariArgs
@@ -7254,6 +7685,13 @@ export type KayitCountOutputTypeCountGorusmeNotlariArgs<ExtArgs extends runtime.
  */
 export type KayitCountOutputTypeCountFotolarArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.KayitFotoWhereInput
+}
+
+/**
+ * KayitCountOutputType without action
+ */
+export type KayitCountOutputTypeCountBelgelerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.KayitBelgeWhereInput
 }
 
 /**
@@ -7360,6 +7798,7 @@ export type KayitSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   kisiBaglari?: boolean | Prisma.Kayit$kisiBaglariArgs<ExtArgs>
   gorusmeNotlari?: boolean | Prisma.Kayit$gorusmeNotlariArgs<ExtArgs>
   fotolar?: boolean | Prisma.Kayit$fotolarArgs<ExtArgs>
+  belgeler?: boolean | Prisma.Kayit$belgelerArgs<ExtArgs>
   ozellik?: boolean | Prisma.Kayit$ozellikArgs<ExtArgs>
   talepMatchleri?: boolean | Prisma.Kayit$talepMatchleriArgs<ExtArgs>
   portfoyMatchleri?: boolean | Prisma.Kayit$portfoyMatchleriArgs<ExtArgs>
@@ -7614,6 +8053,7 @@ export type KayitInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   kisiBaglari?: boolean | Prisma.Kayit$kisiBaglariArgs<ExtArgs>
   gorusmeNotlari?: boolean | Prisma.Kayit$gorusmeNotlariArgs<ExtArgs>
   fotolar?: boolean | Prisma.Kayit$fotolarArgs<ExtArgs>
+  belgeler?: boolean | Prisma.Kayit$belgelerArgs<ExtArgs>
   ozellik?: boolean | Prisma.Kayit$ozellikArgs<ExtArgs>
   talepMatchleri?: boolean | Prisma.Kayit$talepMatchleriArgs<ExtArgs>
   portfoyMatchleri?: boolean | Prisma.Kayit$portfoyMatchleriArgs<ExtArgs>
@@ -7648,6 +8088,10 @@ export type $KayitPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
      * v3.10 — portföy fotoğrafları (ilk sıradaki = kapak)
      */
     fotolar: Prisma.$KayitFotoPayload<ExtArgs>[]
+    /**
+     * v3.50 — portföy dosyaları (PDF, broşür, tapu, ruhsat…)
+     */
+    belgeler: Prisma.$KayitBelgePayload<ExtArgs>[]
     ozellik: Prisma.$MulkOzellikPayload<ExtArgs> | null
     talepMatchleri: Prisma.$MatchPayload<ExtArgs>[]
     portfoyMatchleri: Prisma.$MatchPayload<ExtArgs>[]
@@ -8182,6 +8626,7 @@ export interface Prisma__KayitClient<T, Null = never, ExtArgs extends runtime.Ty
   kisiBaglari<T extends Prisma.Kayit$kisiBaglariArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kayit$kisiBaglariArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KayitKisiPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   gorusmeNotlari<T extends Prisma.Kayit$gorusmeNotlariArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kayit$gorusmeNotlariArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KayitNotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   fotolar<T extends Prisma.Kayit$fotolarArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kayit$fotolarArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KayitFotoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  belgeler<T extends Prisma.Kayit$belgelerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kayit$belgelerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KayitBelgePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ozellik<T extends Prisma.Kayit$ozellikArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kayit$ozellikArgs<ExtArgs>>): Prisma.Prisma__MulkOzellikClient<runtime.Types.Result.GetResult<Prisma.$MulkOzellikPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   talepMatchleri<T extends Prisma.Kayit$talepMatchleriArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kayit$talepMatchleriArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   portfoyMatchleri<T extends Prisma.Kayit$portfoyMatchleriArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kayit$portfoyMatchleriArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -8822,6 +9267,30 @@ export type Kayit$fotolarArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.KayitFotoScalarFieldEnum | Prisma.KayitFotoScalarFieldEnum[]
+}
+
+/**
+ * Kayit.belgeler
+ */
+export type Kayit$belgelerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the KayitBelge
+   */
+  select?: Prisma.KayitBelgeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the KayitBelge
+   */
+  omit?: Prisma.KayitBelgeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KayitBelgeInclude<ExtArgs> | null
+  where?: Prisma.KayitBelgeWhereInput
+  orderBy?: Prisma.KayitBelgeOrderByWithRelationInput | Prisma.KayitBelgeOrderByWithRelationInput[]
+  cursor?: Prisma.KayitBelgeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.KayitBelgeScalarFieldEnum | Prisma.KayitBelgeScalarFieldEnum[]
 }
 
 /**

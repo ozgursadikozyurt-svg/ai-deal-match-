@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.49 · 2 Aralık 2026
+ * Anahtar CRM v3.50 · 7 Aralık 2026
  * Demo — eşleşme kartı, eşleştirme tercihleri (eski "Talep DNA" kartı), kapatılabilir bilgi kutusu.
  */
 import React, { useState } from "react";

@@ -1,13 +1,13 @@
 /**
- * Anahtar CRM v3.49 · 2 Aralık 2026
+ * Anahtar CRM v3.50 · 7 Aralık 2026
  * Sürüm bilgisinin TEK kaynağı. Demo ekranındaki sürüm etiketi, "Bu sürümde neler var" paneli
  * ve kök dizindeki SURUMLER.md bu dosyadan üretilir (npm run demo).
  * Yeni sürümde: SURUM + TARIH güncellenir, SURUM_GECMISI'nin BAŞINA yeni kayıt eklenir.
  */
-export const SURUM = "3.49";
-export const TARIH = "2 Aralık 2026";
+export const SURUM = "3.50";
+export const TARIH = "7 Aralık 2026";
 /** Dosya adlarında kullanılan biçim: schema_v3.5_30Eylul2026 */
-export const DOSYA_EKI = "v3.49_2Aralik2026";
+export const DOSYA_EKI = "v3.50_7Aralik2026";
 
 export interface SurumKaydi {
   surum: string;
@@ -19,6 +19,26 @@ export interface SurumKaydi {
 }
 
 export const SURUM_GECMISI: SurumKaydi[] = [
+  {
+    surum: "3.50",
+    tarih: "7 Aralık 2026",
+    baslik: "Portföylerde \"Dosyalar\" sekmesi: PDF, broşür, tapu, ruhsat, plan, sözleşme yükleme",
+    degisenler: [
+      "Portföy detayındaki Fotoğraflar bölümü iki sekmeli oldu: \"Fotoğraflar\" ve \"Dosyalar\". Sekme başlığında kaç fotoğraf / dosya olduğu görünür.",
+      "Dosyalar sekmesine PDF, Word, Excel, PowerPoint, görsel, DWG ve ZIP eklenir (çoklu seçim; bilgisayarda sürükle-bırak). Dosya küçültülmez, olduğu gibi saklanır. Dosya başına 20 MB, portföy başına en fazla 20 dosya.",
+      "Her dosyanın türü seçilir: Tapu · Broşür / sunum · Plan / proje · Ruhsat / iskân · Sözleşme / yetki · Ekspertiz / rapor · Diğer evrak. Dosya adından tahmin edilir (\"tapu.pdf\" → Tapu), listeden değiştirilebilir. Liste türe göre sıralanır.",
+      "Dosya adına dokununca PDF ve görseller yeni sekmede açılır; ayrıca İndir, Paylaş (telefonda WhatsApp / e-posta) ve \"Tümünü indir\" (.zip). Silme iki dokunuşla (\"Emin misiniz?\") — tapu gibi evrak yanlışlıkla silinmesin.",
+      "Canlıda dosyalar Supabase'de fotoğraflardan ayrı, herkese kapalı \"belge\" kovasında durur (ilk yüklemede kendiliğinden açılır); yalnızca 1 saat geçerli imzalı bağlantıyla açılır. Dosya sunucudan geçmez, tarayıcıdan doğrudan depoya gider (ücretsiz plan işlemci sınırına takılmaz). Veritabanında yeni tablo: kayit_belge.",
+      "Dosyalar müşteriye gönderilen portföy föyüne eklenmez. Plan kuralı fotoğrafla aynı: fotoğrafı açık olan planda dosya da açık.",
+    ],
+    testEt: [
+      "Bir portföyü açın → Fotoğraflar bölümünün üstünde \"Fotoğraflar | Dosyalar\" sekmeleri var. Dosyalar'a geçin, \"+ Dosya ekle\" ile bir PDF ve bir görsel seçin: ikisi de listede, boyut ve tarihle görünmeli.",
+      "Adında \"tapu\" geçen bir PDF ekleyin: türü kendiliğinden \"Tapu\" olmalı. Türü listeden \"Ruhsat / iskân\" yapın, sayfayı yenileyin: değişiklik durmalı.",
+      "Dosya adına dokunun: PDF yeni sekmede açılmalı. İndir ve (telefonda) Paylaş'ı deneyin; iki dosya varken \"Tümünü indir\" tek .zip vermeli.",
+      "Sil'e bir kez basın → \"Emin misiniz?\" olur; ikinci dokunuşta silinir. 4 saniye beklerseniz geri \"Sil\"e döner.",
+      "20 MB'tan büyük bir dosya ya da .exe gibi desteklenmeyen bir dosya deneyin: neden eklenemediği yazmalı.",
+    ],
+  },
   {
     surum: "3.49",
     tarih: "2 Aralık 2026",

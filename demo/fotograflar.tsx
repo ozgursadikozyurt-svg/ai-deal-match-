@@ -1,6 +1,7 @@
 /**
- * Anahtar CRM v3.49 · 2 Aralık 2026
+ * Anahtar CRM v3.50 · 7 Aralık 2026
  * Demo — portföy detayındaki "Fotoğraflar" bölümü: ekle (küçültülerek), kapak seç, sil, tek tek ya da toplu indir, paylaş.
+ * v3.50 — bölümün iki sekmesi var: "Fotoğraflar" ve "Dosyalar" (PDF, broşür, tapu, ruhsat… → demo/belgeler.tsx).
  */
 import { useEffect, useRef, useState } from "react";
 import { zipSync } from "fflate";
@@ -9,6 +10,7 @@ import type { Kayit } from "./depo";
 import { FOTO_SINIR, type FotoMeta } from "../src/lib/domain/foto";
 import { fotoEkle, fotoOku, fotoSil, fotoKaliciMi } from "./foto";
 import { dosyaIndir, dosyaPaylas, paylasilabilirMi, sonucMesaji } from "./dosya";
+import { Belgeler } from "./belgeler";
 
 const dosyaAdi = (k: Kayit, f: FotoMeta, n: number) => `${(k.veri.baslik ?? "portfoy").toLocaleLowerCase("tr").replace(/[^a-z0-9çğıöşü]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "portfoy"}-${n + 1}.jpg`;
 
@@ -28,7 +30,22 @@ export function useFotoAdresleri(fotolar: FotoMeta[], buyuk = false): Record<str
   return adres;
 }
 
+/** v3.50 — portföy medyası: "Fotoğraflar" | "Dosyalar" sekmeleri (son seçilen sekme oturum boyunca hatırlanır) */
+let sonSekme: "foto" | "dosya" = "foto";
 export function Fotograflar({ k }: { k: Kayit }) {
+  const [sekme, setSekmeIc] = useState<"foto" | "dosya">(sonSekme);
+  const setSekme = (s: "foto" | "dosya") => { sonSekme = s; setSekmeIc(s); };
+  const nf = k.fotolar?.length ?? 0, nb = k.belgeler?.length ?? 0;
+  return <section className="kart yigin kucuk-bosluk" id="fotograflar">
+    <div className="sekme3 sekme2" role="tablist" aria-label="Portföy fotoğrafları ve dosyaları">
+      <button role="tab" id="sekme-foto" aria-selected={sekme === "foto"} className={sekme === "foto" ? "on" : ""} onClick={() => setSekme("foto")}>Fotoğraflar{nf ? <b className="sekme-sayi">{nf}</b> : null}</button>
+      <button role="tab" id="sekme-dosya" aria-selected={sekme === "dosya"} className={sekme === "dosya" ? "on" : ""} onClick={() => setSekme("dosya")}>Dosyalar{nb ? <b className="sekme-sayi">{nb}</b> : null}</button>
+    </div>
+    {sekme === "foto" ? <FotoPaneli k={k} /> : <Belgeler k={k} />}
+  </section>;
+}
+
+function FotoPaneli({ k }: { k: Kayit }) {
   const { kayitKaydet, bildir } = useDepo();
   const fotolar = k.fotolar ?? [];
   const adres = useFotoAdresleri(fotolar);
@@ -86,8 +103,8 @@ export function Fotograflar({ k }: { k: Kayit }) {
   };
   const paylasVar = typeof navigator !== "undefined" && typeof navigator.share === "function";
 
-  return <section className="kart yigin kucuk-bosluk" id="fotograflar">
-    <div className="satir-ara"><h3>Fotoğraflar{fotolar.length ? ` (${fotolar.length}/${FOTO_SINIR})` : ""}</h3>
+  return <div className="yigin kucuk-bosluk" id="foto-paneli">
+    <div className="satir-ara"><span className="ipucu">{fotolar.length ? `${fotolar.length}/${FOTO_SINIR} fotoğraf` : "Kapak ilk sıradaki fotoğraftır"}</span>
       <div className="satir sar">
         {fotolar.length > 1 && <button className="btn kucuk" disabled={!!mesgul} onClick={hepsiniIndir}>Tümünü indir</button>}
         {fotolar.length > 0 && paylasVar && <button className="btn kucuk" disabled={!!mesgul} onClick={() => paylas(fotolar.map((_, i) => i))}>Paylaş</button>}
@@ -121,7 +138,7 @@ export function Fotograflar({ k }: { k: Kayit }) {
         </div>
       </div>
     </div>}
-  </section>;
+  </div>;
 }
 /**
  * v3.22 — portföy kartındaki tek küçük fotoğraf (kapak = ilk sıradaki).

@@ -817,6 +817,24 @@ main.sarici{padding-block:18px 32px}
 .foto-ok{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:999px;border:0;background:rgba(255,255,255,.88);color:#14213d;font-size:1.5rem;line-height:1;cursor:pointer}
 .foto-ok.sol{left:8px}.foto-ok.sag{right:8px}
 .foto-rozet{font-size:.74rem;color:var(--mut);white-space:nowrap}
+/* v3.50 — portföy medyası: Fotoğraflar | Dosyalar sekmeleri, dosya listesi */
+.sekme2{grid-template-columns:repeat(2,1fr)}
+.sekme-sayi{display:inline-grid;place-items:center;min-width:1.2rem;height:1.2rem;padding:0 .32rem;margin-left:6px;border-radius:999px;background:var(--line);color:var(--fg);font-size:.7rem;font-weight:700;vertical-align:1px}
+.sekme3 button.on .sekme-sayi{background:var(--acc);color:var(--acc-fg)}
+.belge-alan{border-radius:10px;transition:outline-color .15s}
+.belge-alan.surukle{outline:2px dashed var(--acc);outline-offset:4px}
+.belge-liste{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.belge-satir{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.belge-simge{font-size:1.45rem;line-height:1}
+.belge-govde{min-width:0;display:grid;gap:3px}
+.belge-ad{border:0;background:none;padding:0;text-align:left;font:inherit;font-weight:600;color:var(--fg);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.belge-ad:hover{text-decoration:underline}
+.belge-alt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:.76rem;color:var(--mut)}
+.belge-alt select{font-size:.76rem;padding:.12rem .35rem;border-radius:6px;min-height:0;width:auto}
+.belge-eylem{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.btn.sil-hafif{color:var(--mut)}
+.belge-bos{padding:6px 0}
+@media(max-width:560px){.belge-satir{grid-template-columns:auto minmax(0,1fr)}.belge-eylem{grid-column:1/-1;justify-content:flex-start}}
 .panel.foy-panel{max-width:980px}
 .foy-govde{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start}
 .foy-onizleme{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);aspect-ratio:1240/1754;display:grid;place-items:center;box-shadow:var(--gol,0 4px 14px rgba(0,0,0,.08))}

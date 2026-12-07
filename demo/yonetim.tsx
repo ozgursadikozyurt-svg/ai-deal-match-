@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.49 · 2 Aralık 2026
+ * Anahtar CRM v3.50 · 7 Aralık 2026
  * YÖNETİM ekranı — kullanıcılar, davetler, ofisler (çok ofisli altyapının arayüzü).
  *
  *  - Ofis yöneticisi: kendi ofisinin kullanıcıları (rol, aç/kapat) ve davet bağlantıları.
@@ -149,7 +149,7 @@ export function Yonetim() {
     <section className="kart yigin">
       <div className="satir-ara"><b>{ofisAdi ?? "Ofisiniz"}</b><span className="ipucu">{ROL_ETIKETLERI[rol]} · {sinir.etiket} plan</span></div>
       <ul className="ipucu" style={{ margin: 0, paddingLeft: 18 }}>
-        <li>Fotoğraf: {sinir.fotoBasinaKayit ? `portföy başına ${sinir.fotoBasinaKayit}` : "kapalı (Pro'da açılır)"}</li>
+        <li>Fotoğraf: {sinir.fotoBasinaKayit ? `portföy başına ${sinir.fotoBasinaKayit}` : "kapalı (Pro'da açılır)"} · Dosya (PDF, tapu, broşür): {sinir.fotoBasinaKayit ? "portföy başına 20" : "kapalı"}</li>
         <li>Kullanıcı: en çok {sinir.kullanici}</li>
         <li>Günlük yapay zekâ yorumu: {sinir.gunlukAi}</li>
         <li>Google Kişiler eşitlemesi: {sinir.entegrasyon ? "açık" : "kapalı"} · Portföy föyü (PDF/JPG): {sinir.paylasimFoyu ? "açık" : "kapalı"}</li>

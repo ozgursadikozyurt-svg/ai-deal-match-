@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.49 · 2 Aralık 2026
+ * Anahtar CRM v3.50 · 7 Aralık 2026
  * v3.15 — çoklu kat, takasa açık, dinamik roller, kişiler toplu işlemler, kayıt göstergesi, geri dönüş hafızası.
  */
 import { test } from "node:test";

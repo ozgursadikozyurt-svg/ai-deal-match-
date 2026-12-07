@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.49 · 2 Aralık 2026
+ * Anahtar CRM v3.50 · 7 Aralık 2026
  * İşlemler ekranının Excel (.xlsx) çıktısı: iki sayfa.
  *   1. "İşlemler {yıl}" — ekrandaki (arama / tür / ay süzgecine göre) liste, altında canlı SUM toplamları.
  *   2. "Aylık P&L {yıl}" — 12 ayın "bana kalan" toplamı (tahsilat ayına göre, Polaris P&L ile aynı kural), adetler, kümülatif.

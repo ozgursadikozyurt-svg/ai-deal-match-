@@ -1,4 +1,4 @@
-// Anahtar CRM v3.49 · 2 Aralık 2026
+// Anahtar CRM v3.50 · 7 Aralık 2026
 // GET /api/senkron/gecmis?saglayici=NOTION → son 50 senkron çalışması
 import { prisma } from "@/lib/db";
 import { hata, ok, sorgu } from "@/lib/http/yanit";

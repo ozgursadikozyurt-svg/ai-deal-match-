@@ -1,4 +1,4 @@
-// Anahtar CRM v3.49 · 2 Aralık 2026
+// Anahtar CRM v3.50 · 7 Aralık 2026
 import fs from "node:fs";
 import { ornekVeriyiKur } from "../demo/depo";
 const o = ornekVeriyiKur();

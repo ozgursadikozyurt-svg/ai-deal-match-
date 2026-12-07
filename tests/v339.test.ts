@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.49 · 2 Aralık 2026
+ * Anahtar CRM v3.50 · 7 Aralık 2026
  * v3.39 — telefon: sabit ekran (yakınlaştırma ve yana kayma yok), Eşleşmeler başlığı ekranı taşırmaz, uyum süzgeci sürüklenen çubuk.
  */
 import { test } from "node:test";

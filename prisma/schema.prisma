@@ -1,4 +1,4 @@
-// Anahtar CRM v3.49 · 2 Aralık 2026
+// Anahtar CRM v3.50 · 7 Aralık 2026
 // ============================================================================
 //  Anahtar.ai — Prisma Şeması (AŞAMA 2 v3.1; v3.3: konut, kaynak, konum öğrenme, ayarlar; v3.4: kişi bağları, işlenmiş mesaj; v3.5: yetkili portföy)
 //  Tarih: 30 Eylül 2026  |  Önceki: v2.0 (14–18 Eylül 2026)
@@ -665,6 +665,7 @@ model Ofis {
   auditLoglari       AuditLog[]
   kayitNotlari       KayitNot[]
   kayitFotolari      KayitFoto[]
+  kayitBelgeleri     KayitBelge[]
   senkronHaricleri   SenkronHaric[]
   gelenDosyalari     GelenDosya[]
   gelenAtlananlar    GelenAtlanan[]
@@ -1218,6 +1219,8 @@ model Kayit {
   gorusmeNotlari KayitNot[]
   /// v3.10 — portföy fotoğrafları (ilk sıradaki = kapak)
   fotolar        KayitFoto[]
+  /// v3.50 — portföy dosyaları (PDF, broşür, tapu, ruhsat…)
+  belgeler       KayitBelge[]
   notionGeriYazim Json?
 
   // ---- AI meta ----
@@ -1832,4 +1835,27 @@ model KayitFoto {
   @@index([kayitId, sira])
   @@index([ofisId])
   @@map("kayit_foto")
+}
+
+/// v3.50 — Portföy dosyaları (PDF, broşür, tapu, ruhsat, plan, sözleşme…). Dosya olduğu gibi Supabase Storage'da
+/// özel "belge" kovasında durur (küçültülmez); burada yalnızca künye + yol. Bkz. src/lib/domain/belge.ts
+model KayitBelge {
+  id         String   @id @default(cuid())
+  ofisId     String   @default("")
+  ofis       Ofis     @relation(fields: [ofisId], references: [id], onDelete: Cascade)
+  kayitId    String
+  kayit      Kayit    @relation(fields: [kayitId], references: [id], onDelete: Cascade)
+  /// Görünen ad (uzantısıyla): "Tapu - Kepez 1234 ada.pdf"
+  ad         String
+  /// TAPU · BROSUR · PLAN · RUHSAT · SOZLESME · EKSPERTIZ · DIGER
+  kategori   String   @default("DIGER")
+  /// Kova içindeki yol: <ofisId>/<kayitId>/<belgeId>.<uzantı>
+  depoYolu   String
+  icerikTuru String
+  boyut      Int
+  createdAt  DateTime @default(now())
+
+  @@index([kayitId, createdAt])
+  @@index([ofisId])
+  @@map("kayit_belge")
 }

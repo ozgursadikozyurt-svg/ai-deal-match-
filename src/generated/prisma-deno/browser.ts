@@ -211,3 +211,9 @@ export type KayitNot = Prisma.KayitNotModel
  * Fotoğraf tarayıcıda küçültülerek yüklenir (uzun kenar 1600 px); kayıt başına en fazla 8 (bkz. src/lib/domain/foto.ts).
  */
 export type KayitFoto = Prisma.KayitFotoModel
+/**
+ * Model KayitBelge
+ * v3.50 — Portföy dosyaları (PDF, broşür, tapu, ruhsat, plan, sözleşme…). Dosya olduğu gibi Supabase Storage'da
+ * özel "belge" kovasında durur (küçültülmez); burada yalnızca künye + yol. Bkz. src/lib/domain/belge.ts
+ */
+export type KayitBelge = Prisma.KayitBelgeModel

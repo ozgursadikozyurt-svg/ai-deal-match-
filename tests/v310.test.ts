@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.49 · 2 Aralık 2026
+ * Anahtar CRM v3.50 · 7 Aralık 2026
  * v3.10 — para simgeleri, güven kuralı, telefon standardı, çoklu mülk tipi, Türkiye geneli konum,
  * yapay zekâ ayarları + sağlayıcı istemcisi, portföy föyü (metin + PDF), fotoğraf kuralları ve depo istemcisi.
  */
@@ -244,7 +244,7 @@ test("ekranlar: Ayarlar'da yapay zekâ / imza / çalışma ili; AI kutusunda 'G�
   const portfoy = kayitlar.find((k) => k.veri.tip === "PORTFOY")!;
   const foto = ciz(React.createElement(Fotograflar, { k: portfoy }));
   assert.ok(foto.includes("Fotoğraflar") && foto.includes("+ Fotoğraf ekle") && foto.includes('accept="image/*"'));
-  assert.ok(ciz(React.createElement(Fotograflar, { k: { ...portfoy, fotolar: [{ id: "f1", ad: "a", en: 1600, boy: 1200, boyut: 300000 }, { id: "f2", ad: "b", en: 1600, boy: 1200, boyut: 300000 }] } })).includes("(2/8)"));
+  assert.ok(ciz(React.createElement(Fotograflar, { k: { ...portfoy, fotolar: [{ id: "f1", ad: "a", en: 1600, boy: 1200, boyut: 300000 }, { id: "f2", ad: "b", en: 1600, boy: 1200, boyut: 300000 }] } })).includes("2/8 fotoğraf"));
 });
 
 test("sürüm 3.10: günlükte ve test listesinde", () => {

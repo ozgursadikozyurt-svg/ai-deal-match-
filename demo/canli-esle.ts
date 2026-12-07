@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.49 · 2 Aralık 2026
+ * Anahtar CRM v3.50 · 7 Aralık 2026
  * Canlı — arayüz durumu (DepoDurumu) ile sunucu durumu (/api/durum) arasındaki eşleme ve fark hesabı. Saf işlevler (ağ yok): testlenebilir.
  *  sunucudanDurum: GET /api/durum cevabı → arayüzün beklediği durum
  *  imzaAl / planla: son kaydedilenle şimdiki durumu karşılaştırır, yalnızca değişenleri POST /api/durum parçalarına böler
@@ -13,7 +13,7 @@ import { rolNormalize } from "../src/lib/domain/roller";
 import { gorevlerNormalize, ilgilenenlerNormalize, otomatikGorevleriTemizle } from "../src/lib/domain/gorev";
 
 export interface SunucuDurumu {
-  kayitlar: { id: string; olusturma: string; veri: Record<string, unknown>; notionId?: string | null; notlar?: Kayit["notlar"]; fotolar?: { id: string; ad: string; en: number; boy: number; boyut: number }[] }[];
+  kayitlar: { id: string; olusturma: string; veri: Record<string, unknown>; notionId?: string | null; notlar?: Kayit["notlar"]; fotolar?: { id: string; ad: string; en: number; boy: number; boyut: number }[]; belgeler?: Kayit["belgeler"] }[];
   kisiler: Record<string, any>[];
   eslesmeNotlari: DepoDurumu["eslesmeNotlari"];
   ayarlar: { ttl?: unknown; ai?: unknown; paylasim?: unknown; calismaIli?: unknown; roller?: unknown; sahiplik?: unknown; /** v3.25 */ gorevler?: unknown; ilgilenenler?: unknown };
@@ -27,7 +27,7 @@ export function sunucudanDurum(s: SunucuDurumu): DepoDurumu {
   const a = s.arayuz ?? {};
   return {
     veriSurumu: ORNEK_VERI_SURUMU,
-    kayitlar: s.kayitlar.map((k) => ({ id: k.id, olusturma: k.olusturma, veri: nullAt(k.veri) as any, notionId: k.notionId ?? null, notlar: k.notlar ?? [], fotolar: k.fotolar ?? [] }) as Kayit),
+    kayitlar: s.kayitlar.map((k) => ({ id: k.id, olusturma: k.olusturma, veri: nullAt(k.veri) as any, notionId: k.notionId ?? null, notlar: k.notlar ?? [], fotolar: k.fotolar ?? [], belgeler: k.belgeler ?? [] }) as Kayit),
     eslesmeNotlari: s.eslesmeNotlari ?? {},
     testler: a.testler ?? {}, geriBildirim: a.geriBildirim ?? "",
     ayarlar: { ttl: ttlNormalize(s.ayarlar?.ttl), ai: aiAyarNormalize(s.ayarlar?.ai), paylasim: paylasimNormalize(s.ayarlar?.paylasim), calismaIli: calismaIliNormalize(s.ayarlar?.calismaIli), sahiplik: sahiplikNormalize(s.ayarlar?.sahiplik) },

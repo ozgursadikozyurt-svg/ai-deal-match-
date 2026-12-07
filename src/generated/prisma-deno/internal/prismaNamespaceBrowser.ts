@@ -86,7 +86,8 @@ export const ModelName = {
   SenkronCakisma: 'SenkronCakisma',
   NotionSyncLog: 'NotionSyncLog',
   KayitNot: 'KayitNot',
-  KayitFoto: 'KayitFoto'
+  KayitFoto: 'KayitFoto',
+  KayitBelge: 'KayitBelge'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -885,6 +886,21 @@ export const KayitFotoScalarFieldEnum = {
 } as const
 
 export type KayitFotoScalarFieldEnum = (typeof KayitFotoScalarFieldEnum)[keyof typeof KayitFotoScalarFieldEnum]
+
+
+export const KayitBelgeScalarFieldEnum = {
+  id: 'id',
+  ofisId: 'ofisId',
+  kayitId: 'kayitId',
+  ad: 'ad',
+  kategori: 'kategori',
+  depoYolu: 'depoYolu',
+  icerikTuru: 'icerikTuru',
+  boyut: 'boyut',
+  createdAt: 'createdAt'
+} as const
+
+export type KayitBelgeScalarFieldEnum = (typeof KayitBelgeScalarFieldEnum)[keyof typeof KayitBelgeScalarFieldEnum]
 
 
 export const SortOrder = {

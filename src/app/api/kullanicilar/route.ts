@@ -1,4 +1,4 @@
-// Anahtar CRM v3.49 · 2 Aralık 2026
+// Anahtar CRM v3.50 · 7 Aralık 2026
 // GET   /api/kullanicilar        → ofisin kullanıcıları (ofis yöneticisi)
 // PATCH /api/kullanicilar?id=…   → { rol?, aktif?, adSoyad?, telefon?, yardimEdilenId? (v3.32 — asistanın yardım ettiği kullanıcı) }
 import { z } from "zod";

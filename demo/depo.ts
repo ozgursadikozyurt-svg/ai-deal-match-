@@ -1,10 +1,11 @@
 /**
- * Anahtar CRM v3.49 · 2 Aralık 2026 (v3.13'ten)
+ * Anahtar CRM v3.50 · 7 Aralık 2026 (v3.13'ten)
  * Demo veri deposu: örnek veriyi gerçek doğrulama + konum çözücüden geçirerek yükler,
  * kullanıcının değişikliklerini tarayıcıda (localStorage) saklar.
  */
 import { ilkKaynakKarari } from "../src/lib/domain/ilk-kaynak";
 import type { FotoMeta } from "../src/lib/domain/foto";
+import type { BelgeMeta } from "../src/lib/domain/belge";
 import type { Gorev, Ilgilenen } from "../src/lib/domain/gorev";
 import { suresizMi, SURESIZ_TARIH } from "../src/lib/domain/gecerlilik";
 import { gorevEkle, gunEkle, gunYaz, ilgilenenUygula } from "../src/lib/domain/gorev";
@@ -21,7 +22,7 @@ import { TTL_VARSAYILAN as TTLV, ttlNormalize, varsayilanValidUntil as vuDomain,
 import { metinParmakIzi } from "../src/lib/ingest/whatsapp";
 
 export type Veri = KayitCreateData;
-export interface Kayit { id: string; olusturma: string; veri: Veri; notionId?: string | null; notionSnapshot?: Record<string, unknown> | null; notionGeriYazim?: Record<string, unknown> | null; notlar?: KayitNotu[]; /** v3.10 — portföy fotoğraflarının künyesi (ilk = kapak); görüntüler demo/foto.ts deposunda */ fotolar?: FotoMeta[] }
+export interface Kayit { id: string; olusturma: string; veri: Veri; notionId?: string | null; notionSnapshot?: Record<string, unknown> | null; notionGeriYazim?: Record<string, unknown> | null; notlar?: KayitNotu[]; /** v3.10 — portföy fotoğraflarının künyesi (ilk = kapak); görüntüler demo/foto.ts deposunda */ fotolar?: FotoMeta[]; /** v3.50 — portföy dosyalarının künyesi (PDF, tapu, broşür…); dosyalar demo/belge.ts deposunda */ belgeler?: BelgeMeta[] }
 /** v3.7 — talep / portföy görüşme ve not akışı */
 export type NotTuru = "GORUSME" | "ARAMA" | "WHATSAPP" | "GOSTERIM" | "NOT";
 export interface KayitNotu { id: string; tarih: string; tur: NotTuru; metin: string; kisiId?: string | null }

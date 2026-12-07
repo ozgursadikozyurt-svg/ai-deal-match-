@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.49 · 2 Aralık 2026
+ * Anahtar CRM v3.50 · 7 Aralık 2026
  * PLAN SINIRLARI — sunucuda uygulanır. Eskiden yalnızca Yönetim ekranında YAZIYORDU (yetki.ts › PLANLAR); sunucu denetlemiyordu:
  * ücretsiz ofis sınırsız yapay zekâ (platformun AI_API_KEY'i), fotoğraf ve Google eşitlemesi kullanabiliyordu.
  *  - Günlük yapay zekâ hakkı: ofis başına, İstanbul gününe göre sayılır (ayar "aiKullanim" = { gun, sayi }).
@@ -51,6 +51,12 @@ export async function fotoPlanDenetle(prisma: PrismaClient, mevcutSayi: number):
   if (s.fotoBasinaKayit <= 0) throw new PlanHatasi(`Fotoğraf yükleme ${s.etiket} planda kapalı — Pro planda açılır.`);
   // Plan sınırı genel sınıra (FOTO_SINIR) eşit ya da büyükse adedi fotoDenetle söyler (aynı 422 mesajı korunur)
   if (s.fotoBasinaKayit < FOTO_SINIR && mevcutSayi >= s.fotoBasinaKayit) throw new PlanHatasi(`${s.etiket} planda bir portföye en fazla ${s.fotoBasinaKayit} fotoğraf eklenebilir.`);
+}
+
+/** v3.50 — portföy dosyaları (PDF, tapu, broşür…) fotoğrafla aynı plan kuralına bağlıdır: fotoğrafı açık olan planda dosya da açıktır. */
+export async function belgePlanDenetle(prisma: PrismaClient): Promise<void> {
+  const s = await ofisSinirlari(prisma);
+  if (s.fotoBasinaKayit <= 0) throw new PlanHatasi(`Dosya yükleme ${s.etiket} planda kapalı — Pro planda açılır.`);
 }
 
 /** Google / Notion bağlantısı planda var mı? */

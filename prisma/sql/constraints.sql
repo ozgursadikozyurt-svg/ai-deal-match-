@@ -1,4 +1,4 @@
--- Anahtar CRM v3.49 · 2 Aralık 2026
+-- Anahtar CRM v3.50 · 7 Aralık 2026
 -- ---------------------------------------------------------------------------
 -- Prisma'nın ifade edemediği bütünlük kuralları (elle eklenir, migration sonuna)
 -- ---------------------------------------------------------------------------

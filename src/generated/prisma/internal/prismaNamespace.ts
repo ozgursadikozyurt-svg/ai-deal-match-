@@ -432,7 +432,8 @@ export const ModelName = {
   SenkronCakisma: 'SenkronCakisma',
   NotionSyncLog: 'NotionSyncLog',
   KayitNot: 'KayitNot',
-  KayitFoto: 'KayitFoto'
+  KayitFoto: 'KayitFoto',
+  KayitBelge: 'KayitBelge'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -448,7 +449,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "ofis" | "gelenDosya" | "gelenAtlanan" | "kullanici" | "davet" | "kampanya" | "kampanyaHarcama" | "randevu" | "islem" | "islemKisi" | "il" | "ilce" | "mahalle" | "altBolge" | "altBolgeMahalle" | "ilceKomsuluk" | "lokasyonAlias" | "lokasyonAday" | "ayar" | "kayitLokasyon" | "kayit" | "mulkOzellik" | "kisi" | "kayitKisi" | "islenmisMesaj" | "match" | "portalIlan" | "auditLog" | "ingestionLog" | "entegrasyon" | "senkronHaric" | "senkronCalisma" | "senkronCakisma" | "notionSyncLog" | "kayitNot" | "kayitFoto"
+    modelProps: "ofis" | "gelenDosya" | "gelenAtlanan" | "kullanici" | "davet" | "kampanya" | "kampanyaHarcama" | "randevu" | "islem" | "islemKisi" | "il" | "ilce" | "mahalle" | "altBolge" | "altBolgeMahalle" | "ilceKomsuluk" | "lokasyonAlias" | "lokasyonAday" | "ayar" | "kayitLokasyon" | "kayit" | "mulkOzellik" | "kisi" | "kayitKisi" | "islenmisMesaj" | "match" | "portalIlan" | "auditLog" | "ingestionLog" | "entegrasyon" | "senkronHaric" | "senkronCalisma" | "senkronCakisma" | "notionSyncLog" | "kayitNot" | "kayitFoto" | "kayitBelge"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3116,6 +3117,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    KayitBelge: {
+      payload: Prisma.$KayitBelgePayload<ExtArgs>
+      fields: Prisma.KayitBelgeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.KayitBelgeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KayitBelgePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.KayitBelgeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KayitBelgePayload>
+        }
+        findFirst: {
+          args: Prisma.KayitBelgeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KayitBelgePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.KayitBelgeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KayitBelgePayload>
+        }
+        findMany: {
+          args: Prisma.KayitBelgeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KayitBelgePayload>[]
+        }
+        create: {
+          args: Prisma.KayitBelgeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KayitBelgePayload>
+        }
+        createMany: {
+          args: Prisma.KayitBelgeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.KayitBelgeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KayitBelgePayload>[]
+        }
+        delete: {
+          args: Prisma.KayitBelgeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KayitBelgePayload>
+        }
+        update: {
+          args: Prisma.KayitBelgeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KayitBelgePayload>
+        }
+        deleteMany: {
+          args: Prisma.KayitBelgeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.KayitBelgeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.KayitBelgeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KayitBelgePayload>[]
+        }
+        upsert: {
+          args: Prisma.KayitBelgeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KayitBelgePayload>
+        }
+        aggregate: {
+          args: Prisma.KayitBelgeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateKayitBelge>
+        }
+        groupBy: {
+          args: Prisma.KayitBelgeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.KayitBelgeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.KayitBelgeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.KayitBelgeCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3935,6 +4010,21 @@ export const KayitFotoScalarFieldEnum = {
 } as const
 
 export type KayitFotoScalarFieldEnum = (typeof KayitFotoScalarFieldEnum)[keyof typeof KayitFotoScalarFieldEnum]
+
+
+export const KayitBelgeScalarFieldEnum = {
+  id: 'id',
+  ofisId: 'ofisId',
+  kayitId: 'kayitId',
+  ad: 'ad',
+  kategori: 'kategori',
+  depoYolu: 'depoYolu',
+  icerikTuru: 'icerikTuru',
+  boyut: 'boyut',
+  createdAt: 'createdAt'
+} as const
+
+export type KayitBelgeScalarFieldEnum = (typeof KayitBelgeScalarFieldEnum)[keyof typeof KayitBelgeScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -4968,6 +5058,7 @@ export type GlobalOmitConfig = {
   notionSyncLog?: Prisma.NotionSyncLogOmit
   kayitNot?: Prisma.KayitNotOmit
   kayitFoto?: Prisma.KayitFotoOmit
+  kayitBelge?: Prisma.KayitBelgeOmit
 }
 
 /* Types for Logging */

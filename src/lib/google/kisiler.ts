@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.49 · 2 Aralık 2026 (v3.13'ten)
+ * Anahtar CRM v3.50 · 7 Aralık 2026 (v3.13'ten)
  * Google Kişiler (People API) ⇄ Anahtar Kişiler. Veritabanısız, saf fonksiyonlar:
  * demo uygulama ve sunucu senkron işi AYNI dönüştürücüyü ve AYNI planlayıcıları kullanır.
  *

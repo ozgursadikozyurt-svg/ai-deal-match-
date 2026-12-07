@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.49 · 2 Aralık 2026
+ * Anahtar CRM v3.50 · 7 Aralık 2026
  * Notion "Gayrimenkul CRM" sayfasındaki üç tablonun kimlikleri ve alan adları.
  * Kaynak: Notion API ile 30.09.2026'da okunan gerçek şema (alan adları birebir; "Talep " sonundaki boşluk dahil).
  * Başka bir çalışma alanı bağlanırsa kimlikler ortam değişkenleriyle değiştirilir:

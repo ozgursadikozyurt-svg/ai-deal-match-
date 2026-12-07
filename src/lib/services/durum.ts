@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.49 · 2 Aralık 2026 (v3.14'ten)
+ * Anahtar CRM v3.50 · 7 Aralık 2026 (v3.14'ten)
  * AŞAMA 7 — Canlı sürümün veri köprüsü. Arayüz (demo ile aynı ekranlar) tüm durumu tek seferde okur
  * (`durumGetir`), değişiklikleri parça parça yazar (`degisiklikUygula`). Veritabanı ilişkisel kalır:
  * Notion/Google senkronu, toplu giriş, dışa aktarma ve eşleştirme servisleri aynı tablolarla çalışmaya devam eder.
@@ -52,14 +52,14 @@ export async function kisileriGetir(prisma: PrismaClient, sonra?: Date | null) {
   const satirlar = await prisma.kisi.findMany({ where, select: KISI_SEC, orderBy: { adSoyad: "asc" } });
   return { kisiler: satirlar.map(kisiSatiri), zaman, artimli: !!where };
 }
-const KAYIT_INCLUDE = { lokasyonlar: { orderBy: { sira: "asc" } }, ozellik: true, kisiBaglari: { orderBy: { birincil: "desc" } }, gorusmeNotlari: { orderBy: { tarih: "desc" } }, fotolar: { orderBy: { sira: "asc" } } } as const;
+const KAYIT_INCLUDE = { lokasyonlar: { orderBy: { sira: "asc" } }, ozellik: true, kisiBaglari: { orderBy: { birincil: "desc" } }, gorusmeNotlari: { orderBy: { tarih: "desc" } }, fotolar: { orderBy: { sira: "asc" } }, belgeler: { orderBy: { createdAt: "asc" } } } as const;
 /** Veritabanı kaydı → arayüz kaydı */
 const kayitCikti = (k: any) => {
       const veri: Record<string, unknown> = Object.fromEntries(KAYIT_ALANLARI.map((a) => [a, sade((k as any)[a])]));
       veri.lokasyonlar = k.lokasyonlar.map((l: any) => ({ ilId: l.ilId, ilceId: l.ilceId, mahalleId: l.mahalleId, altBolgeId: l.altBolgeId, birincil: l.birincil, ...(l.haric ? { haric: true } : {}) }));
       veri.kisiler = k.kisiBaglari.map((b: any) => ({ kisiId: b.kisiId, rol: b.rol }));
       if (k.ozellik) veri.ozellik = Object.fromEntries(OZELLIK_ALANLARI.map((a) => [a, sade((k.ozellik as any)[a])]).filter(([, v]) => v != null && !(Array.isArray(v) && !v.length)));
-      return { id: k.id, olusturma: k.createdAt.toISOString(), veri, notionId: k.notionId, fotolar: k.fotolar.map((f: any) => ({ id: f.id, ad: f.ad, en: f.en, boy: f.boy, boyut: f.boyut })), notlar: k.gorusmeNotlari.map((n: any) => ({ id: n.id, tarih: n.tarih.toISOString(), tur: n.tur, metin: n.metin, kisiId: n.kisiId })) };
+      return { id: k.id, olusturma: k.createdAt.toISOString(), veri, notionId: k.notionId, fotolar: k.fotolar.map((f: any) => ({ id: f.id, ad: f.ad, en: f.en, boy: f.boy, boyut: f.boyut })), belgeler: (k.belgeler ?? []).map((b: any) => ({ id: b.id, ad: b.ad, tur: b.icerikTuru, boyut: b.boyut, kategori: b.kategori, tarih: b.createdAt.toISOString() })), notlar: k.gorusmeNotlari.map((n: any) => ({ id: n.id, tarih: n.tarih.toISOString(), tur: n.tur, metin: n.metin, kisiId: n.kisiId })) };
     };
 /** Eşleşme takibi + ayarlar + arayüz durumu (kayıt ve kişi listeleri dışındaki her şey) */
 const digerCikti = (eslesmeler: any[], ayarlar: any[]) => ({

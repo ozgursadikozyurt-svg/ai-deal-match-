@@ -267,6 +267,7 @@ export type OfisWhereInput = {
   auditLoglari?: Prisma.AuditLogListRelationFilter
   kayitNotlari?: Prisma.KayitNotListRelationFilter
   kayitFotolari?: Prisma.KayitFotoListRelationFilter
+  kayitBelgeleri?: Prisma.KayitBelgeListRelationFilter
   senkronHaricleri?: Prisma.SenkronHaricListRelationFilter
   gelenDosyalari?: Prisma.GelenDosyaListRelationFilter
   gelenAtlananlar?: Prisma.GelenAtlananListRelationFilter
@@ -307,6 +308,7 @@ export type OfisOrderByWithRelationInput = {
   auditLoglari?: Prisma.AuditLogOrderByRelationAggregateInput
   kayitNotlari?: Prisma.KayitNotOrderByRelationAggregateInput
   kayitFotolari?: Prisma.KayitFotoOrderByRelationAggregateInput
+  kayitBelgeleri?: Prisma.KayitBelgeOrderByRelationAggregateInput
   senkronHaricleri?: Prisma.SenkronHaricOrderByRelationAggregateInput
   gelenDosyalari?: Prisma.GelenDosyaOrderByRelationAggregateInput
   gelenAtlananlar?: Prisma.GelenAtlananOrderByRelationAggregateInput
@@ -350,6 +352,7 @@ export type OfisWhereUniqueInput = Prisma.AtLeast<{
   auditLoglari?: Prisma.AuditLogListRelationFilter
   kayitNotlari?: Prisma.KayitNotListRelationFilter
   kayitFotolari?: Prisma.KayitFotoListRelationFilter
+  kayitBelgeleri?: Prisma.KayitBelgeListRelationFilter
   senkronHaricleri?: Prisma.SenkronHaricListRelationFilter
   gelenDosyalari?: Prisma.GelenDosyaListRelationFilter
   gelenAtlananlar?: Prisma.GelenAtlananListRelationFilter
@@ -428,6 +431,7 @@ export type OfisCreateInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -468,6 +472,7 @@ export type OfisUncheckedCreateInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -508,6 +513,7 @@ export type OfisUpdateInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -548,6 +554,7 @@ export type OfisUncheckedUpdateInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -1018,6 +1025,20 @@ export type OfisUpdateOneRequiredWithoutKayitFotolariNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OfisUpdateToOneWithWhereWithoutKayitFotolariInput, Prisma.OfisUpdateWithoutKayitFotolariInput>, Prisma.OfisUncheckedUpdateWithoutKayitFotolariInput>
 }
 
+export type OfisCreateNestedOneWithoutKayitBelgeleriInput = {
+  create?: Prisma.XOR<Prisma.OfisCreateWithoutKayitBelgeleriInput, Prisma.OfisUncheckedCreateWithoutKayitBelgeleriInput>
+  connectOrCreate?: Prisma.OfisCreateOrConnectWithoutKayitBelgeleriInput
+  connect?: Prisma.OfisWhereUniqueInput
+}
+
+export type OfisUpdateOneRequiredWithoutKayitBelgeleriNestedInput = {
+  create?: Prisma.XOR<Prisma.OfisCreateWithoutKayitBelgeleriInput, Prisma.OfisUncheckedCreateWithoutKayitBelgeleriInput>
+  connectOrCreate?: Prisma.OfisCreateOrConnectWithoutKayitBelgeleriInput
+  upsert?: Prisma.OfisUpsertWithoutKayitBelgeleriInput
+  connect?: Prisma.OfisWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OfisUpdateToOneWithWhereWithoutKayitBelgeleriInput, Prisma.OfisUpdateWithoutKayitBelgeleriInput>, Prisma.OfisUncheckedUpdateWithoutKayitBelgeleriInput>
+}
+
 export type OfisCreateWithoutGelenDosyalariInput = {
   id?: string
   ad: string
@@ -1053,6 +1074,7 @@ export type OfisCreateWithoutGelenDosyalariInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
 }
@@ -1092,6 +1114,7 @@ export type OfisUncheckedCreateWithoutGelenDosyalariInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
 }
@@ -1147,6 +1170,7 @@ export type OfisUpdateWithoutGelenDosyalariInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
 }
@@ -1186,6 +1210,7 @@ export type OfisUncheckedUpdateWithoutGelenDosyalariInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
 }
@@ -1225,6 +1250,7 @@ export type OfisCreateWithoutGelenAtlananlarInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
 }
@@ -1264,6 +1290,7 @@ export type OfisUncheckedCreateWithoutGelenAtlananlarInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
 }
@@ -1319,6 +1346,7 @@ export type OfisUpdateWithoutGelenAtlananlarInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
 }
@@ -1358,6 +1386,7 @@ export type OfisUncheckedUpdateWithoutGelenAtlananlarInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
 }
@@ -1396,6 +1425,7 @@ export type OfisCreateWithoutKullanicilarInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -1435,6 +1465,7 @@ export type OfisUncheckedCreateWithoutKullanicilarInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -1490,6 +1521,7 @@ export type OfisUpdateWithoutKullanicilarInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -1529,6 +1561,7 @@ export type OfisUncheckedUpdateWithoutKullanicilarInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -1568,6 +1601,7 @@ export type OfisCreateWithoutDavetlerInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -1607,6 +1641,7 @@ export type OfisUncheckedCreateWithoutDavetlerInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -1662,6 +1697,7 @@ export type OfisUpdateWithoutDavetlerInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -1701,6 +1737,7 @@ export type OfisUncheckedUpdateWithoutDavetlerInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -1740,6 +1777,7 @@ export type OfisCreateWithoutKampanyalarInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -1779,6 +1817,7 @@ export type OfisUncheckedCreateWithoutKampanyalarInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -1834,6 +1873,7 @@ export type OfisUpdateWithoutKampanyalarInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -1873,6 +1913,7 @@ export type OfisUncheckedUpdateWithoutKampanyalarInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -1912,6 +1953,7 @@ export type OfisCreateWithoutKampanyaHarcamalariInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -1951,6 +1993,7 @@ export type OfisUncheckedCreateWithoutKampanyaHarcamalariInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -2006,6 +2049,7 @@ export type OfisUpdateWithoutKampanyaHarcamalariInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -2045,6 +2089,7 @@ export type OfisUncheckedUpdateWithoutKampanyaHarcamalariInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -2084,6 +2129,7 @@ export type OfisCreateWithoutRandevularInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -2123,6 +2169,7 @@ export type OfisUncheckedCreateWithoutRandevularInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -2178,6 +2225,7 @@ export type OfisUpdateWithoutRandevularInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -2217,6 +2265,7 @@ export type OfisUncheckedUpdateWithoutRandevularInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -2256,6 +2305,7 @@ export type OfisCreateWithoutIslemlerInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -2295,6 +2345,7 @@ export type OfisUncheckedCreateWithoutIslemlerInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -2350,6 +2401,7 @@ export type OfisUpdateWithoutIslemlerInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -2389,6 +2441,7 @@ export type OfisUncheckedUpdateWithoutIslemlerInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -2428,6 +2481,7 @@ export type OfisCreateWithoutLokasyonAdaylariInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -2467,6 +2521,7 @@ export type OfisUncheckedCreateWithoutLokasyonAdaylariInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -2522,6 +2577,7 @@ export type OfisUpdateWithoutLokasyonAdaylariInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -2561,6 +2617,7 @@ export type OfisUncheckedUpdateWithoutLokasyonAdaylariInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -2600,6 +2657,7 @@ export type OfisCreateWithoutAyarlarInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -2639,6 +2697,7 @@ export type OfisUncheckedCreateWithoutAyarlarInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -2694,6 +2753,7 @@ export type OfisUpdateWithoutAyarlarInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -2733,6 +2793,7 @@ export type OfisUncheckedUpdateWithoutAyarlarInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -2772,6 +2833,7 @@ export type OfisCreateWithoutKayitlarInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -2811,6 +2873,7 @@ export type OfisUncheckedCreateWithoutKayitlarInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -2866,6 +2929,7 @@ export type OfisUpdateWithoutKayitlarInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -2905,6 +2969,7 @@ export type OfisUncheckedUpdateWithoutKayitlarInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -2944,6 +3009,7 @@ export type OfisCreateWithoutKisilerInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -2983,6 +3049,7 @@ export type OfisUncheckedCreateWithoutKisilerInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -3038,6 +3105,7 @@ export type OfisUpdateWithoutKisilerInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -3077,6 +3145,7 @@ export type OfisUncheckedUpdateWithoutKisilerInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -3116,6 +3185,7 @@ export type OfisCreateWithoutIslenmisMesajlarInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -3155,6 +3225,7 @@ export type OfisUncheckedCreateWithoutIslenmisMesajlarInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -3210,6 +3281,7 @@ export type OfisUpdateWithoutIslenmisMesajlarInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -3249,6 +3321,7 @@ export type OfisUncheckedUpdateWithoutIslenmisMesajlarInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -3288,6 +3361,7 @@ export type OfisCreateWithoutMatchlerInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -3327,6 +3401,7 @@ export type OfisUncheckedCreateWithoutMatchlerInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -3382,6 +3457,7 @@ export type OfisUpdateWithoutMatchlerInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -3421,6 +3497,7 @@ export type OfisUncheckedUpdateWithoutMatchlerInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -3460,6 +3537,7 @@ export type OfisCreateWithoutPortalIlanlariInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -3499,6 +3577,7 @@ export type OfisUncheckedCreateWithoutPortalIlanlariInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -3554,6 +3633,7 @@ export type OfisUpdateWithoutPortalIlanlariInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -3593,6 +3673,7 @@ export type OfisUncheckedUpdateWithoutPortalIlanlariInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -3632,6 +3713,7 @@ export type OfisCreateWithoutAuditLoglariInput = {
   ingestionLoglari?: Prisma.IngestionLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -3671,6 +3753,7 @@ export type OfisUncheckedCreateWithoutAuditLoglariInput = {
   ingestionLoglari?: Prisma.IngestionLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -3726,6 +3809,7 @@ export type OfisUpdateWithoutAuditLoglariInput = {
   ingestionLoglari?: Prisma.IngestionLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -3765,6 +3849,7 @@ export type OfisUncheckedUpdateWithoutAuditLoglariInput = {
   ingestionLoglari?: Prisma.IngestionLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -3804,6 +3889,7 @@ export type OfisCreateWithoutIngestionLoglariInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -3843,6 +3929,7 @@ export type OfisUncheckedCreateWithoutIngestionLoglariInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -3898,6 +3985,7 @@ export type OfisUpdateWithoutIngestionLoglariInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -3937,6 +4025,7 @@ export type OfisUncheckedUpdateWithoutIngestionLoglariInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -3976,6 +4065,7 @@ export type OfisCreateWithoutEntegrasyonlarInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -4015,6 +4105,7 @@ export type OfisUncheckedCreateWithoutEntegrasyonlarInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -4070,6 +4161,7 @@ export type OfisUpdateWithoutEntegrasyonlarInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -4109,6 +4201,7 @@ export type OfisUncheckedUpdateWithoutEntegrasyonlarInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -4149,6 +4242,7 @@ export type OfisCreateWithoutSenkronHaricleriInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
 }
@@ -4188,6 +4282,7 @@ export type OfisUncheckedCreateWithoutSenkronHaricleriInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
 }
@@ -4243,6 +4338,7 @@ export type OfisUpdateWithoutSenkronHaricleriInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
 }
@@ -4282,6 +4378,7 @@ export type OfisUncheckedUpdateWithoutSenkronHaricleriInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
 }
@@ -4320,6 +4417,7 @@ export type OfisCreateWithoutSenkronCalismalariInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -4359,6 +4457,7 @@ export type OfisUncheckedCreateWithoutSenkronCalismalariInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -4414,6 +4513,7 @@ export type OfisUpdateWithoutSenkronCalismalariInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -4453,6 +4553,7 @@ export type OfisUncheckedUpdateWithoutSenkronCalismalariInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -4492,6 +4593,7 @@ export type OfisCreateWithoutSenkronCakismalariInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -4531,6 +4633,7 @@ export type OfisUncheckedCreateWithoutSenkronCakismalariInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -4586,6 +4689,7 @@ export type OfisUpdateWithoutSenkronCakismalariInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -4625,6 +4729,7 @@ export type OfisUncheckedUpdateWithoutSenkronCakismalariInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -4664,6 +4769,7 @@ export type OfisCreateWithoutNotionSyncLoglariInput = {
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -4703,6 +4809,7 @@ export type OfisUncheckedCreateWithoutNotionSyncLoglariInput = {
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -4758,6 +4865,7 @@ export type OfisUpdateWithoutNotionSyncLoglariInput = {
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -4797,6 +4905,7 @@ export type OfisUncheckedUpdateWithoutNotionSyncLoglariInput = {
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -4836,6 +4945,7 @@ export type OfisCreateWithoutKayitNotlariInput = {
   ingestionLoglari?: Prisma.IngestionLogCreateNestedManyWithoutOfisInput
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -4875,6 +4985,7 @@ export type OfisUncheckedCreateWithoutKayitNotlariInput = {
   ingestionLoglari?: Prisma.IngestionLogUncheckedCreateNestedManyWithoutOfisInput
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -4930,6 +5041,7 @@ export type OfisUpdateWithoutKayitNotlariInput = {
   ingestionLoglari?: Prisma.IngestionLogUpdateManyWithoutOfisNestedInput
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -4969,6 +5081,7 @@ export type OfisUncheckedUpdateWithoutKayitNotlariInput = {
   ingestionLoglari?: Prisma.IngestionLogUncheckedUpdateManyWithoutOfisNestedInput
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -5008,6 +5121,7 @@ export type OfisCreateWithoutKayitFotolariInput = {
   ingestionLoglari?: Prisma.IngestionLogCreateNestedManyWithoutOfisInput
   auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
@@ -5047,6 +5161,7 @@ export type OfisUncheckedCreateWithoutKayitFotolariInput = {
   ingestionLoglari?: Prisma.IngestionLogUncheckedCreateNestedManyWithoutOfisInput
   auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
   kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedCreateNestedManyWithoutOfisInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
@@ -5102,6 +5217,7 @@ export type OfisUpdateWithoutKayitFotolariInput = {
   ingestionLoglari?: Prisma.IngestionLogUpdateManyWithoutOfisNestedInput
   auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
@@ -5141,6 +5257,183 @@ export type OfisUncheckedUpdateWithoutKayitFotolariInput = {
   ingestionLoglari?: Prisma.IngestionLogUncheckedUpdateManyWithoutOfisNestedInput
   auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
   kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
+  kayitBelgeleri?: Prisma.KayitBelgeUncheckedUpdateManyWithoutOfisNestedInput
+  senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
+  gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
+  gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
+}
+
+export type OfisCreateWithoutKayitBelgeleriInput = {
+  id?: string
+  ad: string
+  slug: string
+  durum?: $Enums.OfisDurumu
+  plan?: $Enums.Plan
+  sinirsiz?: boolean
+  denemeBitis?: Date | string | null
+  telefon?: string | null
+  sehir?: string | null
+  notlar?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  gelenKod?: string | null
+  kullanicilar?: Prisma.KullaniciCreateNestedManyWithoutOfisInput
+  davetler?: Prisma.DavetCreateNestedManyWithoutOfisInput
+  kampanyalar?: Prisma.KampanyaCreateNestedManyWithoutOfisInput
+  randevular?: Prisma.RandevuCreateNestedManyWithoutOfisInput
+  islemler?: Prisma.IslemCreateNestedManyWithoutOfisInput
+  kampanyaHarcamalari?: Prisma.KampanyaHarcamaCreateNestedManyWithoutOfisInput
+  kayitlar?: Prisma.KayitCreateNestedManyWithoutOfisInput
+  kisiler?: Prisma.KisiCreateNestedManyWithoutOfisInput
+  matchler?: Prisma.MatchCreateNestedManyWithoutOfisInput
+  ayarlar?: Prisma.AyarCreateNestedManyWithoutOfisInput
+  lokasyonAdaylari?: Prisma.LokasyonAdayCreateNestedManyWithoutOfisInput
+  islenmisMesajlar?: Prisma.IslenmisMesajCreateNestedManyWithoutOfisInput
+  portalIlanlari?: Prisma.PortalIlanCreateNestedManyWithoutOfisInput
+  entegrasyonlar?: Prisma.EntegrasyonCreateNestedManyWithoutOfisInput
+  senkronCalismalari?: Prisma.SenkronCalismaCreateNestedManyWithoutOfisInput
+  senkronCakismalari?: Prisma.SenkronCakismaCreateNestedManyWithoutOfisInput
+  notionSyncLoglari?: Prisma.NotionSyncLogCreateNestedManyWithoutOfisInput
+  ingestionLoglari?: Prisma.IngestionLogCreateNestedManyWithoutOfisInput
+  auditLoglari?: Prisma.AuditLogCreateNestedManyWithoutOfisInput
+  kayitNotlari?: Prisma.KayitNotCreateNestedManyWithoutOfisInput
+  kayitFotolari?: Prisma.KayitFotoCreateNestedManyWithoutOfisInput
+  senkronHaricleri?: Prisma.SenkronHaricCreateNestedManyWithoutOfisInput
+  gelenDosyalari?: Prisma.GelenDosyaCreateNestedManyWithoutOfisInput
+  gelenAtlananlar?: Prisma.GelenAtlananCreateNestedManyWithoutOfisInput
+}
+
+export type OfisUncheckedCreateWithoutKayitBelgeleriInput = {
+  id?: string
+  ad: string
+  slug: string
+  durum?: $Enums.OfisDurumu
+  plan?: $Enums.Plan
+  sinirsiz?: boolean
+  denemeBitis?: Date | string | null
+  telefon?: string | null
+  sehir?: string | null
+  notlar?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  gelenKod?: string | null
+  kullanicilar?: Prisma.KullaniciUncheckedCreateNestedManyWithoutOfisInput
+  davetler?: Prisma.DavetUncheckedCreateNestedManyWithoutOfisInput
+  kampanyalar?: Prisma.KampanyaUncheckedCreateNestedManyWithoutOfisInput
+  randevular?: Prisma.RandevuUncheckedCreateNestedManyWithoutOfisInput
+  islemler?: Prisma.IslemUncheckedCreateNestedManyWithoutOfisInput
+  kampanyaHarcamalari?: Prisma.KampanyaHarcamaUncheckedCreateNestedManyWithoutOfisInput
+  kayitlar?: Prisma.KayitUncheckedCreateNestedManyWithoutOfisInput
+  kisiler?: Prisma.KisiUncheckedCreateNestedManyWithoutOfisInput
+  matchler?: Prisma.MatchUncheckedCreateNestedManyWithoutOfisInput
+  ayarlar?: Prisma.AyarUncheckedCreateNestedManyWithoutOfisInput
+  lokasyonAdaylari?: Prisma.LokasyonAdayUncheckedCreateNestedManyWithoutOfisInput
+  islenmisMesajlar?: Prisma.IslenmisMesajUncheckedCreateNestedManyWithoutOfisInput
+  portalIlanlari?: Prisma.PortalIlanUncheckedCreateNestedManyWithoutOfisInput
+  entegrasyonlar?: Prisma.EntegrasyonUncheckedCreateNestedManyWithoutOfisInput
+  senkronCalismalari?: Prisma.SenkronCalismaUncheckedCreateNestedManyWithoutOfisInput
+  senkronCakismalari?: Prisma.SenkronCakismaUncheckedCreateNestedManyWithoutOfisInput
+  notionSyncLoglari?: Prisma.NotionSyncLogUncheckedCreateNestedManyWithoutOfisInput
+  ingestionLoglari?: Prisma.IngestionLogUncheckedCreateNestedManyWithoutOfisInput
+  auditLoglari?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOfisInput
+  kayitNotlari?: Prisma.KayitNotUncheckedCreateNestedManyWithoutOfisInput
+  kayitFotolari?: Prisma.KayitFotoUncheckedCreateNestedManyWithoutOfisInput
+  senkronHaricleri?: Prisma.SenkronHaricUncheckedCreateNestedManyWithoutOfisInput
+  gelenDosyalari?: Prisma.GelenDosyaUncheckedCreateNestedManyWithoutOfisInput
+  gelenAtlananlar?: Prisma.GelenAtlananUncheckedCreateNestedManyWithoutOfisInput
+}
+
+export type OfisCreateOrConnectWithoutKayitBelgeleriInput = {
+  where: Prisma.OfisWhereUniqueInput
+  create: Prisma.XOR<Prisma.OfisCreateWithoutKayitBelgeleriInput, Prisma.OfisUncheckedCreateWithoutKayitBelgeleriInput>
+}
+
+export type OfisUpsertWithoutKayitBelgeleriInput = {
+  update: Prisma.XOR<Prisma.OfisUpdateWithoutKayitBelgeleriInput, Prisma.OfisUncheckedUpdateWithoutKayitBelgeleriInput>
+  create: Prisma.XOR<Prisma.OfisCreateWithoutKayitBelgeleriInput, Prisma.OfisUncheckedCreateWithoutKayitBelgeleriInput>
+  where?: Prisma.OfisWhereInput
+}
+
+export type OfisUpdateToOneWithWhereWithoutKayitBelgeleriInput = {
+  where?: Prisma.OfisWhereInput
+  data: Prisma.XOR<Prisma.OfisUpdateWithoutKayitBelgeleriInput, Prisma.OfisUncheckedUpdateWithoutKayitBelgeleriInput>
+}
+
+export type OfisUpdateWithoutKayitBelgeleriInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ad?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  durum?: Prisma.EnumOfisDurumuFieldUpdateOperationsInput | $Enums.OfisDurumu
+  plan?: Prisma.EnumPlanFieldUpdateOperationsInput | $Enums.Plan
+  sinirsiz?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  denemeBitis?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telefon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sehir?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notlar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gelenKod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kullanicilar?: Prisma.KullaniciUpdateManyWithoutOfisNestedInput
+  davetler?: Prisma.DavetUpdateManyWithoutOfisNestedInput
+  kampanyalar?: Prisma.KampanyaUpdateManyWithoutOfisNestedInput
+  randevular?: Prisma.RandevuUpdateManyWithoutOfisNestedInput
+  islemler?: Prisma.IslemUpdateManyWithoutOfisNestedInput
+  kampanyaHarcamalari?: Prisma.KampanyaHarcamaUpdateManyWithoutOfisNestedInput
+  kayitlar?: Prisma.KayitUpdateManyWithoutOfisNestedInput
+  kisiler?: Prisma.KisiUpdateManyWithoutOfisNestedInput
+  matchler?: Prisma.MatchUpdateManyWithoutOfisNestedInput
+  ayarlar?: Prisma.AyarUpdateManyWithoutOfisNestedInput
+  lokasyonAdaylari?: Prisma.LokasyonAdayUpdateManyWithoutOfisNestedInput
+  islenmisMesajlar?: Prisma.IslenmisMesajUpdateManyWithoutOfisNestedInput
+  portalIlanlari?: Prisma.PortalIlanUpdateManyWithoutOfisNestedInput
+  entegrasyonlar?: Prisma.EntegrasyonUpdateManyWithoutOfisNestedInput
+  senkronCalismalari?: Prisma.SenkronCalismaUpdateManyWithoutOfisNestedInput
+  senkronCakismalari?: Prisma.SenkronCakismaUpdateManyWithoutOfisNestedInput
+  notionSyncLoglari?: Prisma.NotionSyncLogUpdateManyWithoutOfisNestedInput
+  ingestionLoglari?: Prisma.IngestionLogUpdateManyWithoutOfisNestedInput
+  auditLoglari?: Prisma.AuditLogUpdateManyWithoutOfisNestedInput
+  kayitNotlari?: Prisma.KayitNotUpdateManyWithoutOfisNestedInput
+  kayitFotolari?: Prisma.KayitFotoUpdateManyWithoutOfisNestedInput
+  senkronHaricleri?: Prisma.SenkronHaricUpdateManyWithoutOfisNestedInput
+  gelenDosyalari?: Prisma.GelenDosyaUpdateManyWithoutOfisNestedInput
+  gelenAtlananlar?: Prisma.GelenAtlananUpdateManyWithoutOfisNestedInput
+}
+
+export type OfisUncheckedUpdateWithoutKayitBelgeleriInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ad?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  durum?: Prisma.EnumOfisDurumuFieldUpdateOperationsInput | $Enums.OfisDurumu
+  plan?: Prisma.EnumPlanFieldUpdateOperationsInput | $Enums.Plan
+  sinirsiz?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  denemeBitis?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telefon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sehir?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notlar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gelenKod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kullanicilar?: Prisma.KullaniciUncheckedUpdateManyWithoutOfisNestedInput
+  davetler?: Prisma.DavetUncheckedUpdateManyWithoutOfisNestedInput
+  kampanyalar?: Prisma.KampanyaUncheckedUpdateManyWithoutOfisNestedInput
+  randevular?: Prisma.RandevuUncheckedUpdateManyWithoutOfisNestedInput
+  islemler?: Prisma.IslemUncheckedUpdateManyWithoutOfisNestedInput
+  kampanyaHarcamalari?: Prisma.KampanyaHarcamaUncheckedUpdateManyWithoutOfisNestedInput
+  kayitlar?: Prisma.KayitUncheckedUpdateManyWithoutOfisNestedInput
+  kisiler?: Prisma.KisiUncheckedUpdateManyWithoutOfisNestedInput
+  matchler?: Prisma.MatchUncheckedUpdateManyWithoutOfisNestedInput
+  ayarlar?: Prisma.AyarUncheckedUpdateManyWithoutOfisNestedInput
+  lokasyonAdaylari?: Prisma.LokasyonAdayUncheckedUpdateManyWithoutOfisNestedInput
+  islenmisMesajlar?: Prisma.IslenmisMesajUncheckedUpdateManyWithoutOfisNestedInput
+  portalIlanlari?: Prisma.PortalIlanUncheckedUpdateManyWithoutOfisNestedInput
+  entegrasyonlar?: Prisma.EntegrasyonUncheckedUpdateManyWithoutOfisNestedInput
+  senkronCalismalari?: Prisma.SenkronCalismaUncheckedUpdateManyWithoutOfisNestedInput
+  senkronCakismalari?: Prisma.SenkronCakismaUncheckedUpdateManyWithoutOfisNestedInput
+  notionSyncLoglari?: Prisma.NotionSyncLogUncheckedUpdateManyWithoutOfisNestedInput
+  ingestionLoglari?: Prisma.IngestionLogUncheckedUpdateManyWithoutOfisNestedInput
+  auditLoglari?: Prisma.AuditLogUncheckedUpdateManyWithoutOfisNestedInput
+  kayitNotlari?: Prisma.KayitNotUncheckedUpdateManyWithoutOfisNestedInput
+  kayitFotolari?: Prisma.KayitFotoUncheckedUpdateManyWithoutOfisNestedInput
   senkronHaricleri?: Prisma.SenkronHaricUncheckedUpdateManyWithoutOfisNestedInput
   gelenDosyalari?: Prisma.GelenDosyaUncheckedUpdateManyWithoutOfisNestedInput
   gelenAtlananlar?: Prisma.GelenAtlananUncheckedUpdateManyWithoutOfisNestedInput
@@ -5173,6 +5466,7 @@ export type OfisCountOutputType = {
   auditLoglari: number
   kayitNotlari: number
   kayitFotolari: number
+  kayitBelgeleri: number
   senkronHaricleri: number
   gelenDosyalari: number
   gelenAtlananlar: number
@@ -5200,6 +5494,7 @@ export type OfisCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   auditLoglari?: boolean | OfisCountOutputTypeCountAuditLoglariArgs
   kayitNotlari?: boolean | OfisCountOutputTypeCountKayitNotlariArgs
   kayitFotolari?: boolean | OfisCountOutputTypeCountKayitFotolariArgs
+  kayitBelgeleri?: boolean | OfisCountOutputTypeCountKayitBelgeleriArgs
   senkronHaricleri?: boolean | OfisCountOutputTypeCountSenkronHaricleriArgs
   gelenDosyalari?: boolean | OfisCountOutputTypeCountGelenDosyalariArgs
   gelenAtlananlar?: boolean | OfisCountOutputTypeCountGelenAtlananlarArgs
@@ -5365,6 +5660,13 @@ export type OfisCountOutputTypeCountKayitFotolariArgs<ExtArgs extends runtime.Ty
 /**
  * OfisCountOutputType without action
  */
+export type OfisCountOutputTypeCountKayitBelgeleriArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.KayitBelgeWhereInput
+}
+
+/**
+ * OfisCountOutputType without action
+ */
 export type OfisCountOutputTypeCountSenkronHaricleriArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.SenkronHaricWhereInput
 }
@@ -5419,6 +5721,7 @@ export type OfisSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   auditLoglari?: boolean | Prisma.Ofis$auditLoglariArgs<ExtArgs>
   kayitNotlari?: boolean | Prisma.Ofis$kayitNotlariArgs<ExtArgs>
   kayitFotolari?: boolean | Prisma.Ofis$kayitFotolariArgs<ExtArgs>
+  kayitBelgeleri?: boolean | Prisma.Ofis$kayitBelgeleriArgs<ExtArgs>
   senkronHaricleri?: boolean | Prisma.Ofis$senkronHaricleriArgs<ExtArgs>
   gelenDosyalari?: boolean | Prisma.Ofis$gelenDosyalariArgs<ExtArgs>
   gelenAtlananlar?: boolean | Prisma.Ofis$gelenAtlananlarArgs<ExtArgs>
@@ -5496,6 +5799,7 @@ export type OfisInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   auditLoglari?: boolean | Prisma.Ofis$auditLoglariArgs<ExtArgs>
   kayitNotlari?: boolean | Prisma.Ofis$kayitNotlariArgs<ExtArgs>
   kayitFotolari?: boolean | Prisma.Ofis$kayitFotolariArgs<ExtArgs>
+  kayitBelgeleri?: boolean | Prisma.Ofis$kayitBelgeleriArgs<ExtArgs>
   senkronHaricleri?: boolean | Prisma.Ofis$senkronHaricleriArgs<ExtArgs>
   gelenDosyalari?: boolean | Prisma.Ofis$gelenDosyalariArgs<ExtArgs>
   gelenAtlananlar?: boolean | Prisma.Ofis$gelenAtlananlarArgs<ExtArgs>
@@ -5528,6 +5832,7 @@ export type $OfisPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     auditLoglari: Prisma.$AuditLogPayload<ExtArgs>[]
     kayitNotlari: Prisma.$KayitNotPayload<ExtArgs>[]
     kayitFotolari: Prisma.$KayitFotoPayload<ExtArgs>[]
+    kayitBelgeleri: Prisma.$KayitBelgePayload<ExtArgs>[]
     senkronHaricleri: Prisma.$SenkronHaricPayload<ExtArgs>[]
     gelenDosyalari: Prisma.$GelenDosyaPayload<ExtArgs>[]
     gelenAtlananlar: Prisma.$GelenAtlananPayload<ExtArgs>[]
@@ -5976,6 +6281,7 @@ export interface Prisma__OfisClient<T, Null = never, ExtArgs extends runtime.Typ
   auditLoglari<T extends Prisma.Ofis$auditLoglariArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ofis$auditLoglariArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   kayitNotlari<T extends Prisma.Ofis$kayitNotlariArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ofis$kayitNotlariArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KayitNotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   kayitFotolari<T extends Prisma.Ofis$kayitFotolariArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ofis$kayitFotolariArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KayitFotoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  kayitBelgeleri<T extends Prisma.Ofis$kayitBelgeleriArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ofis$kayitBelgeleriArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KayitBelgePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   senkronHaricleri<T extends Prisma.Ofis$senkronHaricleriArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ofis$senkronHaricleriArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SenkronHaricPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   gelenDosyalari<T extends Prisma.Ofis$gelenDosyalariArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ofis$gelenDosyalariArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GelenDosyaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   gelenAtlananlar<T extends Prisma.Ofis$gelenAtlananlarArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ofis$gelenAtlananlarArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GelenAtlananPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -6915,6 +7221,30 @@ export type Ofis$kayitFotolariArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.KayitFotoScalarFieldEnum | Prisma.KayitFotoScalarFieldEnum[]
+}
+
+/**
+ * Ofis.kayitBelgeleri
+ */
+export type Ofis$kayitBelgeleriArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the KayitBelge
+   */
+  select?: Prisma.KayitBelgeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the KayitBelge
+   */
+  omit?: Prisma.KayitBelgeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KayitBelgeInclude<ExtArgs> | null
+  where?: Prisma.KayitBelgeWhereInput
+  orderBy?: Prisma.KayitBelgeOrderByWithRelationInput | Prisma.KayitBelgeOrderByWithRelationInput[]
+  cursor?: Prisma.KayitBelgeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.KayitBelgeScalarFieldEnum | Prisma.KayitBelgeScalarFieldEnum[]
 }
 
 /**

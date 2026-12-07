@@ -5,6 +5,23 @@
 > Bu dosya `src/lib/surum.ts`'ten otomatik üretilir (`npm run demo`). Elle düzenlemeyin.
 > Dağıtılan dosyaların adı `ad_v<sürüm>_<gün><Ay><yıl>` biçimindedir (örn. `schema_v3.2_30Eylul2026.prisma`).
 
+## v3.50 · 7 Aralık 2026 — Portföylerde "Dosyalar" sekmesi: PDF, broşür, tapu, ruhsat, plan, sözleşme yükleme
+
+- Portföy detayındaki Fotoğraflar bölümü iki sekmeli oldu: "Fotoğraflar" ve "Dosyalar". Sekme başlığında kaç fotoğraf / dosya olduğu görünür.
+- Dosyalar sekmesine PDF, Word, Excel, PowerPoint, görsel, DWG ve ZIP eklenir (çoklu seçim; bilgisayarda sürükle-bırak). Dosya küçültülmez, olduğu gibi saklanır. Dosya başına 20 MB, portföy başına en fazla 20 dosya.
+- Her dosyanın türü seçilir: Tapu · Broşür / sunum · Plan / proje · Ruhsat / iskân · Sözleşme / yetki · Ekspertiz / rapor · Diğer evrak. Dosya adından tahmin edilir ("tapu.pdf" → Tapu), listeden değiştirilebilir. Liste türe göre sıralanır.
+- Dosya adına dokununca PDF ve görseller yeni sekmede açılır; ayrıca İndir, Paylaş (telefonda WhatsApp / e-posta) ve "Tümünü indir" (.zip). Silme iki dokunuşla ("Emin misiniz?") — tapu gibi evrak yanlışlıkla silinmesin.
+- Canlıda dosyalar Supabase'de fotoğraflardan ayrı, herkese kapalı "belge" kovasında durur (ilk yüklemede kendiliğinden açılır); yalnızca 1 saat geçerli imzalı bağlantıyla açılır. Dosya sunucudan geçmez, tarayıcıdan doğrudan depoya gider (ücretsiz plan işlemci sınırına takılmaz). Veritabanında yeni tablo: kayit_belge.
+- Dosyalar müşteriye gönderilen portföy föyüne eklenmez. Plan kuralı fotoğrafla aynı: fotoğrafı açık olan planda dosya da açık.
+
+**Demo'da test edilecekler**
+
+- [ ] Bir portföyü açın → Fotoğraflar bölümünün üstünde "Fotoğraflar | Dosyalar" sekmeleri var. Dosyalar'a geçin, "+ Dosya ekle" ile bir PDF ve bir görsel seçin: ikisi de listede, boyut ve tarihle görünmeli.
+- [ ] Adında "tapu" geçen bir PDF ekleyin: türü kendiliğinden "Tapu" olmalı. Türü listeden "Ruhsat / iskân" yapın, sayfayı yenileyin: değişiklik durmalı.
+- [ ] Dosya adına dokunun: PDF yeni sekmede açılmalı. İndir ve (telefonda) Paylaş'ı deneyin; iki dosya varken "Tümünü indir" tek .zip vermeli.
+- [ ] Sil'e bir kez basın → "Emin misiniz?" olur; ikinci dokunuşta silinir. 4 saniye beklerseniz geri "Sil"e döner.
+- [ ] 20 MB'tan büyük bir dosya ya da .exe gibi desteklenmeyen bir dosya deneyin: neden eklenemediği yazmalı.
+
 ## v3.49 · 2 Aralık 2026 — Rol çipi sayıları yanıltmıyor (rehberin tamamı yüklenir) · seçilen kişilere toplu rol ekleme · Notion "YATIRIMCI++" artık Yatırımcı ++
 
 - Kişiler › Filtrele › Rol: bir rol (ör. Yatırımcı) seçilince rehberin tamamı kendiliğinden yüklenir. Önce yalnızca talebe / portföye bağlı kişiler yüklü olduğu için çip sayıları eksik görünüyordu (ör. 7.800 kişilik rehberde "Yatırımcı 32"); kişi silinmiş değildi, yalnızca yüklenmemişti.

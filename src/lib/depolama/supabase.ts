@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.49 · 2 Aralık 2026
+ * Anahtar CRM v3.50 · 7 Aralık 2026
  * Portföy fotoğrafları için dosya deposu — Supabase Storage (veritabanıyla aynı proje; ek hesap / ek anahtar gerekmez).
  * Kova ÖZELDİR (herkese açık değil): fotoğraflar yalnızca süreli, imzalı bağlantıyla görüntülenir / indirilir.
  * Ortam değişkenleri: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (yalnızca sunucuda), FOTO_KOVA (varsayılan "portfoy").
@@ -75,3 +75,21 @@ export const gelenBaglantilar = (yollar: string[], saniye = 3600, getir: Getir =
 export async function gelenIndir(yol: string, getir: Getir = fetch, a = gelenDepoAyari()): Promise<Response> {
   return istek(a, getir, "GET", `object/${a.kova}/${yolKodla(yol)}`);
 }
+
+// ───────── v3.50 — Portföy dosyaları kovası (PDF, broşür, tapu, ruhsat, plan…) ─────────
+/** Fotoğraflardan AYRI özel kova: dosya başına 20 MB, tür kısıtı sunucu kodunda (src/lib/domain/belge.ts). Ortam değişkeni: BELGE_KOVA (varsayılan "belge"). */
+export function belgeDepoAyari(env: Record<string, string | undefined> = process.env): Ayar {
+  return { ...depoAyari(env), kova: env.BELGE_KOVA || "belge" };
+}
+async function belgeKovayiHazirla(getir: Getir, a: Ayar): Promise<void> {
+  try { await istek(a, getir, "POST", "bucket", JSON.stringify({ id: a.kova, name: a.kova, public: false, file_size_limit: 21_000_000 }), { "content-type": "application/json" }); }
+  catch (e) { if (!(e instanceof DepoHatasi && (e.durum === 409 || /exist/i.test(e.message)))) throw e; }
+}
+const kovaYokMu = (e: unknown) => e instanceof DepoHatasi && e.kod === "DEPO" && (e.durum === 404 || e.durum === 400) && /bucket/i.test(e.message);
+/** Tarayıcının dosyayı doğrudan yükleyeceği tek kullanımlık bağlantı. Kova henüz yoksa (ilk kullanım) oluşturur — panelde elle iş yok. */
+export async function belgeYuklemeBaglantisi(yol: string, getir: Getir = fetch, a = belgeDepoAyari()): Promise<string> {
+  try { return await yuklemeBaglantisi(yol, getir, a); }
+  catch (e) { if (!kovaYokMu(e)) throw e; await belgeKovayiHazirla(getir, a); return yuklemeBaglantisi(yol, getir, a); }
+}
+export const belgeSil = (yollar: string[], getir: Getir = fetch, a = belgeDepoAyari()) => dosyalariSil(yollar, getir, a);
+export const belgeBaglantilar = (yollar: string[], saniye = 3600, getir: Getir = fetch, a = belgeDepoAyari()) => imzaliBaglantilar(yollar, saniye, getir, a);
