@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.50 · 7 Aralık 2026
+ * Anahtar CRM v3.51 · 8 Aralık 2026
  * Kayıt servis katmanı — API route'ları, WhatsApp ingest ve Notion import aynı fonksiyonları kullanır.
  */
 import { createHash } from "node:crypto";

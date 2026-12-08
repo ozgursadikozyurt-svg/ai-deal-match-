@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.50 · 7 Aralık 2026
+ * Anahtar CRM v3.51 · 8 Aralık 2026
  * Demo — portföy detayındaki "Fotoğraflar" bölümü: ekle (küçültülerek), kapak seç, sil, tek tek ya da toplu indir, paylaş.
  * v3.50 — bölümün iki sekmesi var: "Fotoğraflar" ve "Dosyalar" (PDF, broşür, tapu, ruhsat… → demo/belgeler.tsx).
  */

@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.50 · 7 Aralık 2026
+ * Anahtar CRM v3.51 · 8 Aralık 2026
  * Canlı — Supabase girişi (e-posta ile tek kullanımlık bağlantı / kod). Ek kütüphane yok: Supabase Auth (GoTrue) REST uçları doğrudan çağrılır.
  * Oturum bu tarayıcıda (localStorage) tutulur; erişim anahtarı süresi dolmadan yenilenir. Yeni kayıt açılmaz (create_user: false);
  * sunucu ayrıca e-postayı IZINLI_EPOSTALAR listesiyle denetler.

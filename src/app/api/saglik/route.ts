@@ -1,4 +1,4 @@
-// Anahtar CRM v3.50 · 7 Aralık 2026
+// Anahtar CRM v3.51 · 8 Aralık 2026
 // GET /api/saglik → uygulama ve veritabanı ayakta mı (giriş gerektirmez; içerik döndürmez)
 import { prisma } from "@/lib/db";
 export async function GET() {

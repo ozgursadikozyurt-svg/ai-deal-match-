@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.50 · 7 Aralık 2026
+ * Anahtar CRM v3.51 · 8 Aralık 2026
  * Canlı API'nin kapısı — İKİ ADIM:
  *   1. kimlikDogrula: Supabase oturum anahtarı (JWT) doğrulanır → e-posta. Veritabanı gerekmez.
  *      Supabase'in yeni projelerdeki asimetrik anahtarları (JWKS) ve eski HS256 sırrı desteklenir.

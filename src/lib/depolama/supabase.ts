@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.50 · 7 Aralık 2026
+ * Anahtar CRM v3.51 · 8 Aralık 2026
  * Portföy fotoğrafları için dosya deposu — Supabase Storage (veritabanıyla aynı proje; ek hesap / ek anahtar gerekmez).
  * Kova ÖZELDİR (herkese açık değil): fotoğraflar yalnızca süreli, imzalı bağlantıyla görüntülenir / indirilir.
  * Ortam değişkenleri: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (yalnızca sunucuda), FOTO_KOVA (varsayılan "portfoy").
@@ -85,7 +85,9 @@ async function belgeKovayiHazirla(getir: Getir, a: Ayar): Promise<void> {
   try { await istek(a, getir, "POST", "bucket", JSON.stringify({ id: a.kova, name: a.kova, public: false, file_size_limit: 21_000_000 }), { "content-type": "application/json" }); }
   catch (e) { if (!(e instanceof DepoHatasi && (e.durum === 409 || /exist/i.test(e.message)))) throw e; }
 }
-const kovaYokMu = (e: unknown) => e instanceof DepoHatasi && e.kod === "DEPO" && (e.durum === 404 || e.durum === 400) && /bucket/i.test(e.message);
+// v3.51 — Supabase "kova yok" durumunu 400/404 ile ve farklı metinlerle bildirebiliyor (v3.50'de metin eşleşmedi, kova hiç açılmadı).
+// Artık 400/404 gelince kova açmayı bir kez dener; kova zaten varsa (409) zararsızdır, ikinci deneme asıl hatayı gösterir.
+const kovaYokMu = (e: unknown) => e instanceof DepoHatasi && e.kod === "DEPO" && (e.durum === 404 || e.durum === 400);
 /** Tarayıcının dosyayı doğrudan yükleyeceği tek kullanımlık bağlantı. Kova henüz yoksa (ilk kullanım) oluşturur — panelde elle iş yok. */
 export async function belgeYuklemeBaglantisi(yol: string, getir: Getir = fetch, a = belgeDepoAyari()): Promise<string> {
   try { return await yuklemeBaglantisi(yol, getir, a); }

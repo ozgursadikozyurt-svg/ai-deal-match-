@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.50 · 7 Aralık 2026
+ * Anahtar CRM v3.51 · 8 Aralık 2026
  * PLAN SINIRLARI — sunucuda uygulanır. Eskiden yalnızca Yönetim ekranında YAZIYORDU (yetki.ts › PLANLAR); sunucu denetlemiyordu:
  * ücretsiz ofis sınırsız yapay zekâ (platformun AI_API_KEY'i), fotoğraf ve Google eşitlemesi kullanabiliyordu.
  *  - Günlük yapay zekâ hakkı: ofis başına, İstanbul gününe göre sayılır (ayar "aiKullanim" = { gun, sayi }).

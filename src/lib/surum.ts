@@ -1,13 +1,13 @@
 /**
- * Anahtar CRM v3.50 · 7 Aralık 2026
+ * Anahtar CRM v3.51 · 8 Aralık 2026
  * Sürüm bilgisinin TEK kaynağı. Demo ekranındaki sürüm etiketi, "Bu sürümde neler var" paneli
  * ve kök dizindeki SURUMLER.md bu dosyadan üretilir (npm run demo).
  * Yeni sürümde: SURUM + TARIH güncellenir, SURUM_GECMISI'nin BAŞINA yeni kayıt eklenir.
  */
-export const SURUM = "3.50";
-export const TARIH = "7 Aralık 2026";
+export const SURUM = "3.51";
+export const TARIH = "8 Aralık 2026";
 /** Dosya adlarında kullanılan biçim: schema_v3.5_30Eylul2026 */
-export const DOSYA_EKI = "v3.50_7Aralik2026";
+export const DOSYA_EKI = "v3.51_8Aralik2026";
 
 export interface SurumKaydi {
   surum: string;
@@ -19,6 +19,22 @@ export interface SurumKaydi {
 }
 
 export const SURUM_GECMISI: SurumKaydi[] = [
+  {
+    surum: "3.51",
+    tarih: "8 Aralık 2026",
+    baslik: "Dosyalar sekmesi düzeldi + Drive / Dropbox / WeTransfer bağlantısı ekleme",
+    degisenler: [
+      "Düzeltme: canlıda dosya yüklemek \"Depo 400\" hatası veriyordu. Sebep: Supabase'de \"belge\" kovası açılmamıştı; kod, Supabase'in \"kova yok\" yanıtını tanımadığı için kendiliğinden açamadı. Kova açıldı; kod artık 400 / 404'te kovayı açmayı dener.",
+      "Dosyalar sekmesinde \"+ Bağlantı ekle\": Google Drive, Dropbox, OneDrive, WeTransfer, YouTube, iCloud, Yandex Disk, sanal tur (Matterport / Kuula), harita, Canva bağlantıları. Servis kendiliğinden tanınır ve simgesiyle gösterilir; ad isteğe bağlı (verilmezse \"Google Drive bağlantısı\").",
+      "Bağlantılar dosyalarla aynı listede, aynı tür seçimiyle (Tapu, Broşür, Plan…) durur. Ada dokununca yeni sekmede açılır; Kopyala ve (telefonda) Paylaş var. Portföy başına 20 bağlantı; dosyaların 20 sınırından ayrı sayılır.",
+      "\"Tümünü indir\" zip'ine bağlantılar \"Bağlantılar.txt\" olarak eklenir.",
+    ],
+    testEt: [
+      "Bir portföy › Dosyalar › \"+ Dosya ekle\" ile bir PDF yükleyin: artık hata vermeden listede görünmeli.",
+      "\"+ Bağlantı ekle\" › bir Google Drive klasör bağlantısı yapıştırın › Ekle: listede yeşil simgeyle \"Google Drive bağlantısı\" olarak görünmeli; adına dokununca Drive açılmalı.",
+      "Bağlantının türünü \"Tapu\" yapın, sayfayı yenileyin: durmalı. Kopyala ile bağlantı panoya alınmalı.",
+    ],
+  },
   {
     surum: "3.50",
     tarih: "7 Aralık 2026",

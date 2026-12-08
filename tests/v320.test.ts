@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.50 · 7 Aralık 2026
+ * Anahtar CRM v3.51 · 8 Aralık 2026
  * v3.20 — veritabanı gerektirmeyen denetimler: sorgu dönüştürme, roller/yetkiler, plan sınırları,
  * davet kodu ve güvenlik kuralları (ham SQL, test arka kapısı, ebeveyn modeller).
  */

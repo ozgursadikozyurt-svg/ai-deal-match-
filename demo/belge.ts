@@ -1,10 +1,10 @@
 /**
- * Anahtar CRM v3.50 · 7 Aralık 2026
+ * Anahtar CRM v3.51 · 8 Aralık 2026
  * Demo — portföy dosyaları (PDF, broşür, tapu, ruhsat…): dosya OLDUĞU GİBİ saklanır (küçültme yok).
  * Demoda bu cihazda (IndexedDB) durur; canlıda /api/kayit/:id/belgeler künyeyi yazar ve tek kullanımlık bağlantı verir,
  * dosya tarayıcıdan doğrudan Supabase Storage'daki özel "belge" kovasına gider (sunucudan geçmez).
  */
-import { belgeAdi, belgeDenetle, belgeTuru, kategoriTahmin, type BelgeKategori, type BelgeMeta } from "../src/lib/domain/belge";
+import { BAGLANTI_TURU, baglantiDuzelt, baglantiKategori, baglantiVarsayilanAdi, belgeAdi, belgeDenetle, belgeTuru, kategoriTahmin, type BelgeKategori, type BelgeMeta } from "../src/lib/domain/belge";
 import { CANLI } from "./depo";
 
 interface BelgeKaydi { id: string; kayitId: string; blob: Blob }
@@ -42,6 +42,22 @@ export async function belgeEkle(kayitId: string, dosya: File, mevcutSayi: number
   bellek.set(id, kayit);
   await islem("readwrite", (s) => s.put(kayit));
   return { id, ad, tur: tur!, boyut: dosya.size, kategori: kategori ?? kategoriTahmin(ad), tarih: new Date().toISOString() };
+}
+/** v3.51 — bağlantı ekler (Drive, Dropbox, WeTransfer, YouTube…). Depoya bir şey yüklenmez. */
+export async function baglantiEkle(kayitId: string, adres: string, ad?: string, kategori?: BelgeKategori): Promise<BelgeMeta> {
+  const url = baglantiDuzelt(adres);
+  if (!url) throw new Error("Geçerli bir bağlantı yapıştırın (https://… ile başlayan)");
+  const temizAd = ad?.trim() ? belgeAdi(ad.trim()) : "";
+  if (CANLI.acik) {
+    await CANLI.hemen?.();
+    const iste = () => CANLI.api!(`/api/kayit/${encodeURIComponent(kayitId)}/belgeler`, { method: "POST", json: { baglanti: url, ...(temizAd ? { ad: temizAd } : {}), ...(kategori ? { kategori } : {}) } });
+    let r = await iste();
+    if (r.status === 404) { await new Promise((t) => setTimeout(t, 1200)); await CANLI.hemen?.(); r = await iste(); }
+    const j: any = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j?.mesaj ?? `Bağlantı eklenemedi (${r.status})`);
+    return { id: j.id, ad: j.ad, tur: j.tur, boyut: 0, kategori: j.kategori, tarih: j.tarih, url: j.url };
+  }
+  return { id: "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), ad: temizAd || baglantiVarsayilanAdi(url), tur: BAGLANTI_TURU, boyut: 0, kategori: kategori ?? baglantiKategori(temizAd, url), tarih: new Date().toISOString(), url };
 }
 /** Dosyanın içeriği (indirme / paylaşma / açma için) */
 export async function belgeOku(kayitId: string, id: string): Promise<Blob | null> {

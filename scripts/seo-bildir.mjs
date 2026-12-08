@@ -1,4 +1,4 @@
-// Anahtar CRM v3.50 · 7 Aralık 2026
+// Anahtar CRM v3.51 · 8 Aralık 2026
 // Anahtar CRM — yayından sonra arama motorlarına "sayfalar güncellendi" bildirimi (IndexNow: Bing, Yandex, Seznam, Naver…).
 // Google IndexNow kullanmaz; Google için sitemap.xml ve Search Console yeterli.
 // Kullanım: node scripts/seo-bildir.mjs   (npm run canli:yayinla sonunda otomatik). Hata olursa yayını bozmaz, yalnızca uyarır.

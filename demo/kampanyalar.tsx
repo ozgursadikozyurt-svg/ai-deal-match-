@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.50 · 7 Aralık 2026
+ * Anahtar CRM v3.51 · 8 Aralık 2026
  * KAMPANYALAR — Yönetim'de kampanya listesi + elle aylık harcama; kayıt formunda kampanya seçimi için ad listesi.
  * Basit bağ: kayıt kampanyaya `ilkKaynakDetay` = kampanya adı ile bağlanır (servis: src/lib/services/kampanya.ts). Ad değişmez, kampanya "kapatılır".
  * Canlıda /api/kampanyalar; demoda örnek veri (kalıcı değil).

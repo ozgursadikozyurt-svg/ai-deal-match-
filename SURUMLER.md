@@ -5,6 +5,19 @@
 > Bu dosya `src/lib/surum.ts`'ten otomatik üretilir (`npm run demo`). Elle düzenlemeyin.
 > Dağıtılan dosyaların adı `ad_v<sürüm>_<gün><Ay><yıl>` biçimindedir (örn. `schema_v3.2_30Eylul2026.prisma`).
 
+## v3.51 · 8 Aralık 2026 — Dosyalar sekmesi düzeldi + Drive / Dropbox / WeTransfer bağlantısı ekleme
+
+- Düzeltme: canlıda dosya yüklemek "Depo 400" hatası veriyordu. Sebep: Supabase'de "belge" kovası açılmamıştı; kod, Supabase'in "kova yok" yanıtını tanımadığı için kendiliğinden açamadı. Kova açıldı; kod artık 400 / 404'te kovayı açmayı dener.
+- Dosyalar sekmesinde "+ Bağlantı ekle": Google Drive, Dropbox, OneDrive, WeTransfer, YouTube, iCloud, Yandex Disk, sanal tur (Matterport / Kuula), harita, Canva bağlantıları. Servis kendiliğinden tanınır ve simgesiyle gösterilir; ad isteğe bağlı (verilmezse "Google Drive bağlantısı").
+- Bağlantılar dosyalarla aynı listede, aynı tür seçimiyle (Tapu, Broşür, Plan…) durur. Ada dokununca yeni sekmede açılır; Kopyala ve (telefonda) Paylaş var. Portföy başına 20 bağlantı; dosyaların 20 sınırından ayrı sayılır.
+- "Tümünü indir" zip'ine bağlantılar "Bağlantılar.txt" olarak eklenir.
+
+**Demo'da test edilecekler**
+
+- [ ] Bir portföy › Dosyalar › "+ Dosya ekle" ile bir PDF yükleyin: artık hata vermeden listede görünmeli.
+- [ ] "+ Bağlantı ekle" › bir Google Drive klasör bağlantısı yapıştırın › Ekle: listede yeşil simgeyle "Google Drive bağlantısı" olarak görünmeli; adına dokununca Drive açılmalı.
+- [ ] Bağlantının türünü "Tapu" yapın, sayfayı yenileyin: durmalı. Kopyala ile bağlantı panoya alınmalı.
+
 ## v3.50 · 7 Aralık 2026 — Portföylerde "Dosyalar" sekmesi: PDF, broşür, tapu, ruhsat, plan, sözleşme yükleme
 
 - Portföy detayındaki Fotoğraflar bölümü iki sekmeli oldu: "Fotoğraflar" ve "Dosyalar". Sekme başlığında kaç fotoğraf / dosya olduğu görünür.

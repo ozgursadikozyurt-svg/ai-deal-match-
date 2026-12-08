@@ -1,4 +1,4 @@
-// Anahtar CRM v3.50 · 7 Aralık 2026
+// Anahtar CRM v3.51 · 8 Aralık 2026
 // Platform yöneticisi (Özgür) için ofis yönetimi.
 // GET   /api/platform/ofisler       → tüm ofisler + kullanıcı / kayıt sayıları
 // POST  /api/platform/ofisler       → yeni ofis { ad, telefon?, sehir?, plan?, denemeGun? }

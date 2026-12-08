@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.50 · 7 Aralık 2026
+ * Anahtar CRM v3.51 · 8 Aralık 2026
  * v3.8 — talepte "zaten var" (tekrar anahtarları), kartlarda "kim" etiketi, eşleşmeyi kopar (demo ekranları), dışa aktarma CSV.
  */
 import { test } from "node:test";
