@@ -680,6 +680,11 @@ details.nasil[open]>summary{margin-bottom:4px}
   .dblok .r1 .ok{grid-column:1/-1;justify-content:flex-end}
 }
 
+
+.durumbant{padding:10px 12px;background:var(--surface);border:1px dashed var(--line2);border-radius:12px}
+.durumbant .tag{font-size:12.5px}
+.kosul{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;background:var(--zebra);border-radius:10px;padding:8px 10px;margin-top:8px;color:var(--ink2,var(--ink))}
+.kosul>span:first-child{flex:1 1 200px}
 /* ===== v13.1 · telefon için sade akış ===== */
 .digerbtn,.tdiger,.modbilgibtn{display:none}
 .ksa{display:none}
@@ -795,7 +800,7 @@ details.nasil[open]>summary{margin-bottom:4px}
       <div class="stack">
         <div class="hero calm" id="hero"></div>
         <div>
-          <div class="sechead" style="margin-bottom:10px"><div><span class="label">Adım adım</span><h2 id="dayTitle" style="font-size:22px">Bugünün rehberi</h2><span class="small muted" id="dayGoal"></span></div><button class="btn ghost sm" type="button" data-duzen="bugun" title="Haftalık iş düzenini değiştir">Gün düzenini değiştir</button></div>
+          <div class="sechead" style="margin-bottom:10px"><div><span class="label">Adım adım</span><h2 id="dayTitle" style="font-size:22px">Bugünün rehberi</h2><span class="small muted" id="dayGoal"></span></div><div class="row" style="gap:6px"><button class="btn ghost sm" type="button" data-gmodgun="bugun" title="Bugün çalışmıyorsan, yarım gün ya da ofisteysen işaretle">İzin · yarım gün</button><button class="btn ghost sm" type="button" data-duzen="bugun" title="Haftalık iş düzenini değiştir">Gün düzeni<span class="uzun">ni değiştir</span></button></div></div>
           <ol class="guide" id="guide"></ol>
         </div>
       </div>
@@ -1032,7 +1037,7 @@ details.nasil[open]>summary{margin-bottom:4px}
     <div class="card" style="margin-top:16px"><h3>Yol haritası <span class="spacer"></span><button class="btn sm ghost" type="button" id="wkAdd">+ Hafta ekle</button><button class="btn sm ghost" type="button" id="wkReset">Varsayılana dön</button></h3><p class="hint" style="margin-bottom:8px">Her hafta tek bir büyük iş. Tarih o haftanın Pazartesi günü.</p><div id="setWeeks"></div></div>
   </section>
 
-  <footer class="footer"><span>Polaris · anahtarcrm.com/polaris</span><button class="link small" type="button" id="backupBtn">Tüm verilerimin yedeğini indir</button><span id="backupState"></span><button class="link small" type="button" onclick="polarisTasima()" title="Yedek dosyasından (.json) verileri geri yükler; dosyadaki aynı adlı veriler buradakilerin yerine geçer">Taşıma dosyasından geri yükle</button><span class="small muted">(yedek dosyasından verileri geri yükler — mevcut veriler silinir, önce yedek indir)</span><a class="link small" href="/uygulama">Anahtar CRM</a><button class="link small" type="button" onclick="polarisCikis()">Çıkış yap</button><span class="small muted" title="Sürüm notları: Polaris_SURUMLER.md">Polaris v13.1 · 5 Aralık 2026</span></footer>
+  <footer class="footer"><span>Polaris · anahtarcrm.com/polaris</span><button class="link small" type="button" id="backupBtn">Tüm verilerimin yedeğini indir</button><span id="backupState"></span><button class="link small" type="button" onclick="polarisTasima()" title="Yedek dosyasından (.json) verileri geri yükler; dosyadaki aynı adlı veriler buradakilerin yerine geçer">Taşıma dosyasından geri yükle</button><span class="small muted">(yedek dosyasından verileri geri yükler — mevcut veriler silinir, önce yedek indir)</span><a class="link small" href="/uygulama">Anahtar CRM</a><button class="link small" type="button" onclick="polarisCikis()">Çıkış yap</button><span class="small muted" title="Sürüm notları: Polaris_SURUMLER.md">Polaris v13.2 · 8 Aralık 2026</span></footer>
 </div>
 
 <div class="drawer" id="drawer" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="pbTitle"><button class="close" type="button" data-closedrawer="1">Kapat</button><div class="label" id="pbGroup"></div><h2 id="pbTitle"></h2><div id="pbBody"></div></div></div>
@@ -2042,7 +2047,7 @@ function todayItems(){
   const done=S.day?.done||{};
   BLOCKS=gunBloklari(NOW,S.day);
   const it=[];
-  BLOCKS.forEach(b=>it.push({kind:'block',id:b.id,key:b.id,s:b.s,e:b.e,t:b.t,w:b.w,changed:b.changed,g:b.g,pb:b.pb,rest:b.rest&&!b.w,soft:b.rest&&b.w,cat:blockCat(b),refs:b.refs,review:b.review,done:!!done[b.id]}));
+  BLOCKS.forEach(b=>it.push({kind:'block',id:b.id,key:b.id,s:b.s,e:b.e,t:b.t,w:b.w,changed:b.changed,g:b.g,pb:b.pb,rest:b.rest&&!b.w,soft:b.rest&&b.w,cat:blockCat(b),refs:b.refs,review:b.review,cond:b.cond,done:!!done[b.id]}));
   recFor(TODAY).forEach(r=>it.push({kind:'rec',id:r.id,key:'r:'+r.id,s:r.saat,e:fromMin(toMin(r.saat)+(+r.sure||30)),t:r.baslik,w:r.aciklama,pb:r.pb,cat:r.kat,prio:r.oncelik,review:r.review,done:!!done['r:'+r.id]}));
   openTasks().concat(D.gorev.filter(t=>t.durum==='bitti'&&t.bitis===TODAY)).filter(t=>t.tarih===TODAY&&t.saat).forEach(t=>it.push({kind:'task',id:t.id,key:'t:'+t.id,s:t.saat,e:fromMin(toMin(t.saat)+(+t.sure||30)),t:t.baslik,w:t.aciklama,cat:t.kat,prio:t.oncelik,done:t.durum==='bitti',task:t}));
   it.sort((a,b)=>toMin(a.s)-toMin(b.s)||(a.kind==='block'?-1:1));
@@ -2063,9 +2068,9 @@ function heroPick(){
   const doneN=timed.filter(i=>i.done).length;const total=timed.length;const md=gunModu(S.day,TODAY);
   const late=openTasks().filter(taskLate).sort((a,b)=>(a.oncelik==='yuksek'?0:1)-(b.oncelik==='yuksek'?0:1));
   let pick=null,mode='';
-  if(S.day?.mod&&OFF.has(S.day.mod)){const M=MOD_BY[S.day.mod];pick={t:M.hero,w:'Bugünün planı durduruldu; hedeflerin bu günü saymıyor, skorun düşmez. Bugüne düşen görevleri aşağıdan sonraki iş gününe taşıyabilirsin. Durum değişirse "Bugün nasıl bir gün?" kartından değiştir.',key:'durum',cat:'ofis'};mode='rest'}
-  else if((HOLIDAYS[TODAY]||wd===0)&&!S.day?.mod){pick={t:HOLIDAYS[TODAY]?'Bugün '+HOLIDAYS[TODAY]+'. Dinlen.':'Bugün Pazar. Dinlen.',w:'Akşam 15 dakika ayırıp gelecek haftanın 3 önemli işine bak: '+W()[WI].big+' Çalışacaksan "Bugün nasıl bir gün?" kartından Ofisteyim ya da Yarım gün seç.',cat:'ofis'};mode='rest'}
-  else if(wd===6&&!S.day?.mod&&nm<toMin('15:00')){pick={t:'Cumartesi: bugün çalışıyor musun?',w:'Tek dokunuş. "Yarım gün" ya da "Tam gün" seçersen planın açılır; "Çalışmıyorum" seçersen bugün hedeflere girmez. Cumartesi zaten hedef hesabına girmez, çalışırsan yaptıkların artı yazılır.',key:'durum',cat:'ofis'};mode='first'}
+  if(S.day?.mod&&OFF.has(S.day.mod)){const M=MOD_BY[S.day.mod];pick={t:M.hero,w:'Bugünün planı durduruldu; hedeflerin bu günü saymıyor, skorun düşmez. Bugüne düşen görevleri aşağıdan sonraki iş gününe taşıyabilirsin.',key:'durum',cat:'ofis'};mode='rest'}
+  else if((HOLIDAYS[TODAY]||wd===0)&&!S.day?.mod){pick={t:HOLIDAYS[TODAY]?'Bugün '+HOLIDAYS[TODAY]+'. Dinlen.':'Bugün Pazar. Dinlen.',w:'Akşam 15 dakika ayırıp gelecek haftanın 3 önemli işine bak: '+W()[WI].big+' Çalışacaksan planın aşağıda.',cat:'ofis'};mode='rest'}
+
   else{
     const cur=timed.find(i=>!i.done&&nm>=toMin(i.s)&&nm<toMin(i.e));
     if(cur){pick=cur;mode='now'}
@@ -2084,7 +2089,7 @@ function renderHero(){
   const goal=pick.g?`<span class="goalbig"><span class="gt">Hedef: ${esc(GOALTXT[pick.g[0]](pick.g[1]))} · <b>${m[pick.g[0]]||0}/${pick.g[1]}</b></span><span class="stepper"><button type="button" data-dec="${pick.g[0]}" aria-label="azalt">−</button><button type="button" data-inc="${pick.g[0]}" aria-label="artır">+</button></span></span>`:'';
   const btns=[];
   if(pick.key==='durum'&&mode==='first')btns.push('<button class="btn" type="button" data-gmod="yarim">Yarım gün çalışıyorum</button><button class="btn ghost" type="button" data-gmod="normal">Tam gün</button><button class="btn ghost" type="button" data-gmod="izin">Çalışmıyorum</button>');
-  else if(pick.key==='durum')btns.push('<button class="btn ghost" type="button" data-scroll="durum">Durumu değiştir</button>');
+  else if(pick.key==='durum')btns.push('<button class="btn ghost" type="button" data-gmodsil="1">Çalışıyorum, planı aç</button>');
   else if(pick.key&&mode!=='alldone'&&mode!=='rest')btns.push(`<button class="btn" type="button" data-mark="${esc(pick.key)}">Bitti, sıradakine geç</button>`);
   if(pick.task&&mode==='late')btns.push(`<button class="btn ghost" type="button" data-tpush="${esc(pick.task.id)}" data-n="1">Yarına ertele</button>`);
   if(pick.pb)btns.push(`<button class="btn ghost" type="button" data-pb="${pick.pb}">Nasıl yapılır?</button>`);
@@ -2102,6 +2107,7 @@ function stepHTML(n,it,state){
   if(it.pb==='eskiliste')extra=pickLine();
   if(it.refs)extra=refLine(it.refs,it.key);
   if(it.id==='kapat'&&it.kind==='block')extra=closeUI();
+  if(it.kind==='block'&&(it.cond==='gosterim'||it.cond==='pazarlik')&&!it.done&&typeof kosulSatiri==='function')extra+=kosulSatiri(it.cond);
   return `<li class="step ${it.done?'done':''} ${state}" style="--c:${catVar(it.cat)}" id="st-${esc(it.key)}">
    <div class="n">${it.done?'✓':n}</div>
    <div><div class="meta"><span class="time">${it.s}–${it.e}</span><span class="tag cat" style="--c:${catVar(it.cat)}">${esc(CATS[it.cat]?.[0]||'')}</span>${prio}${kind}${st}</div>
@@ -2136,7 +2142,7 @@ function renderGuide(){
   ITEMS=todayItems();
   const def=HOLIDAYS[TODAY]?{t:HOLIDAYS[TODAY],goal:'Resmî tatil'}:dayTpl(NOW.getDay());const md=S.day?.mod;
   $('#dayTitle').textContent=TR_D[NOW.getDay()]+' · '+(md&&OFF.has(md)?MOD_BY[md].ad:def.t);$('#dayGoal').textContent=md&&OFF.has(md)?'Plan durduruldu · hedefe girmez':(md==='yarim'?'Yarım gün · '+(def.goal||''):def.goal||'');
-  const nm=nowMin();let n=1;let h=modeStep();n++;
+  const nm=nowMin();let n=1;let h=durumBant();
   if(md&&OFF.has(md)){h+=offStep(n);h+=logBox();$('#guide').innerHTML=h;if(typeof adimKatla==='function')adimKatla();return}
   h+=tasksStep(n);n++;
   const ps=prepStep(n);if(ps){h+=ps;n++}
@@ -4051,25 +4057,19 @@ function gunBloklari(date,doc){
   if(md==='yarim')bl=bl.filter(b=>b.id==='kapat'||(toMin(b.s)<toMin('13:00')&&!(b.rest&&toMin(b.s)>=toMin('12:00')))).map(b=>b.id==='kapat'?{...b,s:'12:30',e:'13:00',changed:'Yarım gün: günü öğlen kapatıyorsun.'}:b);
   return bl;
 }
-function modeStep(){
-  const md=S.day?.mod;const cur=gunModu(S.day,TODAY);const set=!!md;
-  const tpl=HOLIDAYS[TODAY]?DAYS[0]:dayTpl(NOW.getDay());
-  const conds=new Set((tpl.blocks||[]).map(b=>b.cond).filter(Boolean));
-  const oto=[];
-  if(!(md&&OFF.has(md))){
-    if(conds.has('gosterim')){const r=randevular(TODAY);
-      oto.push(`<li><span class="dot" style="--c:var(--c-gosterim)"></span><span class="sp"><b>Gösterim randevusu:</b> ${r.length?r.length+' randevu ('+r.map(t=>t.saat||'saatsiz').join(', ')+')<span class="uzun">, gösterim bloğu açık</span>':'bugün yok<span class="uzun">, o blok "randevu oluştur" işine dönüştü</span>'}</span><button class="link small" type="button" data-appt="1">+ Randevu ekle</button></li>`)}
-    if(conds.has('pazarlik')){const p=pazarlikIsleri();const man=S.day?.pz;const v=man!=null?!!man:p.length>0;
-      oto.push(`<li><span class="dot" style="--c:var(--c-musteri)"></span><span class="sp"><b>Bekleyen teklif / pazarlık:</b> ${man!=null?(v?'var (sen işaretledin)':'yok (sen işaretledin)'):(p.length?p.length+' açık görevde teklif ya da pazarlık geçiyor':'açık görevlerde bulunamadı')}. ${v?'Teklif bloğu açık.':'Blok "kararsız müşterilere dön" oldu.'}</span><span class="seg" role="group" aria-label="Bekleyen teklif"><button type="button" class="sy" data-gpz="1" aria-pressed="${man===true}">Var</button><button type="button" class="sn" data-gpz="0" aria-pressed="${man===false}">Yok</button></span></li>`)}
-    if(conds.has('saha')&&cur!=='ofis')oto.push(`<li class="bilgi"><span class="dot" style="--c:var(--c-portfoy)"></span><span class="sp">Bugün dışarı çıkman gereken iş var. Çıkamayacaksan <b>Ofisteyim</b>'i seç; o işler ofisten yapılacak işe dönüşür.</span></li>`);
-  }
-  return `<li class="step ${set?'done':''}" style="--c:var(--now)" id="st-durum"><div class="n">${set?'✓':1}</div><div>
-   <div class="meta"><span class="time">Gün boyu</span><span class="tag now">Durum</span>${set&&md!=='normal'?`<span class="tag ${OFF.has(md)?'bad':'warn'}">${esc(MOD_BY[md].ad)}</span>`:''}</div>
-   <h4>Bugün nasıl bir gün?</h4><p class="why">${set&&md!=='normal'?esc(MOD_BY[md].acik):'Bir şey seçmezsen normal gün: plan ve hedefler olduğu gibi. Gün farklıysa tek dokunuş yeter.'}</p>
-   <div class="modlar" role="group" aria-label="Günün durumu">${MOD_GOSTER.map(m=>`<button type="button" class="${OFF.has(m.k)?'off':''}" data-gmod="${m.k}" aria-pressed="${modSecili(md,m.k)}">${esc(m.ad)}</button>`).join('')}${set&&md!=='normal'?'<button type="button" class="link small" data-gmodsil="1" style="border:0;background:none;color:var(--brand)">Normal güne dön</button>':''}</div>
-   ${set&&md!=='normal'?'':'<button type="button" class="link small modbilgibtn" data-modbilgi="1">Ne işe yarar?</button><ul class="oto modbilgi" style="margin-top:8px"><li style="display:block;font-size:12.5px;color:var(--muted)"><b style="color:var(--ink)">Ofisteyim:</b> dışarı işleri ofis işine döner, hedef aynı. <b style="color:var(--ink)">Yarım gün:</b> yalnız sabah blokları, hedef yarım gün azalır. <b style="color:var(--ink)">Çalışmıyorum:</b> izin, hastalık, tatil; plan durur, gün hedefe girmez.</li></ul>'}
-   ${oto.length?`<ul class="oto">${oto.join('')}</ul>`:''}
-   <div class="foot"><button class="link small" type="button" data-gmodgun="${TODAY}">Başka bir günü işaretle<span class="uzun"> (dün çalışmadım, haftaya izinliyim…)</span></button></div></div></li>`;
+/* v13.2: "Bugün nasıl bir gün?" kartı kalktı. İşaretsiz gün normaldir; farklı günde tek satır şerit. */
+function durumBant(){
+  const md=S.day?.mod;if(!md||md==='normal'||!MOD_BY[md])return '';
+  const M=MOD_BY[md];
+  return `<li class="step rest durumbant" id="st-durum"><div class="n" style="background:none"></div><div><span class="tag ${OFF.has(md)?'bad':'warn'}">Bugün: ${esc(M.ad)}</span> <span class="small muted">${esc(M.acik)}</span><div class="row" style="gap:12px;margin-top:6px"><button class="link small" type="button" data-gmodgun="bugun">Değiştir</button><button class="link small" type="button" data-gmodsil="1">Normal güne dön</button></div></div></li>`;
+}
+/* Randevu ve teklif bilgisi ait olduğu adımın içinde */
+function kosulSatiri(cond){
+  if(cond==='gosterim'){const r=randevular(TODAY);
+    return `<p class="kosul"><span>${r.length?'Bugün '+r.length+' gösterim randevun var ('+esc(r.map(t=>t.saat||'saatsiz').join(', '))+').':'Randevu girersen bu adım gösterime döner.'}</span><button class="link small" type="button" data-appt="1">+ Randevu ekle</button></p>`}
+  if(cond==='pazarlik'){const p=pazarlikIsleri();const man=S.day?.pz;const v=man!=null?!!man:p.length>0;
+    return `<p class="kosul"><span>${man!=null?'Bekleyen teklif: '+(v?'var':'yok')+' (sen işaretledin).':p.length?'Açık görevlerinde '+p.length+' teklif / pazarlık işi var.':'Açık görevlerinde teklif / pazarlık işi bulunmadı.'} Yanlışsa düzelt:</span><span class="seg" role="group" aria-label="Bekleyen teklif"><button type="button" class="sy" data-gpz="1" aria-pressed="${man===true}">Var</button><button type="button" class="sn" data-gpz="0" aria-pressed="${man===false}">Yok</button></span></p>`}
+  return '';
 }
 function sonrakiIsGunu(s){let d=s;do{d=addDays(d,1)}while([0,6].includes(parseIso(d).getDay())||HOLIDAYS[d]);return d}
 function offStep(n){
@@ -4387,7 +4387,7 @@ document.addEventListener('click',async e=>{
   if(d.gmod){const v=d.gmod;await gunModYaz(TODAY,modSecili(S.day?.mod,v)&&v!=='normal'?null:v);return}
   if(d.gmodsil){await gunModYaz(TODAY,null);return}
   if(d.gpz!=null){const v=d.gpz==='1';S.day.pz=S.day.pz===v?undefined:v;if(S.day.pz===undefined)delete S.day.pz;saveDay();renderToday();return}
-  if(d.gmodgun){modAc(d.gmodgun);return}
+  if(d.gmodgun){modAc(d.gmodgun==='bugun'?TODAY:d.gmodgun);return}
   if(d.gofftasi){
     const L=openTasks().filter(t=>isoOk(t.tarih)&&t.tarih<=TODAY);let hedef=sonrakiIsGunu(TODAY);
     try{const ileri=await queryDays(hedef,addDays(hedef,21));for(let i=0;i<15;i++){const doc=ileri.find(x=>x.date===hedef);if(doc?.mod&&OFF.has(doc.mod))hedef=sonrakiIsGunu(hedef);else break}}catch{}
