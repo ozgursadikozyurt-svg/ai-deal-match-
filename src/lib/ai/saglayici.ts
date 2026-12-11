@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * Yapay zekâ sağlayıcı istemcisi — tek bir "OpenAI uyumlu" sohbet çağrısı. Gemini, Groq, Cerebras, Mistral, OpenRouter ve OpenAI
  * aynı biçimi kabul ettiği için sağlayıcı değiştirmek kod değişikliği gerektirmez (Ayarlar › Yapay zekâ + AI_API_KEY).
  * Yanıt her zaman JSON nesnesi olarak istenir; doğrulamayı çağıran yapar (AiParseCiktiSchema).
@@ -32,6 +32,44 @@ export function aiAdresiIzinli(tabanUrl: string, ek: string | undefined = (globa
   const izinli = new Set(Object.values(AI_SAGLAYICILAR).map((s) => { try { return s.tabanUrl ? new URL(s.tabanUrl).hostname : ""; } catch { return ""; } }).filter(Boolean));
   for (const a of (ek ?? "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean)) izinli.add(a);
   return izinli.has(u.hostname.toLowerCase());
+}
+
+/**
+ * v3.52 — Geçici sağlayıcı hataları (503 "high demand", 500/502/504, zaman aşımı, 429 dakika sınırı) artık işi durdurmaz:
+ *  1) aynı model kısa bekleyişle bir kez daha denenir,
+ *  2) Gemini'de hâlâ olmuyorsa yedek modellere geçilir (Google'da yoğunluk ve kota MODEL BAŞINADIR; biri doluyken diğeri genelde boştur).
+ * Yetki / ayar / JSON hataları denenmez (tekrar denemek düzeltmez). Toplam süre `toplamMs` ile sınırlı (Supabase fonksiyonu 150 sn).
+ * Yanıtın hangi modelden geldiği `sonModel` ile döner (arayüzde bilgi için).
+ */
+export const GEMINI_YEDEK_MODELLER = ["gemini-3.5-flash", "gemini-2.5-flash-lite", "gemini-2.5-flash"];
+const geciciMi = (e: unknown) => e instanceof AiHatasi && (e.kod === "ZAMAN_ASIMI" || e.kod === "SINIR" || (e.kod === "SAGLAYICI" && (e.durum == null || e.durum >= 500)));
+export async function aiJsonIsteDayanikli(
+  ayar: AiAyar, anahtar: string | undefined, istem: string,
+  s: { sistem?: string; getir?: Getir; zamanAsimiMs?: number; toplamMs?: number; bekle?: (ms: number) => Promise<void>; yedekler?: string[] } = {},
+): Promise<{ sonuc: unknown; sonModel: string; deneme: number }> {
+  const bekle = s.bekle ?? ((ms: number) => new Promise<void>((c) => setTimeout(c, ms)));
+  const bitis = Date.now() + (s.toplamMs ?? 110_000);
+  const gemini = /generativelanguage\.googleapis\.com/.test(ayar.tabanUrl ?? "");
+  const yedek = (s.yedekler ?? (gemini ? GEMINI_YEDEK_MODELLER : [])).filter((m) => m !== ayar.model);
+  const plan: { model: string; once: number }[] = [{ model: ayar.model, once: 0 }, { model: ayar.model, once: 2500 }, ...yedek.map((model) => ({ model, once: 0 }))];
+  let son: unknown, deneme = 0;
+  for (const adim of plan) {
+    if (adim.once) { if (Date.now() + adim.once + 5000 > bitis) break; await bekle(adim.once); }
+    const kalan = bitis - Date.now();
+    if (kalan < 5000) break;
+    deneme++;
+    try {
+      const sonuc = await aiJsonIste({ ...ayar, model: adim.model }, anahtar, istem, { sistem: s.sistem, getir: s.getir, zamanAsimiMs: Math.min(s.zamanAsimiMs ?? 45_000, kalan) });
+      return { sonuc, sonModel: adim.model, deneme };
+    } catch (e) {
+      son = e;
+      // yedek model bu hesapta yoksa (404 / 400 "model not found") sıradakine geç
+      const modelYok = e instanceof AiHatasi && adim.model !== ayar.model && (e.durum === 404 || (e.durum === 400 && /model/i.test(e.message)));
+      if (!geciciMi(e) && !modelYok) throw e;
+    }
+  }
+  if (son instanceof AiHatasi && geciciMi(son)) throw new AiHatasi(son.kod, `Yapay zekâ sağlayıcısı şu an yoğun (${deneme} deneme, yedek modeller dahil). Birkaç dakika sonra yeniden deneyin. Son yanıt: ${son.message.slice(0, 160)}`, son.durum);
+  throw son;
 }
 
 export async function aiJsonIste(ayar: AiAyar, anahtar: string | undefined, istem: string, s: { sistem?: string; getir?: Getir; zamanAsimiMs?: number } = {}): Promise<unknown> {

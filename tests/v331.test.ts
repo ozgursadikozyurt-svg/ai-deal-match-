@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * v3.31 — WhatsApp sohbeti .html ve .json dışa aktarımlarından içe alma; Kişiler'de hoşgörülü arama
  *   (birkaç harf, sırasız kelimeler, Türkçe harf duyarsız, notlar / görüşme notları, telefon rakamları).
  */

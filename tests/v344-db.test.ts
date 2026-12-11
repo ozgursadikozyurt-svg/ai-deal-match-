@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * v3.44 — veritabanlı: işlem detayında paylaşılan kişi (+ telefon), referans ve taraflar kaydedilir,
  * geri okunur, güncellemede tam kayıt olarak değişir; işlem silinince taraf bağları da gider.
  */

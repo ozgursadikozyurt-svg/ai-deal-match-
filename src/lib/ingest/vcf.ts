@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * vCard (.vcf) → kişi. WhatsApp'ta paylaşılan kişi kartları ve telefon rehberi dışa aktarımı için.
  */
 import { telE164 } from "../senkron/birlestir";

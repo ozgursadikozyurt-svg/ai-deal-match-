@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026 (v3.51: bağlantılar — Drive, Dropbox, WeTransfer, YouTube…)
+ * Anahtar CRM v3.52 · 11 Aralık 2026 (v3.51: bağlantılar — Drive, Dropbox, WeTransfer, YouTube…)
  * Portföy dosyaları (PDF, broşür, tapu, ruhsat, plan, sözleşme…) — demo ve sunucu aynı kuralları kullanır.
  * Fotoğraflardan farkı: dosya KÜÇÜLTÜLMEZ, olduğu gibi saklanır; ayrı özel kova ("belge"), ayrı tablo (kayit_belge).
  * Supabase ücretsiz katmanı toplam 1 GB depo verir (fotoğraflarla ortak). 20 MB sınırı tek dosya içindir.

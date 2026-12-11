@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * SOHBETTEN GELEN KAYDIN KAYNAĞI — tek ortak kural.
  *
  * Özgür (27 Eki 2026): "İçeri veri olarak aktarılan talep / portföy eğer sohbet metni ise Emlak Grubu olarak işaretle.

@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * Demo — Veri Girişi: WhatsApp sohbet dosyalarını toplu içe aktarma + güvene göre ayırma + toplu onay.
  *
  * Akış (uzun sohbetlerde kullanıcının her mesajı tek tek onaylamaması için):
@@ -32,6 +32,23 @@ import { telNormalize } from "./form";
 import { ORNEK_SOHBETLER, hazirAiSonucu } from "./ornek-sohbetler";
 
 const PAKET = 10;
+/** v3.52 — geçici yapay zekâ hatası mı? (503 "high demand", 502, zaman aşımı, sağlayıcı yoğun) */
+export function geciciAiHatasi(e: any): boolean {
+  const kod = String(e?.code ?? ""), m = String(e?.message ?? "");
+  return ["SAGLAYICI", "ZAMAN_ASIMI", "SINIR", "SUNUCU"].includes(kod) || /\b(50[0234]|429)\b|UNAVAILABLE|high demand|yoğun|overloaded/i.test(m);
+}
+/** v3.52 — geçici hatada bekleyip yeniden dener (sunucu zaten kendi içinde yedek modele geçer; bu, onun da yoğun olduğu anlar için) */
+export async function yenidenDene<T>(is: () => Promise<T>, sinyal?: AbortSignal, haber?: (saniye: number) => void, beklemeler = [15, 40], uyu = (ms: number) => new Promise<void>((c) => setTimeout(c, ms))): Promise<T> {
+  for (let n = 0; ; n++) {
+    try { return await is(); }
+    catch (e) {
+      if (n >= beklemeler.length || !geciciAiHatasi(e) || sinyal?.aborted) throw e;
+      haber?.(beklemeler[n]);
+      await uyu(beklemeler[n] * 1000);
+      if (sinyal?.aborted) throw { code: "cancelled" };
+    }
+  }
+}
 /** v3.23 — Gelen kutusundaki bir WhatsApp dosyasını bu ekrana devreder ("✦ Yapay zekâyla oku"): ekran açılınca dosya yüklenmiş olur */
 import { ICE_AKTARMA_DEVIR } from "./devir";
 export { ICE_AKTARMA_DEVIR };
@@ -328,7 +345,11 @@ export function TopluIceAktarma() {
     const belirsiz = new Set(ia.adaylar.filter((a) => a.kaynak === "KURAL" && (a.durum === "KONTROL" || a.durum === "HATALI")).map((a) => a.mesajId));
     const adayMesaj = ia.mesajlar.filter((m) => m.durum === "ADAY" && (!ia.adaylar.some((a) => a.kaynak === "KURAL") || belirsiz.has(m.id)));
     ctl.current = new AbortController();
-    guncelle((dd) => dd.aktifIceAktarma ? { ...dd, aktifIceAktarma: { ...dd.aktifIceAktarma, asama: "AYRISTIRILIYOR", islenenPaket: 0, toplamPaket: Math.ceil(adayMesaj.length / PAKET), adaylar: dd.aktifIceAktarma.adaylar.filter((a) => !(a.kaynak === "KURAL" && (a.durum === "KONTROL" || a.durum === "HATALI") && belirsiz.has(a.mesajId))) } } : dd);
+    const sinyal = ctl.current.signal;
+    // v3.52 — kural adayları burada toptan SİLİNMEZ: her paketin yapay zekâ sonucu gelince yalnızca o paketin mesajlarınınki değişir.
+    // (Eskiden yapay zekâ yarıda kalınca işlenmemiş mesajların kural okuması da kayboluyor, "Devam et" onları bir daha göremiyordu.)
+    guncelle((dd) => dd.aktifIceAktarma ? { ...dd, aktifIceAktarma: { ...dd.aktifIceAktarma, asama: "AYRISTIRILIYOR", islenenPaket: 0, toplamPaket: Math.ceil(adayMesaj.length / PAKET) } } : dd);
+    let durdu = false;
     const kayitlarGuncel = d.kayitlar;
     for (let i = 0; i < adayMesaj.length; i += PAKET) {
       if (ctl.current.signal.aborted) break;
@@ -336,10 +357,15 @@ export function TopluIceAktarma() {
       let ham: any;
       try {
         if (hazir) ham = { sinif: "HER_IKISI", kayitlar: paket.flatMap((m, j) => hazirAiSonucu(m.metin).map((k) => ({ ...k, mesajNo: j + 1 }))) };
-        else ham = await aiJson(sample, `${GEMINI_SISTEM_TALIMATI}\n\nÇIKTI: Yalnızca aşağıdaki JSON şemasına uyan TEK bir JSON nesnesi döndür. Açıklama veya kod bloğu yazma. Şemada olmayan alan EKLEME; enum alanlarında yalnızca listelenen değerleri kullan. Her kayda mesajNo yaz.\nŞEMA:\n${JSON.stringify(GEMINI_RESPONSE_SCHEMA)}\n\nNUMARALI MESAJLAR:\n${paketMetni(paket)}`, { signal: ctl.current.signal, modelTier: "default" });
+        else ham = await yenidenDene(() => aiJson(sample, `${GEMINI_SISTEM_TALIMATI}\n\nÇIKTI: Yalnızca aşağıdaki JSON şemasına uyan TEK bir JSON nesnesi döndür. Açıklama veya kod bloğu yazma. Şemada olmayan alan EKLEME; enum alanlarında yalnızca listelenen değerleri kullan. Her kayda mesajNo yaz.\nŞEMA:\n${JSON.stringify(GEMINI_RESPONSE_SCHEMA)}\n\nNUMARALI MESAJLAR:\n${paketMetni(paket)}`, { signal: sinyal, modelTier: "default" }), sinyal, (sn) => setHata(`Yapay zekâ şu an yoğun — ${sn} sn sonra yeniden deneniyor (paket ${i / PAKET + 1}/${Math.ceil(adayMesaj.length / PAKET)})…`));
+        setHata(null);
       } catch (e: any) {
         if (e?.code === "cancelled") break;
-        setHata(e?.code === "not_granted" ? "Yapay zekâya izin verilmedi." : e?.code === "rate_limited" ? "Çok sık istek gönderildi; biraz bekleyip 'Devam et'e basın." : "Yapay zekâ yanıt veremedi: " + (e?.message ?? e?.code));
+        const kalan = Math.ceil((adayMesaj.length - i) / PAKET);
+        setHata(e?.code === "not_granted" ? "Yapay zekâya izin verilmedi."
+          : geciciAiHatasi(e) ? `Yapay zekâ sağlayıcısı (Google) şu an yoğun; birkaç denemeye rağmen yanıt alınamadı. ${i / PAKET} paket işlendi, ${kalan} paket bekliyor — işlenmeyen mesajların kural okuması duruyor. Birkaç dakika sonra "Kontrol gerekenleri yapay zekâyla yeniden oku" düğmesine yeniden basın; işlenenler tekrar gönderilmez.`
+          : e?.code === "rate_limited" ? "Çok sık istek gönderildi; biraz bekleyip 'Devam et'e basın." : "Yapay zekâ yanıt veremedi: " + (e?.message ?? e?.code));
+        durdu = true;
         break;
       }
       const p = AiParseCiktiSchema.safeParse(ham);
@@ -363,10 +389,13 @@ export function TopluIceAktarma() {
         let adaylar = dd.adaylar;
         if (ka) for (const a of ka) adaylar = adaylariGuncelleBirlestir(adaylar, a);
         const yeniIz = paket.map((m) => metinParmakIzi(m.metin)).filter((x) => !dd.islenmisMesajlar.includes(x));
-        return { ...dd, adaylar, islenmisMesajlar: [...dd.islenmisMesajlar, ...yeniIz].slice(-20000), aktifIceAktarma: { ...dd.aktifIceAktarma, adaylar: [...dd.aktifIceAktarma.adaylar, ...yeniAdaylar], islenenPaket: i / PAKET + 1 } };
+        const paketIds = new Set(paket.map((m) => m.id));
+        const kalanlar = dd.aktifIceAktarma.adaylar.filter((a) => !(a.kaynak === "KURAL" && (a.durum === "KONTROL" || a.durum === "HATALI") && paketIds.has(a.mesajId)));
+        return { ...dd, adaylar, islenmisMesajlar: [...dd.islenmisMesajlar, ...yeniIz].slice(-20000), aktifIceAktarma: { ...dd.aktifIceAktarma, adaylar: [...kalanlar, ...yeniAdaylar], islenenPaket: i / PAKET + 1 } };
       });
     }
     guncelle((dd) => dd.aktifIceAktarma ? { ...dd, aktifIceAktarma: { ...dd.aktifIceAktarma, asama: "INCELEME" } } : dd);
+    void durdu;
   }
 
   // v3.23 — Gelen kutusundan devredilen dosya: ekran açılınca kendiliğinden ön filtreden geçer

@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * İŞLEM (kapanan satış / kiralama) ve komisyonu. Yalnızca "islem.yonet" (ofis yöneticisi): asistan ve danışman göremez.
  * Polaris bu tabloyu Supabase üzerinden yalnızca okur. Kurallar: src/lib/domain/islem.ts
  *

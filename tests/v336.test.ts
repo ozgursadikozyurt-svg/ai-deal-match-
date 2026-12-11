@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * v3.36 — eşleştirme uyum seviyesi (1–5) ve gerekçe; 19 Ekim canlı verisinde yanlış okunan talepler (parser); döviz; talepteki
  * anlamsız istekler; fazla oda / üst üste ödün; Geri tuşu (tarayıcı geçmişi); dosyanın tamamını yorumlama; WhatsApp portföyü Partner;
  * kaydetme günlüğü; veri düzeltmesi migration'ı.

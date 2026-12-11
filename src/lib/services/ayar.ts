@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * Ayar okuma / yazma — ayarlar ofis başına tutulur (birincil anahtar: ofisId + anahtar).
  * Okumada ofis süzgeci src/lib/kiracilik.ts tarafından kendiliğinden eklenir; yazmada bileşik
  * anahtar gerektiği için ofisId burada açıkça verilir.

@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * Serbest metin → yapılandırılmış lokasyon (il / ilçe / mahalle / alt bölge ID'leri).
  * Sıra: alias tablosu → alt bölge → ilçe → mahalle → bulanık eşleşme (yazım hatası).
  * AI lokasyon ID'si UYDURMAZ: Gemini sadece ham ifadeyi çıkarır, çözümleme burada yapılır.

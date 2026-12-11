@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * Demo — ortak giriş alanları: binlik ayraçlı sayı (1.500.000) ve standart telefon (+90 5XX XXX XX XX).
  */
 import React, { useEffect, useState } from "react";

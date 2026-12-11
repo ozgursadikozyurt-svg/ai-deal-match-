@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026 — Özgür'ün 2 Ara istekleri:
+ * Anahtar CRM v3.52 · 11 Aralık 2026 — Özgür'ün 2 Ara istekleri:
  *   1) İşlemler: CSV yerine gerçek Excel (.xlsx) — iki sayfa, canlı SUM toplamları, tarih / TL biçimi
  *   2) Ana Sayfa Dikkat şeridi: ✕ ile kapatılır, yalnızca YENİ dolan / çakışan kayıt olunca geri gelir
  *   3) Kişiler › Rol › Emlakçı seçilince uzmanlık alt filtresi

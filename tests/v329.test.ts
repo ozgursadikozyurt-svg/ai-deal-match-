@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026 — fazla oda bütçe içindeyse sunulur; "asansör / havuz şart" öldürücü; Barınaklar Bulvarı
+ * Anahtar CRM v3.52 · 11 Aralık 2026 — fazla oda bütçe içindeyse sunulur; "asansör / havuz şart" öldürücü; Barınaklar Bulvarı
  * (cadde / bulvar alt bölgesi şerittir); veritabanı yolu (Hyperdrive + yerleşim); Vercel otomatik yayını kapalı.
  */
 import { test } from "node:test";

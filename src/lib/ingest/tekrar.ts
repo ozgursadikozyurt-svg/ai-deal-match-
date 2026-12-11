@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * Toplu girişte "Zaten var" kontrolü — talepler dahil.
  *  - Portal ilanı: ilan no / bağlantı (en güçlü kanıt).
  *  - Talep (ve bağlantısız portföy): aynı kişi + tip + mülk tipi + işlem + oda + bütçe/fiyat + m² + konum anahtarı.

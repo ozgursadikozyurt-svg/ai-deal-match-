@@ -1,4 +1,4 @@
-// Anahtar CRM v3.51 · 8 Aralık 2026 — işlem ve komisyon (yalnızca ofis yöneticisi: islem.yonet)
+// Anahtar CRM v3.52 · 11 Aralık 2026 — işlem ve komisyon (yalnızca ofis yöneticisi: islem.yonet)
 // GET → liste · POST → yeni · PATCH ?id= → güncelle (tam kayıt) · DELETE ?id= → sil
 import { prisma } from "@/lib/db";
 import { ok, hata, sorgu } from "@/lib/http/yanit";

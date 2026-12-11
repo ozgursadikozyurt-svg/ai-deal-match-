@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * v3.9 — veritabanlı: POST /api/ai/yorumla veritabanındaki lokasyon indeksiyle metni yorumlar, kayıt açmaz.
  */
 import { test } from "node:test";

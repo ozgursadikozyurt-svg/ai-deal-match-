@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * v3.46 — GÜVENLİK: "upsert" yolu da ofis süzgecinden geçer.
  * Eskiden kiracılık katmanı upsert'in yalnızca `create` kısmına ofisId yazıyor, `where` kısmına dokunmuyordu.
  * Kimliği bilinen BAŞKA ofisin kişisi (kisi.upsert) ya da eşleşme notu (match.upsert) bu yoldan değiştirilebiliyordu.

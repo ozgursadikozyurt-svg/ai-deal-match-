@@ -1,4 +1,4 @@
-// Anahtar CRM v3.51 · 8 Aralık 2026
+// Anahtar CRM v3.52 · 11 Aralık 2026
 // POST   /api/kayit/:id/kisiler { kisiId, rol }  → kişiyi kayda bağla
 // DELETE /api/kayit/:id/kisiler?kisiId=&rol=     → bağı kaldır
 import { prisma } from "@/lib/db";

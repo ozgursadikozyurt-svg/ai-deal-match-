@@ -1,4 +1,4 @@
-// Anahtar CRM v3.51 · 8 Aralık 2026
+// Anahtar CRM v3.52 · 11 Aralık 2026
 // Portföy dosyaları (PDF, broşür, tapu, ruhsat, plan…; en fazla 20 dosya, dosya başına 20 MB).
 // Dosya Supabase Storage'da özel "belge" kovasında durur; veritabanında yalnızca künye + yol (kayit_belge).
 // Dosyanın baytları sunucudan GEÇMEZ: tarayıcı tek kullanımlık bağlantıyla doğrudan depoya yükler (ücretsiz plan işlemci sınırı).

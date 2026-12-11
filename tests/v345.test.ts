@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * Sohbetten içe aktarılan kayıt Emlak grubu olarak işaretlenir; mesaj benden geldiyse Kendi portföyüm.
  * Kural tek yerde (src/lib/domain/sohbet-kaynagi.ts) ve üç içe aktarma yolu da aynı sonucu verir.
  */

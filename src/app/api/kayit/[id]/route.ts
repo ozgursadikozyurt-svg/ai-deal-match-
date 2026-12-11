@@ -1,4 +1,4 @@
-// Anahtar CRM v3.51 · 8 Aralık 2026
+// Anahtar CRM v3.52 · 11 Aralık 2026
 // GET   /api/kayit/:id  → detay (özellikler + lokasyon + eşleşmeler + audit)
 // PATCH /api/kayit/:id  → düzenleme (Edit modu) — her alan değişikliği audit_log'a yazılır
 import { prisma } from "@/lib/db";

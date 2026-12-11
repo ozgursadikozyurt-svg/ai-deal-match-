@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * Demo — "Benim / Ofisim" işareti: kart rozeti, kayıt detayındaki seçici, hızlı süzgeç ve Ayarlar kartı.
  * Kural src/lib/domain/sahiplik.ts'de (saf fonksiyon). Burada yalnızca arayüz ve depo bağlantısı var.
  */

@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * Rehber parça parça: "Devam et" bir sonraki sayfayı çeker, kaydedilmemiş yerel işi bozmaz; aynı anda ikinci çağrı süren işi bekler.
  */
 import test from "node:test";

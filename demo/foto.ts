@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * Demo — portföy fotoğrafları: tarayıcıda küçültme + bu cihazda saklama (IndexedDB) + indirme / paylaşma.
  * Canlı kurulumda aynı küçültülmüş dosya /api/kayitlar/:id/fotolar ile Supabase Storage'a gider (src/lib/depolama/supabase.ts).
  * Kayıtta yalnızca künye durur (FotoMeta: id, ad, ölçü); görüntünün kendisi burada tutulur.

@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026 — Bugün panosu, İlgilenenler, kompakt form
+ * Anahtar CRM v3.52 · 11 Aralık 2026 — Bugün panosu, İlgilenenler, kompakt form
  */
 import { test as nodeTest } from "node:test";
 import assert from "node:assert/strict";

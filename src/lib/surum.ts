@@ -1,13 +1,13 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * Sürüm bilgisinin TEK kaynağı. Demo ekranındaki sürüm etiketi, "Bu sürümde neler var" paneli
  * ve kök dizindeki SURUMLER.md bu dosyadan üretilir (npm run demo).
  * Yeni sürümde: SURUM + TARIH güncellenir, SURUM_GECMISI'nin BAŞINA yeni kayıt eklenir.
  */
-export const SURUM = "3.51";
-export const TARIH = "8 Aralık 2026";
+export const SURUM = "3.52";
+export const TARIH = "11 Aralık 2026";
 /** Dosya adlarında kullanılan biçim: schema_v3.5_30Eylul2026 */
-export const DOSYA_EKI = "v3.51_8Aralik2026";
+export const DOSYA_EKI = "v3.52_11Aralik2026";
 
 export interface SurumKaydi {
   surum: string;
@@ -19,6 +19,21 @@ export interface SurumKaydi {
 }
 
 export const SURUM_GECMISI: SurumKaydi[] = [
+  {
+    surum: "3.52",
+    tarih: "11 Aralık 2026",
+    baslik: "Yapay zekâ \"503 / yoğunluk\" hatasında yeniden dener ve yedek modele geçer; içe aktarmada yarım kalan iş kaybolmaz",
+    degisenler: [
+      "Sorun: \"Kontrol gerekenleri yapay zekâyla yeniden oku\" Google'ın \"This model is currently experiencing high demand\" (503) yanıtında hemen duruyordu. Hata bizde değil, Google'ın gemini-3.5-flash-lite modeli o anda aşırı yoğundu; ama kod hiç yeniden denemiyordu.",
+      "Sunucu artık geçici hatada (503, 500, 502, 504, zaman aşımı, 429 dakika sınırı) aynı modeli 2,5 sn sonra bir kez daha dener; yine olmazsa sırayla yedek Gemini modellerine geçer: gemini-3.5-flash → gemini-2.5-flash-lite → gemini-2.5-flash (Google'da yoğunluk ve kota model başınadır). Hesapta olmayan yedek model atlanır. Ayarlar değişmez. Aynı koruma Polaris yapay zekâsında ve tek ilan yorumlamada da var.",
+      "İçe aktarmada her paket (10 mesaj) için ayrıca 15 sn ve 40 sn bekleyip yeniden dener; beklerken ekranda \"Yapay zekâ şu an yoğun — 15 sn sonra yeniden deneniyor (paket 3/11)\" yazar.",
+      "Düzeltme: yapay zekâ yarıda kalınca işlenmemiş mesajların kural okuması listeden düşüyor, sonraki denemede o mesajlar bir daha gönderilmiyordu. Artık kural adayı yalnızca o paketin yapay zekâ sonucu gelince değişir; düğmeye yeniden basınca yalnızca kalan mesajlar gider.",
+    ],
+    testEt: [
+      "WhatsApp içe aktarma › \"Kontrol gerekenleri yapay zekâyla yeniden oku\": 102 mesaj 11 paket halinde işlenmeli. Google yoğunsa ekranda bekleme yazısı görünür, iş kendiliğinden sürer.",
+      "Yine de durursa: \"Kontrol gerekli\" listesindeki işlenmemiş mesajlar yerinde durmalı; birkaç dakika sonra düğmeye yeniden basın, işlenmiş paketler tekrar gönderilmez (sayaç kalan mesaj sayısını gösterir).",
+    ],
+  },
   {
     surum: "3.51",
     tarih: "8 Aralık 2026",

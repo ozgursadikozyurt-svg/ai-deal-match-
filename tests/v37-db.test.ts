@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * v3.7 — veritabanlı: dosyadan toplu ekleme (kişi adla/telefonla tekilleşir, aynı ilan ikinci kez eklenmez),
  * dosya önizlemesinde "zaten var" işareti, görüşme notu + kişinin son iletişim tarihi.
  */

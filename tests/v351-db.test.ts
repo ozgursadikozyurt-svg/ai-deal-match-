@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * v3.51 — veritabanlı: /api/kayit/:id/belgeler bağlantı ekleme / listeleme / silme (depoya dokunmaz), durum köprüsü url taşır
  */
 import { test } from "node:test";

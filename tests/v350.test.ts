@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.51 · 8 Aralık 2026
+ * Anahtar CRM v3.52 · 11 Aralık 2026
  * v3.50 — portföy "Dosyalar" sekmesi: kurallar (tür, boyut, adet, kategori tahmini) ve arayüz (sekme, liste, kategori, iki dokunuşla silme, ekleme)
  */
 import { test } from "node:test";
@@ -19,7 +19,7 @@ const belge = (id: string, ad: string, kategori: BelgeMeta["kategori"], tur = "a
 const ctx = () => { const c: any = { kaydedilen: [] as Kayit[], mesajlar: [] as string[] }; c.kayitKaydet = (k: Kayit) => c.kaydedilen.push(k); c.bildir = (m: string) => c.mesajlar.push(m); c.d = { kayitlar: [] }; return c; };
 
 test("sürüm 3.50 güncel ve günlükte", () => {
-  assert.ok(["3.50", "3.51"].includes(SURUM));
+  assert.ok(Number(SURUM) >= 3.5);
   assert.ok(SURUM_GECMISI.some((s) => s.surum === "3.50"));
   assert.match(SURUM_GECMISI.find((s) => s.surum === "3.50")!.baslik, /Dosyalar/);
 });
