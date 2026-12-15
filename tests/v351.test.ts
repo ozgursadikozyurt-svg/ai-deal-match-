@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.52 · 11 Aralık 2026
+ * Anahtar CRM v3.53 · 15 Aralık 2026
  * v3.51 — Dosyalar sekmesinde bağlantılar (Drive, Dropbox, WeTransfer…) ve kova açma düzeltmesi
  */
 import { test } from "node:test";

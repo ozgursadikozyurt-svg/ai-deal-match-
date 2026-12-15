@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.52 · 11 Aralık 2026
+ * Anahtar CRM v3.53 · 15 Aralık 2026
  * Canlı arayüzü derler → dist/canli/ (Cloudflare statik dosyaları): uygulama.html (arayüz + stil + uygulama kodu; / adresi ve diğer tanıtım sayfaları site/ klasöründen scripts/site-uret.mjs ile üretilir), manifest, ikonlar.
  * Demo ile aynı ekranlar; fark: demo/canli.tsx giriş noktası (giriş, sunucudan durum, kaydetme kuyruğu).
  * Çalıştır: npm run canli:arayuz   (npm run canli:build içinde otomatik)
@@ -33,7 +33,7 @@ async function main() {
 
   const r = await build({
     entryPoints: [path.join(kok, "demo/canli.tsx")], bundle: true, format: "iife", platform: "browser",
-    minifyIdentifiers: true, minifySyntax: true, minifyWhitespace: false,
+    minifyIdentifiers: true, minifySyntax: true, minifyWhitespace: true, // v3.53 — boşluklar da atılır (dosya küçülür, açılış hızlanır)
     jsx: "automatic", define: { "process.env.NODE_ENV": '"production"' }, write: false, logLevel: "warning", legalComments: "none",
   });
   const js = r.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");

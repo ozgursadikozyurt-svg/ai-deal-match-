@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.52 · 11 Aralık 2026
+ * Anahtar CRM v3.53 · 15 Aralık 2026
  * Demo — Veri Girişi: WhatsApp sohbet dosyalarını toplu içe aktarma + güvene göre ayırma + toplu onay.
  *
  * Akış (uzun sohbetlerde kullanıcının her mesajı tek tek onaylamaması için):

@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.52 · 11 Aralık 2026
+ * Anahtar CRM v3.53 · 15 Aralık 2026
  * Demo — Akıllı giriş kutusu ("Anahtar AI"). Ana sayfanın en üstünde ve Veri girişi › Yapıştır'da aynı bileşen.
  *   1) Metin önce yorumlanır (src/lib/ai/yorumlayici.ts): portal ilan sayfası, WhatsApp sohbet dökümü, toplu liste,
  *      tek talep / ilan, yalnızca bağlantı, kişi / telefon ya da soru.
@@ -7,6 +7,8 @@
  *   3) Kayıt(lar) → kural tabanlı ayrıştırma (ücretsiz) → açıklama + uyarılar + notlar → tek kayıt kartı ya da çoklu liste → Kaydet.
  *   4) "Yapay zekâ yorumlasın": kullanıcı isterse (ya da güven düşükse önerilir) metin yapay zekâya yorumlatılır (1 istek).
  * Aynı metin ikinci kez gelirse yapay zekâ çağrılmaz; havuzda kayıtlı metin / kayıt "Zaten var" olur.
+ * v3.53 — Kaydedilen her kayda metnin ÖNEMLİ kısımları özet notu olarak "Görüşmeler ve notlar"a düşer (src/lib/domain/ozet-notu.ts);
+ *   zaten kayıtlı olana "Özeti notlara ekle" ile eklenir. Kutunun altındaki örnek düğmeleri kaldırıldı.
  * v3.24 — Çoklu sonuçta WhatsApp içe aktarmadaki "Gözden geçir ve onayla" süzgeçleri (durum · portföy/talep · satılık/kiralık),
  *   hazır olanlar en üstte, "Hazır olanların tümünü ekle / Tümünü seç / Seçilenleri ekle / Seçilenleri atla". Eklenenler listede
  *   "Eklenen / atlanan" olarak kalır (kalan kayıtlar kaybolmaz). Her kayıtta Kaynak seçimi (Emlak grubu · Sahibinden · Portal · Kendi portföyüm).
@@ -34,11 +36,11 @@ import { EksikUyarisi, FirsatBandi, HavuzRozeti } from "./motor-ui";
 import { mevcutAnahtarlar, topluEkle } from "./toplu-giris";
 import { adaylariGuncelle } from "../src/lib/lokasyon/ogrenme";
 import { telNormalize } from "./form";
-import { ORNEK_TOPLANTI_NOTU } from "./ornek-dosyalar";
-import { ORNEK_PORTAL_SAYFASI, ORNEK_SOHBET } from "./ornek-metinler";
 import { kaynakOf, kaynakUygula, KAYNAK_SECIMLERI, KAYNAK_SECIM_ETIKET, type KaynakSecimi } from "../src/lib/domain/kaynak";
 import { sohbetKaynagiUygula, kimlikKur } from "../src/lib/domain/sohbet-kaynagi";
 import { KaynakSecici } from "./kaynak-secici";
+import { ozetNotuOlustur, ozetZatenVarMi } from "../src/lib/domain/ozet-notu";
+import type { KayitNotu } from "./depo";
 
 /** Çözücü sonucunu filtre konumuna çevir */
 export function konumOnerileri(ifadeler: string[]): KonumOnerisi[] {
@@ -170,14 +172,7 @@ export function baslikKur(t: any): string {
 }
 
 const DURUM = { HAZIR: ["iyi", "Hazır"], KONTROL: ["uyari", "Kontrol edin"], TEKRAR: ["notr", "Zaten var"], HATALI: ["kotu", "Eksik"] } as const;
-const ORNEKLER = (toplantiNotu: string): [string, string][] => [
-  ["Soru sor", "Kepez'de 1000 m² üstü kiralık depo var mı?"],
-  ["Portal ilan sayfası", ORNEK_PORTAL_SAYFASI],
-  ["WhatsApp sohbeti", ORNEK_SOHBET],
-  ["Toplantı notu", toplantiNotu],
-  ["Tek talep", "ACİL: Üretim için Kepez'de 800-1200 m² kiralık imalathane arıyoruz, 90 bine kadar. — Can Ö. 0544 222 33 44"],
-  ["Yeni kişi", "Mert Aksoy 0555 000 07 01"],
-];
+// v3.53 — kutunun altındaki örnek düğmeleri (Soru sor, Portal ilan sayfası, WhatsApp sohbeti, Toplantı notu, Tek talep, Yeni kişi) kaldırıldı
 
 export function AkilliKutu({ gomulu = false, baslangic = "", donus }: { gomulu?: boolean; baslangic?: string; donus?: boolean }) {
   const { d, sample, git, kayitKaydet, guncelle, bildir } = useDepo();
@@ -307,12 +302,30 @@ Yalnızca şu JSON'u döndür: {"hedef":"PORTFOY|TALEP","aileler":["DEPO|URETIM|
     guncelle((x: any) => ({ ...x, adaylar: eksik.reduce((a, s) => adaylariGuncelle(a, s.cozulemeyen, coz(String(s.taslak.lokasyonHam ?? "").split(", ").filter(Boolean)).lokasyonlar, s.p.metin, s.p.tarih ? new Date(s.p.tarih) : BUGUN), x.adaylar) }));
   }
 
+  /** v3.53 — kutuya yazılanın önemli kısımları → kaydın "Görüşmeler ve notlar"ına özet notu */
+  function ozetNotu(s: Satir): KayitNotu {
+    const v = s.veri ?? s.taslak ?? {};
+    const aiKayit = ai?.kayitlar?.[s.p.no - 1];
+    const kaynak = [KAYNAK_SECIM_ETIKET[kaynakOf(v)], v.kayitGrubu].filter(Boolean).join(" · ");
+    const metin = ozetNotuOlustur({ metin: s.p.metin, veri: v, notlar: s.p.notlar, uyarilar: [...s.p.uyarilar, ...s.kontrol], aiOzet: aiKayit?.ozet ?? null, kaynak, konum: v.lokasyonlar?.length ? konumOzeti(v.lokasyonlar) : null });
+    return { id: "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), tarih: new Date().toISOString(), tur: "NOT", metin, kisiId: null };
+  }
+  /** v3.53 — zaten kayıtlı kayda özeti ekler (aynı özet ikinci kez yazılmaz) */
+  function notlaraEkle(s: Satir) {
+    const k = kayitliKayit(s);
+    if (!k) return;
+    const n = ozetNotu(s);
+    if (ozetZatenVarMi(k.notlar, n.metin)) { bildir("Bu özet o kaydın notlarında zaten var"); return; }
+    guncelle((x: any) => ({ ...x, kayitlar: x.kayitlar.map((y: Kayit) => (y.id === k.id ? { ...y, notlar: [n, ...(y.notlar ?? [])] } : y)) }));
+    bildir(`Özet "${baslikOf(k.veri)}" notlarına eklendi`);
+  }
+
   function tekKaydet(s: Satir) {
     if (!s.veri) return;
     const v = { ...s.veri };
     const k = kisiBilgisi(v, s.p);
     if (k) { const id = kisiEkle(guncelle, d, { adSoyad: k.adSoyad, telefon: k.telefon, sirket: k.sirket, roller: k.roller, grup: s.p.grup }); v.kisiler = [{ kisiId: id, rol: k.rol }]; }
-    const kayit = { id: yeniId(v.tip), olusturma: BUGUN.toISOString(), veri: v };
+    const kayit = { id: yeniId(v.tip), olusturma: BUGUN.toISOString(), veri: v, notlar: [ozetNotu(s)] };
     kayitKaydet(kayit);
     konumOgren([s]);
     bildir(`${v.tip === "TALEP" ? "Talep" : "Portföy"} kaydedildi · ${s.eslesmeler.length} eşleşme`);
@@ -325,7 +338,7 @@ Yalnızca şu JSON'u döndür: {"hedef":"PORTFOY|TALEP","aileler":["DEPO|URETIM|
     const secilen = satirlar.filter((s, i) => hedef.has(i) && s.veri && !s.tekrar && !atlanan.has(i));
     if (!secilen.length) return;
     let sonuc: any;
-    guncelle((eski: any) => (sonuc = topluEkle(eski, secilen.map((s) => ({ veri: s.veri, kisi: kisiBilgisi(s.veri, s.p) }))), sonuc.d));
+    guncelle((eski: any) => (sonuc = topluEkle(eski, secilen.map((s) => ({ veri: s.veri, kisi: kisiBilgisi(s.veri, s.p), not: ozetNotu(s) }))), sonuc.d));
     konumOgren(secilen);
     const talep = secilen.filter((s) => s.veri.tip === "TALEP").length;
     const m = `${secilen.length} kayıt eklendi${sonuc?.yeniKisi ? `, ${sonuc.yeniKisi} yeni kişi` : ""}`;
@@ -368,7 +381,6 @@ Yalnızca şu JSON'u döndür: {"hedef":"PORTFOY|TALEP","aileler":["DEPO|URETIM|
   const eksikler = yorum && !ai ? [...new Set(yorum.parcalar.flatMap((p) => ((p.guven ?? 100) < esik ? p.eksikler ?? [] : [])))].slice(0, 5) : [];
   const [genis, setGenis] = useState(false);
   const satirSayisi = Math.min(metin.split("\n").length + Math.floor(metin.length / 60), 40);
-  const ornekler = ORNEKLER(ORNEK_TOPLANTI_NOTU);
 
   const Rozet = ({ s }: { s: Satir }) => <Pill ton={DURUM[s.durum][0]}>{DURUM[s.durum][1]}</Pill>;
   const Ozellikler = ({ s }: { s: Satir }) => {
@@ -403,12 +415,6 @@ Yalnızca şu JSON'u döndür: {"hedef":"PORTFOY|TALEP","aileler":["DEPO|URETIM|
             {satirSayisi > 3 && <button type="button" className="ai-ikon" aria-label={genis ? "Metin kutusunu küçült" : "Metin kutusunu büyüt"} title={genis ? "Küçült" : "Büyüt"} onClick={() => setGenis(!genis)}>{genis ? "▴" : "▾"}</button>}
             <span className="ai-sayac">{metin.length > 200 ? `${metin.length.toLocaleString("tr-TR")} karakter` : ""}</span>
             <button className="ai-git" disabled={!metin.trim() || yukleniyor} onClick={() => calistir()} aria-label="Yorumla">{yukleniyor ? "…" : "Gönder"}</button>
-          </div>
-        </div>
-        <div className="ai-alt">
-          <div className="ai-oneriler">
-            <span className="ai-ornek-et">Örnek:</span>
-            {ornekler.map(([ad, m]) => <button key={ad} className="ai-oneri" onClick={() => { setMetin(m); calistir(m); }}>{ad}</button>)}
           </div>
         </div>
       </div>
@@ -504,7 +510,7 @@ Yalnızca şu JSON'u döndür: {"hedef":"PORTFOY|TALEP","aileler":["DEPO|URETIM|
                 <IslemPill islem={tek.taslak.islemTipi} />
                 {tek.taslak.aciliyet === "ACIL" && <Pill ton="kotu">Acil</Pill>}
               </div>
-              {tek.tekrar && (kayitliKayit(tek) ? <button className="btn kucuk" onClick={() => git({ ad: "detay", id: kayitliKayit(tek)!.id })}>Zaten kayıtlı · kayda git</button> : <Pill>Zaten kayıtlı</Pill>)}
+              {tek.tekrar && (kayitliKayit(tek) ? <span className="satir sar"><button className="btn kucuk" id="ozet-notlara" onClick={() => notlaraEkle(tek)}>Özeti notlara ekle</button><button className="btn kucuk" onClick={() => git({ ad: "detay", id: kayitliKayit(tek)!.id })}>Zaten kayıtlı · kayda git</button></span> : <Pill>Zaten kayıtlı</Pill>)}
             </div>
             <h3 className="oz-baslik">{tek.veri ? baslikOf(tek.veri) : tek.taslak.baslik}</h3>
             <div className="kaynak-satir"><span className="ipucu">Kaynak</span><KaynakSecici deger={kaynakOf(tek.veri ?? tek.taslak)} degis={(k) => setKaynakS({ 0: k })} /></div>
@@ -535,6 +541,7 @@ Yalnızca şu JSON'u döndür: {"hedef":"PORTFOY|TALEP","aileler":["DEPO|URETIM|
               <button className="btn birincil genis-btn" disabled={!tek.veri || tek.tekrar} onClick={() => tekKaydet(tek)}>{tek.taslak.tip === "TALEP" ? "Talebi kaydet" : "Portföyü kaydet"}</button>
               <button className="btn" onClick={() => git({ ad: "form", tip: tek.taslak.tip, taslak: tek.veri ?? tek.taslak, geri: GERI })}>Düzenle</button>
             </div>
+            {tek.veri && !tek.tekrar && <p className="ipucu">Kaydedince metnin önemli kısımları özet olarak kaydın "Görüşmeler ve notlar" bölümüne eklenir.</p>}
           </div>
         </div>
       )}
@@ -591,6 +598,7 @@ Yalnızca şu JSON'u döndür: {"hedef":"PORTFOY|TALEP","aileler":["DEPO|URETIM|
                 <div className="cs-alt">
                   {!s.tekrar && !atl && <KaynakSecici kucuk deger={kaynakOf(v)} degis={(k) => setKaynakS({ ...kaynakS, [i]: k })} />}
                   <button className="link-btn" onClick={() => setAcik(acik === i ? null : i)}>{acik === i ? "Metni gizle" : "Metni göster"}</button>
+                  {s.tekrar && kayitliKayit(s) && <button className="link-btn" onClick={() => notlaraEkle(s)}>Özeti notlara ekle</button>}
                   {!s.tekrar && !atl && <button className="link-btn" onClick={() => git({ ad: "form", tip: v.tip, taslak: s.veri ?? s.taslak, geri: GERI })}>Düzenle</button>}
                   {!s.tekrar && !atl && <button className="link-btn" onClick={() => { setAtlanan(new Set([...atlanan, i])); setSecili((o: Set<number>) => { const n = new Set(o); n.delete(i); return n; }); }}>Atla</button>}
                   {atl && <button className="link-btn" onClick={() => { const n = new Set(atlanan); n.delete(i); setAtlanan(n); }}>Geri al</button>}

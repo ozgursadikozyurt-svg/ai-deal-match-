@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.52 · 11 Aralık 2026 (v3.14'ten)
+ * Anahtar CRM v3.53 · 15 Aralık 2026 (v3.14'ten)
  * v3.20: davet bağlantısıyla katılma (?davet=KOD), açılışta /api/oturum (rol, plan, yetkiler), hesabı olmayana anlaşılır mesaj.
  * Canlı giriş noktası (dist/canli/uygulama.html): giriş → ilk kurulum denetimi → sunucudan durum → aynı demo ekranları, veri sunucuda.
  */
@@ -125,6 +125,9 @@ function KayitOl({ o, eposta, bitti }: { o: OturumYoneticisi; eposta?: string; b
   </section></Cerceve>;
 }
 
+/** v3.53 — açılış hızı: kayıt sayfası büyüklüğü (sunucu en fazla 200 verir) ve aynı anda kaç sayfa istenir */
+export const KAYIT_PARCA = 150, KAYIT_ESZAMANLI = 4;
+
 function Canli({ cfg }: { cfg: Yapilandirma }) {
   const o = useRef(new OturumYoneticisi(cfg)).current;
   const [faz, setFaz] = useState<Faz>({ ad: "aciliyor" });
@@ -143,8 +146,53 @@ function Canli({ cfg }: { cfg: Yapilandirma }) {
         davetTemizle();
         if (!dr.ok && dr.status !== 409) { o.cikis(); return setFaz({ ad: "giris", mesaj: dj?.mesaj ?? "Davet kabul edilemedi" }); }
       }
-      // v3.40 — parçalı açılış: önce küçük "diğer" parça (eşleşme takibi + ayarlar; aynı zamanda oturum denetimi), sonra kayıtlar ve kişiler sayfa sayfa.
-      // Tek büyük istek Cloudflare ücretsiz planın işlemci sınırını aşıyordu (günde 100+ kez 503).
+      // v3.40 — parçalı açılış (tek büyük istek eski Cloudflare planında işlemci sınırını aşıyordu).
+      // v3.53 — HIZ: kayıtlar artık 60'arlı ve sırayla değil (33 istek, ~13 sn), 150'şerli ve 4'er paralel gelir; "diğer" parça,
+      // kayıtların ilk sayfası ve kişiler AYNI ANDA istenir. İlk kayıt sayfası toplamı söyler, kalan sayfalar ona göre dağıtılır.
+      const sayfaGetir = async (parca: "kayit" | "kisi", atla: number, ek: string): Promise<any> => {
+        let son = "";
+        for (let deneme = 0; deneme < 3; deneme++) {
+          if (deneme) await new Promise((x) => setTimeout(x, 400 * deneme));
+          const rr = await api(`/api/durum?parca=${parca}&atla=${atla}${ek}`);
+          if (rr.ok) return rr.json();
+          son = (await rr.json().catch(() => ({})))?.mesaj ?? `Sunucu ${rr.status}`;
+          if (rr.status === 401 || rr.status === 403) break;
+        }
+        throw new Error(son || "Veriler alınamadı");
+      };
+      const sayfalar = async (parca: "kayit" | "kisi", anahtar: "kayitlar" | "kisiler", ek = "", basla = 0): Promise<any[]> => {
+        const hepsi: any[] = [];
+        for (let atla: number | null = basla; atla != null;) { const j = await sayfaGetir(parca, atla, ek); hepsi.push(...(j[anahtar] ?? [])); atla = typeof j.sonraki === "number" ? j.sonraki : null; }
+        return hepsi;
+      };
+      const kayitlariGetir = async (): Promise<any[]> => {
+        const ek = `&al=${KAYIT_PARCA}`;
+        const ilk = await sayfaGetir("kayit", 0, ek);
+        const hepsi: any[] = [...(ilk.kayitlar ?? [])];
+        if (typeof ilk.sonraki !== "number") return hepsi;
+        if (typeof ilk.toplam !== "number") return [...hepsi, ...(await sayfalar("kayit", "kayitlar", ek, ilk.sonraki))]; // eski sunucu: sırayla
+        const atlamalar: number[] = [];
+        for (let a = ilk.sonraki; a < ilk.toplam; a += KAYIT_PARCA) atlamalar.push(a);
+        const sonuc: any[][] = new Array(atlamalar.length);
+        let sira = 0, sonSonraki: number | null = null;
+        await Promise.all(Array.from({ length: Math.min(KAYIT_ESZAMANLI, atlamalar.length) }, async () => {
+          while (sira < atlamalar.length) {
+            const n = sira++;
+            const j = await sayfaGetir("kayit", atlamalar[n], ek);
+            sonuc[n] = j.kayitlar ?? [];
+            if (n === atlamalar.length - 1) sonSonraki = typeof j.sonraki === "number" ? j.sonraki : null;
+          }
+        }));
+        for (const p of sonuc) hepsi.push(...p);
+        if (sonSonraki != null) hepsi.push(...(await sayfalar("kayit", "kayitlar", ek, sonSonraki))); // açılış sırasında eklenen kayıt
+        // sayfa sınırında kayma olursa (o anda eklenen / silinen kayıt) çift gelen kayıt bir kez tutulur
+        const gorulen = new Set<string>();
+        return hepsi.filter((k) => (gorulen.has(k.id) ? false : (gorulen.add(k.id), true)));
+      };
+      const sessiz = <T,>(p: Promise<T>) => { p.catch(() => {}); return p; };
+      const kayitP = sessiz(kayitlariGetir());
+      // v3.41 — kişilerin yalnızca talep / portföye bağlı olanları açılışta gelir (ilgili=1); rehberin geri kalanı "Devam et" ile (demo/kisi-parca.ts)
+      const kisiP = sessiz(sayfalar("kisi", "kisiler", `&ilgili=1&al=${KISI_PARCA_ADEDI}`));
       let r = await api("/api/durum?parca=diger");
       if (r.status === 401 || r.status === 403) {
         const j: any = await r.json().catch(() => ({}));
@@ -154,24 +202,9 @@ function Canli({ cfg }: { cfg: Yapilandirma }) {
       }
       if (!r.ok) { const j: any = await r.json().catch(() => ({})); throw new Error(j?.mesaj ?? `Sunucu ${r.status}`); }
       const diger = await r.json();
-      const sayfalar = async (parca: "kayit" | "kisi", anahtar: "kayitlar" | "kisiler", ek = ""): Promise<any[]> => {
-        const hepsi: any[] = [];
-        for (let atla: number | null = 0; atla != null;) {
-          let j: any = null, son = "";
-          for (let deneme = 0; deneme < 3 && !j; deneme++) {
-            if (deneme) await new Promise((x) => setTimeout(x, 400 * deneme));
-            const rr = await api(`/api/durum?parca=${parca}&atla=${atla}${ek}`);
-            if (rr.ok) j = await rr.json(); else son = (await rr.json().catch(() => ({})))?.mesaj ?? `Sunucu ${rr.status}`;
-          }
-          if (!j) throw new Error(son || "Veriler alınamadı");
-          hepsi.push(...(j[anahtar] ?? [])); atla = typeof j.sonraki === "number" ? j.sonraki : null;
-        }
-        return hepsi;
-      };
-      // eski sunucu (parçasız) her şeyi tek seferde döndürür: o zaman ek istek atılmaz
-      // v3.41 — kişilerin yalnızca talep / portföye bağlı olanları açılışta gelir (ilgili=1); rehberin geri kalanı "Devam et" ile (demo/kisi-parca.ts)
+      // eski sunucu (parçasız) her şeyi tek seferde döndürür: o zaman paralel isteklerin sonucu kullanılmaz
       const tamSunucu = Array.isArray(diger.kayitlar) && Array.isArray(diger.kisiler);
-      const sunucu = tamSunucu ? diger : { ...diger, ...Object.fromEntries(await Promise.all([sayfalar("kayit", "kayitlar").then((x) => ["kayitlar", x]), sayfalar("kisi", "kisiler", `&ilgili=1&al=${KISI_PARCA_ADEDI}`).then((x) => ["kisiler", x])])) };
+      const sunucu = tamSunucu ? diger : { ...diger, kayitlar: await kayitP, kisiler: await kisiP };
       REHBER.toplam = tamSunucu ? null : (typeof diger.kisiToplam === "number" ? diger.kisiToplam : null);
       REHBER.sonraki = tamSunucu || (REHBER.toplam != null && (sunucu as any).kisiler.length >= REHBER.toplam) ? null : 0;
       REHBER.yukluyor = null; REHBER.hata = null;

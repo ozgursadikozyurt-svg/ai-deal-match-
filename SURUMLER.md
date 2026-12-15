@@ -5,6 +5,32 @@
 > Bu dosya `src/lib/surum.ts`'ten otomatik üretilir (`npm run demo`). Elle düzenlemeyin.
 > Dağıtılan dosyaların adı `ad_v<sürüm>_<gün><Ay><yıl>` biçimindedir (örn. `schema_v3.2_30Eylul2026.prisma`).
 
+## v3.53 · 15 Aralık 2026 — Hızlı açılış (~15 sn → ~3 sn) · Anahtar AI özetleri kaydın notlarına · örnek düğmeleri kalktı
+
+- Açılış hızı: kayıtlar 60'arlı ve sırayla (yaklaşık 1.960 kayıt için 33 istek, ~13 sn) değil, 150'şerli ve 4'er paralel gelir; ayarlar, kayıtlar ve kişiler aynı anda istenir. Uygulama dosyası da küçüldü (2,7 MB → 2,1 MB). Açılış birkaç saniyeye iner.
+- Anahtar AI kutusundan kaydedilen her portföy / talebin "Görüşmeler ve notlar" bölümüne metnin önemli kısımlarının özeti yazılır: kaynak, künye (fiyat · m² · konum · kişi), önemli cümleler (fiyat / pazarlık, tapu / iskân, ödeme, tır girişi, yükseklik…), notlar ve kontrol uyarıları. Yapay zekâ çağırmaz.
+- Metin zaten kayıtlı bir kayda aitse "Özeti notlara ekle" düğmesi o kaydın notlarına ekler (aynı özet ikinci kez yazılmaz). Çoklu listede de "Zaten kayıtlı" satırlarda aynı bağlantı var.
+- Kutunun altındaki örnek düğmeleri (Soru sor, Portal ilan sayfası, WhatsApp sohbeti, Toplantı notu, Tek talep, Yeni kişi) kaldırıldı.
+
+**Demo'da test edilecekler**
+
+- [ ] Uygulamayı kapatıp açın: ana sayfa eskisinden çok daha hızlı gelmeli.
+- [ ] Ana sayfadaki Anahtar AI kutusuna bir WhatsApp ilanı yapıştırın › Gönder › Portföyü kaydet › kaydın "Görüşmeler ve notlar" bölümünde "✦ Anahtar AI" ile başlayan özet notu görünmeli.
+- [ ] Aynı metni yeniden yapıştırın › "Özeti notlara ekle": ilk seferde "zaten var" uyarısı çıkmalı (aynı özet iki kez yazılmaz).
+- [ ] Kutunun altında artık "Örnek:" düğmeleri olmamalı.
+
+## v3.52 · 11 Aralık 2026 — Yapay zekâ "503 / yoğunluk" hatasında yeniden dener ve yedek modele geçer; içe aktarmada yarım kalan iş kaybolmaz
+
+- Sorun: "Kontrol gerekenleri yapay zekâyla yeniden oku" Google'ın "This model is currently experiencing high demand" (503) yanıtında hemen duruyordu. Hata bizde değil, Google'ın gemini-3.5-flash-lite modeli o anda aşırı yoğundu; ama kod hiç yeniden denemiyordu.
+- Sunucu artık geçici hatada (503, 500, 502, 504, zaman aşımı, 429 dakika sınırı) aynı modeli 2,5 sn sonra bir kez daha dener; yine olmazsa sırayla yedek Gemini modellerine geçer: gemini-3.5-flash → gemini-2.5-flash-lite → gemini-2.5-flash (Google'da yoğunluk ve kota model başınadır). Hesapta olmayan yedek model atlanır. Ayarlar değişmez. Aynı koruma Polaris yapay zekâsında ve tek ilan yorumlamada da var.
+- İçe aktarmada her paket (10 mesaj) için ayrıca 15 sn ve 40 sn bekleyip yeniden dener; beklerken ekranda "Yapay zekâ şu an yoğun — 15 sn sonra yeniden deneniyor (paket 3/11)" yazar.
+- Düzeltme: yapay zekâ yarıda kalınca işlenmemiş mesajların kural okuması listeden düşüyor, sonraki denemede o mesajlar bir daha gönderilmiyordu. Artık kural adayı yalnızca o paketin yapay zekâ sonucu gelince değişir; düğmeye yeniden basınca yalnızca kalan mesajlar gider.
+
+**Demo'da test edilecekler**
+
+- [ ] WhatsApp içe aktarma › "Kontrol gerekenleri yapay zekâyla yeniden oku": 102 mesaj 11 paket halinde işlenmeli. Google yoğunsa ekranda bekleme yazısı görünür, iş kendiliğinden sürer.
+- [ ] Yine de durursa: "Kontrol gerekli" listesindeki işlenmemiş mesajlar yerinde durmalı; birkaç dakika sonra düğmeye yeniden basın, işlenmiş paketler tekrar gönderilmez (sayaç kalan mesaj sayısını gösterir).
+
 ## v3.51 · 8 Aralık 2026 — Dosyalar sekmesi düzeldi + Drive / Dropbox / WeTransfer bağlantısı ekleme
 
 - Düzeltme: canlıda dosya yüklemek "Depo 400" hatası veriyordu. Sebep: Supabase'de "belge" kovası açılmamıştı; kod, Supabase'in "kova yok" yanıtını tanımadığı için kendiliğinden açamadı. Kova açıldı; kod artık 400 / 404'te kovayı açmayı dener.

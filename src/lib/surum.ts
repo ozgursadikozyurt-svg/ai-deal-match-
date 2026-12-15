@@ -1,13 +1,13 @@
 /**
- * Anahtar CRM v3.52 · 11 Aralık 2026
+ * Anahtar CRM v3.53 · 15 Aralık 2026
  * Sürüm bilgisinin TEK kaynağı. Demo ekranındaki sürüm etiketi, "Bu sürümde neler var" paneli
  * ve kök dizindeki SURUMLER.md bu dosyadan üretilir (npm run demo).
  * Yeni sürümde: SURUM + TARIH güncellenir, SURUM_GECMISI'nin BAŞINA yeni kayıt eklenir.
  */
-export const SURUM = "3.52";
-export const TARIH = "11 Aralık 2026";
+export const SURUM = "3.53";
+export const TARIH = "15 Aralık 2026";
 /** Dosya adlarında kullanılan biçim: schema_v3.5_30Eylul2026 */
-export const DOSYA_EKI = "v3.52_11Aralik2026";
+export const DOSYA_EKI = "v3.53_15Aralik2026";
 
 export interface SurumKaydi {
   surum: string;
@@ -19,6 +19,23 @@ export interface SurumKaydi {
 }
 
 export const SURUM_GECMISI: SurumKaydi[] = [
+  {
+    surum: "3.53",
+    tarih: "15 Aralık 2026",
+    baslik: "Hızlı açılış (~15 sn → ~3 sn) · Anahtar AI özetleri kaydın notlarına · örnek düğmeleri kalktı",
+    degisenler: [
+      "Açılış hızı: kayıtlar 60'arlı ve sırayla (yaklaşık 1.960 kayıt için 33 istek, ~13 sn) değil, 150'şerli ve 4'er paralel gelir; ayarlar, kayıtlar ve kişiler aynı anda istenir. Uygulama dosyası da küçüldü (2,7 MB → 2,1 MB). Açılış birkaç saniyeye iner.",
+      "Anahtar AI kutusundan kaydedilen her portföy / talebin \"Görüşmeler ve notlar\" bölümüne metnin önemli kısımlarının özeti yazılır: kaynak, künye (fiyat · m² · konum · kişi), önemli cümleler (fiyat / pazarlık, tapu / iskân, ödeme, tır girişi, yükseklik…), notlar ve kontrol uyarıları. Yapay zekâ çağırmaz.",
+      "Metin zaten kayıtlı bir kayda aitse \"Özeti notlara ekle\" düğmesi o kaydın notlarına ekler (aynı özet ikinci kez yazılmaz). Çoklu listede de \"Zaten kayıtlı\" satırlarda aynı bağlantı var.",
+      "Kutunun altındaki örnek düğmeleri (Soru sor, Portal ilan sayfası, WhatsApp sohbeti, Toplantı notu, Tek talep, Yeni kişi) kaldırıldı.",
+    ],
+    testEt: [
+      "Uygulamayı kapatıp açın: ana sayfa eskisinden çok daha hızlı gelmeli.",
+      "Ana sayfadaki Anahtar AI kutusuna bir WhatsApp ilanı yapıştırın › Gönder › Portföyü kaydet › kaydın \"Görüşmeler ve notlar\" bölümünde \"✦ Anahtar AI\" ile başlayan özet notu görünmeli.",
+      "Aynı metni yeniden yapıştırın › \"Özeti notlara ekle\": ilk seferde \"zaten var\" uyarısı çıkmalı (aynı özet iki kez yazılmaz).",
+      "Kutunun altında artık \"Örnek:\" düğmeleri olmamalı.",
+    ],
+  },
   {
     surum: "3.52",
     tarih: "11 Aralık 2026",

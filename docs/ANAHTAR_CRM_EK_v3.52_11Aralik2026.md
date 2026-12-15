@@ -17,7 +17,7 @@ Kayıtlar: 11 Aralık 13:25–13:27 arası 4 deneme, hepsi `POST /api/ai/json` �
 `tests/v352.test.ts` (6). Tam takım 622 test: 621 geçti, 0 hata.
 
 ## Yayın durumu
-Dal: `v3.52-ai-yeniden-dene` (main'e alınması onay bekliyor). Migration yok; main'e alınınca Cloudflare ve Supabase fonksiyonu kendiliğinden yayınlanır.
+✔ 11 Aralık 2026 13:35 canlıya alındı (main `2bbe3d9`). Sunucu "Ayakta mı?" ✔, uçtan uca anahtarcrm.com → Supabase → veritabanı ✔.
 
 ## Test (arayüzden)
 İçe aktarma › "Kontrol gerekenleri yapay zekâyla yeniden oku": paketler ilerlemeli. Google yoğunsa "Yapay zekâ şu an yoğun — 15 sn sonra yeniden deneniyor (paket 3/11)" yazar. Yine durursa birkaç dakika sonra aynı düğmeye basın; sayı kalan mesajları gösterir.

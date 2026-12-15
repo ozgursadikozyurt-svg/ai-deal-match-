@@ -1,4 +1,4 @@
-// Anahtar CRM v3.52 · 11 Aralık 2026
+// Anahtar CRM v3.53 · 15 Aralık 2026
 // GET /api/ayarlar → { ttl, ai, paylasim, calismaIli, yilHedefi, aiAnahtarVar }
 // PUT /api/ayarlar { ttl?, ai?, paylasim?, calismaIli?, yilHedefi? } → yalnızca gönderilenler güncellenir.
 //   ttl: varsayılan geçerlilik süreleri (yeni kayıtlara uygulanır; mevcutlar değişmez)

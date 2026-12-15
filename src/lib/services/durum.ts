@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.52 · 11 Aralık 2026 (v3.14'ten)
+ * Anahtar CRM v3.53 · 15 Aralık 2026 (v3.14'ten)
  * AŞAMA 7 — Canlı sürümün veri köprüsü. Arayüz (demo ile aynı ekranlar) tüm durumu tek seferde okur
  * (`durumGetir`), değişiklikleri parça parça yazar (`degisiklikUygula`). Veritabanı ilişkisel kalır:
  * Notion/Google senkronu, toplu giriş, dışa aktarma ve eşleştirme servisleri aynı tablolarla çalışmaya devam eder.
@@ -112,8 +112,12 @@ export async function durumParcasiGetir(prisma: PrismaClient, parca: "kayit" | "
     return { kisiler: satirlar.map(kisiSatiri), sonraki: satirlar.length === take ? skip + take : null };
   }
   const take = Math.min(Math.max(1, Math.floor(al ?? DURUM_KAYIT_PARCA) || DURUM_KAYIT_PARCA), 200);
-  const satirlar = await prisma.kayit.findMany({ include: KAYIT_INCLUDE, orderBy: [{ createdAt: "desc" }, { id: "asc" }], skip, take });
-  return { kayitlar: satirlar.map(kayitCikti), sonraki: satirlar.length === take ? skip + take : null };
+  // v3.53 — ilk parça (atla=0) toplam kayıt sayısını da verir: arayüz kalan parçaları sırayla değil, aynı anda ister (açılış ~15 sn → ~3 sn)
+  const [satirlar, toplam] = await Promise.all([
+    prisma.kayit.findMany({ include: KAYIT_INCLUDE, orderBy: [{ createdAt: "desc" }, { id: "asc" }], skip, take }),
+    skip === 0 ? prisma.kayit.count() : Promise.resolve(null),
+  ]);
+  return { kayitlar: satirlar.map(kayitCikti), sonraki: satirlar.length === take ? skip + take : null, ...(toplam != null ? { toplam } : {}) };
 }
 
 // ───────── Yazma ─────────

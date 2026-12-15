@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.52 · 11 Aralık 2026
+ * Anahtar CRM v3.53 · 15 Aralık 2026
  * v3.9 — akıllı metin yorumlayıcı (önce anla, sonra ayır), çekirdek düzeltmeleri ve yeni demo ekranları.
  */
 import { test } from "node:test";
@@ -125,7 +125,9 @@ test("ad ve sürüm günlüğü: Anahtar CRM, v3.9 kaydı duruyor", () => {
 
 test("ekranlar: akıllı kutu, veri girişi (3 sekme), yeni eşleşme kartı, eşleştirme tercihleri; kaldırılanlar yok", () => {
   const ana = ciz(React.createElement(AnaSayfa));
-  for (const s of ["Anahtar AI", "Portal ilan sayfası", "WhatsApp sohbeti", 'class="es2 ']) assert.ok(ana.includes(s), s);
+  for (const s of ["Anahtar AI", 'class="es2 ']) assert.ok(ana.includes(s), s);
+  // v3.53 — kutunun altındaki örnek düğmeleri (Portal ilan sayfası, WhatsApp sohbeti…) kaldırıldı
+  for (const s of ['class="ai-oneri"', "Portal ilan sayfası", "WhatsApp sohbeti"]) assert.ok(!ana.includes(s), s);
   for (const s of ["Bu sürümde test edin", "kayıt önizlemesi", "Anakey"]) assert.ok(!ana.includes(s), s);
   assert.match(ciz(React.createElement(AkilliKutu, { gomulu: true })), /ai-metin-veri/);
   const v = ciz(React.createElement(VeriGirisi, {}));
