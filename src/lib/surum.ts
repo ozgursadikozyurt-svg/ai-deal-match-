@@ -22,20 +22,23 @@ export const SURUM_GECMISI: SurumKaydi[] = [
   {
     surum: "3.53",
     tarih: "15 Aralık 2026",
-    baslik: "Hızlı açılış (~15 sn → ~3 sn) · Anahtar AI özetleri kaydın notlarına · örnek düğmeleri kalktı",
+    baslik: "Hızlı açılış (~15 sn → ~3 sn) · Anahtar AI özeti Açıklama'ya, kişi kartına · formda \"Kaynak ayrıntıları\" kapalı",
     degisenler: [
-      "Açılış hızı: kayıtlar 60'arlı ve sırayla (yaklaşık 1.960 kayıt için 33 istek, ~13 sn) değil, 150'şerli ve 4'er paralel gelir; ayarlar, kayıtlar ve kişiler aynı anda istenir. Uygulama dosyası da küçüldü (2,7 MB → 2,1 MB). Açılış birkaç saniyeye iner.",
-      "Anahtar AI kutusundan kaydedilen her portföy / talebin \"Görüşmeler ve notlar\" bölümüne metnin önemli kısımlarının özeti yazılır: kaynak, künye (fiyat · m² · konum · kişi), önemli cümleler (fiyat / pazarlık, tapu / iskân, ödeme, tır girişi, yükseklik…), notlar ve kontrol uyarıları. Yapay zekâ çağırmaz.",
-      "Metin zaten kayıtlı bir kayda aitse \"Özeti notlara ekle\" düğmesi o kaydın notlarına ekler (aynı özet ikinci kez yazılmaz). Çoklu listede de \"Zaten kayıtlı\" satırlarda aynı bağlantı var.",
+      "Açılış hızı: kayıtlar 60'arlı ve sırayla (yaklaşık 1.960 kayıt için 33 istek, ~13 sn) değil, 150'şerli ve 4'er paralel gelir; ayarlar, kayıtlar ve kişiler aynı anda istenir. Uygulama dosyası da küçüldü (2,7 MB → 2,1 MB).",
+      "Anahtar AI kutusundan kaydedilen portföy / talebin AÇIKLAMA alanına (kartta kısaca, detayda tamamı) metnin önemli kısımları yazılır: fiyat / pazarlık, tapu / iskân, ödeme, tır girişi, yükseklik gibi cümleler ve jargon notları (krediye uygun, takasa açık…). \"Görüşmeler ve notlar\"a bir şey yazılmaz. Yapay zekâ çağırmaz.",
+      "Metindeki kişi adı / telefonu kişi kartına girer (telefon kayıtlıysa mevcut kişi kullanılır) ve kayda kişi olarak bağlanır.",
+      "Metin zaten kayıtlı bir kayda aitse \"Açıklamaya ekle\": özeti o kaydın açıklamasına ekler (aynısı varsa eklemez) ve kişiyi bağlı değilse bağlar.",
+      "Portföy / talep formunda İlk kaynak, Kampanya / liste, İlan sahibi ve Havuz alanları kapalı \"Kaynak ayrıntıları\" bölümüne alındı (başlıkta seçili değerler görünür; veri korunur). \"Kaynak\" seçimi açıkta kalır, ilan sahibi ve havuzu zaten o ayarlar.",
       "Kutunun altındaki örnek düğmeleri (Soru sor, Portal ilan sayfası, WhatsApp sohbeti, Toplantı notu, Tek talep, Yeni kişi) kaldırıldı.",
     ],
     testEt: [
       "Uygulamayı kapatıp açın: ana sayfa eskisinden çok daha hızlı gelmeli.",
-      "Ana sayfadaki Anahtar AI kutusuna bir WhatsApp ilanı yapıştırın › Gönder › Portföyü kaydet › kaydın \"Görüşmeler ve notlar\" bölümünde \"✦ Anahtar AI\" ile başlayan özet notu görünmeli.",
-      "Aynı metni yeniden yapıştırın › \"Özeti notlara ekle\": ilk seferde \"zaten var\" uyarısı çıkmalı (aynı özet iki kez yazılmaz).",
-      "Kutunun altında artık \"Örnek:\" düğmeleri olmamalı.",
+      "Anahtar AI kutusuna adı ve telefonu olan bir ilan yapıştırın › Gönder › Portföyü kaydet › kaydın Açıklama'sında ilanın önemli cümleleri, Kişiler bölümünde o kişi görünmeli; \"Görüşmeler ve notlar\" boş kalmalı.",
+      "Aynı metni yeniden yapıştırın › \"Açıklamaya ekle\": \"zaten var\" uyarısı çıkmalı (aynı özet iki kez yazılmaz).",
+      "Bir portföyü düzenleyin: Kaynak seçimi açıkta, altında kapalı \"Kaynak ayrıntıları\" bölümü olmalı.",
     ],
   },
+
   {
     surum: "3.52",
     tarih: "11 Aralık 2026",

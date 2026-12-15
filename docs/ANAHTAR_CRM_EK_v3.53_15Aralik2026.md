@@ -1,7 +1,8 @@
 # Anahtar CRM — EK v3.53 · 15 Aralık 2026
 
 ## İstekler
-1. Anahtar AI kutusuna yazılan işlerde önemli kısımlar özet hâlinde portföyün notlar bölümüne aktarılsın.
+1. Anahtar AI kutusuna yazılan işlerde önemli kısımlar özet hâlinde aktarılsın → Açıklama'ya ("Görüşmeler ve notlar"a değil); kişi adı / telefonu kişi kartına girip kayda bağlansın.
+1b. Formdaki Kaynak / İlk kaynak / Kampanya / İlan sahibi / Havuz ne işe yarıyor, gizlenebilir mi?
 2. Kutunun altındaki örnek düğmeleri (Soru sor, Portal ilan sayfası, WhatsApp sohbeti, Toplantı notu, Tek talep, Yeni kişi) kaldırılsın.
 3. İlk ana sayfa yüklemesi neden yavaş, hızlandırılsın.
 
@@ -17,28 +18,33 @@ Düzeltme:
 
 Yapılmayanlar (ileride): Türkiye mahalle listesi (364 KB, yalnızca Antalya dışı il seçilince gerekiyor) ve tam sürüm günlüğü (204 KB) hâlâ uygulama dosyasında. Ayrı dosyaya almak ~150 KB (gzip) daha kazandırır, ama konum çözümleyicinin eşzamansız olmasını gerektirir.
 
-## 1. Anahtar AI → kaydın notlarına özet
-- `src/lib/domain/ozet-notu.ts` → `ozetNotuOlustur`: kural tabanlı (yapay zekâ çağırmaz). Biçim:
+## 1. Anahtar AI → kaydın Açıklama'sına özet + kişi kartı
+(İlk taslakta özet "Görüşmeler ve notlar"a gidiyordu; Özgür'ün isteğiyle Açıklama'ya taşındı.)
+- `src/lib/domain/ozet-notu.ts` → `aciklamaOzeti`: kural tabanlı (yapay zekâ çağırmaz). Yalnızca ilanın kendi bilgileri:
   ```
-  ✦ Anahtar AI · Emlak grubu
-  8.500.000 TL · 450 m² · Kepez / Kuzeyyaka · Kişi: Ali Yılmaz 0532…
+  • Kepez Kuzeyyakada 450 m2 depo satılık, fiyat 8.500.000 TL pazarlık payı var.
   • Tapu kat irtifaklı, iskan bu ay çıkıyor.
   • Tır girişi var, yükseklik 9 metre.
   Not: krediye uygun
-  Kontrol: oda sayısı yok
   ```
-  Önemli cümle: fiyat / pazarlık / ödeme / kira / tapu / iskân / ruhsat / tahliye / acil / randevu / teknik (yükseklik, tır, kVA…) / tutar / m² geçen cümleler (en fazla 5, tekrarsız). WhatsApp satır başı (tarih, ad), selam ve yalnız telefon satırları atılır. Kısa tek cümle (ör. "Ali bey fiyatı 80 bine düşürdü") olduğu gibi alınır. Yapay zekâ özet verdiyse eklenir. En fazla 2.000 karakter.
-- `demo/ai-kutusu.tsx`: tek kayıt ("Portföyü / Talebi kaydet") ve toplu ekleme (`topluEkle(..., not)`) yeni kayda `notlar: [{ tur: "NOT", metin: özet }]` koyar → "Görüşmeler ve notlar"da görünür, sunucuya kayıtla birlikte gider (KayitNot).
-- Metin zaten kayıtlı bir kayda aitse: **"Özeti notlara ekle"** (tek kartta ve çoklu listede "Zaten kayıtlı" satırlarda). Aynı özet ikinci kez yazılmaz.
+  Önemli cümle: fiyat / pazarlık / ödeme / kira / tapu / iskân / ruhsat / tahliye / acil / randevu / teknik (yükseklik, tır, kVA…) / tutar / m² geçen cümleler (en fazla 5, tekrarsız). WhatsApp satır başı, selam, yalnız telefon satırları atılır. Kısa tek cümle olduğu gibi alınır. Yapay zekâ özeti varsa başa eklenir. Başlık, künye (fiyat / m² / konum zaten kendi alanlarında) ve kişi bilgisi YOK.
+- `aciklamayaBirlestir`: varsa eski açıklamanın altına eklenir; aynı özet zaten varsa dokunulmaz; en fazla 2.000 karakter (formdaki sınır).
+- `demo/ai-kutusu.tsx`: tek kayıt ve toplu eklemede `veri.aciklama` doldurulur; "Görüşmeler ve notlar"a bir şey yazılmaz.
+- Kişi: metindeki ad / telefon kişi kartına girer (`kisiEkle`; telefon kayıtlıysa mevcut kişi kullanılır, rol eklenir) ve kayda kişi olarak bağlanır (tek kayıtta ve toplu eklemede; bu davranış önceden de vardı, test eklendi). Kart altında hangi kişinin bağlanacağı yazar.
+- Metin zaten kayıtlı bir kayda aitse **"Açıklamaya ekle"** (tek kartta ve çoklu listede): özeti o kaydın açıklamasına ekler, kişi bağlı değilse kişi kartına girip bağlar.
+
+## 1b. Formda "Kaynak ayrıntıları" (kapalı)
+İlk kaynak, Kampanya / liste, İlan sahibi ve Havuz alanları kapalı `<details id="kaynak-ayrinti">` içine alındı; başlıkta seçili değerler yazar. "Kaynak" seçimi (Emlak grubu / Sahibinden / Portal / Kendi portföyüm) açıkta kalır: ilan sahibi + havuz + kanal onunla birlikte ayarlanır (`src/lib/domain/kaynak.ts`). Veri silinmedi; eşleştirme (havuz katmanı), yetki belgesi bölümü (yalnız Kendi portföyüm) ve ilk kaynak raporları aynen çalışır.
 
 ## 2. Örnek düğmeleri
 `ORNEKLER` ve "Örnek:" satırı kaldırıldı. (Veri girişi › Toplu'daki "Örnek toplantı notu" ve WhatsApp içe aktarmadaki örnek dosya düğmeleri yerinde.)
 
 ## Testler
-`tests/v353.test.ts` (5) + `tests/v353-db.test.ts` (1). `tests/v39.test.ts` örnek düğmelerinin yokluğunu denetleyecek biçimde güncellendi. Tam takım 628 test: 627 geçti, 0 hata.
+`tests/v353.test.ts` (7) + `tests/v353-db.test.ts` (1). `tests/v39.test.ts` örnek düğmelerinin yokluğunu denetleyecek biçimde güncellendi. Tam takım 629 test: 628 geçti, 0 hata.
 
 ## Test (arayüzden)
 1. Uygulamayı kapatıp açın → ana sayfa birkaç saniyede gelmeli.
-2. Anahtar AI kutusuna bir ilan yapıştır › Gönder › Portföyü kaydet → kaydın "Görüşmeler ve notlar"ında "✦ Anahtar AI" notu.
-3. Aynı metni yeniden yapıştır → "Özeti notlara ekle" → "zaten var".
+2. Anahtar AI kutusuna adı / telefonu olan bir ilan yapıştır › Gönder › Portföyü kaydet → Açıklama'da ilanın önemli cümleleri, Kişiler'de o kişi; "Görüşmeler ve notlar" boş.
+3. Aynı metni yeniden yapıştır → "Açıklamaya ekle" → "zaten var".
+3b. Bir portföyü düzenle → Kaynak açıkta, altında kapalı "Kaynak ayrıntıları".
 4. Kutunun altında "Örnek:" düğmeleri yok.

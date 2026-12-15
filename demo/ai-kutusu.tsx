@@ -7,8 +7,9 @@
  *   3) Kayıt(lar) → kural tabanlı ayrıştırma (ücretsiz) → açıklama + uyarılar + notlar → tek kayıt kartı ya da çoklu liste → Kaydet.
  *   4) "Yapay zekâ yorumlasın": kullanıcı isterse (ya da güven düşükse önerilir) metin yapay zekâya yorumlatılır (1 istek).
  * Aynı metin ikinci kez gelirse yapay zekâ çağrılmaz; havuzda kayıtlı metin / kayıt "Zaten var" olur.
- * v3.53 — Kaydedilen her kayda metnin ÖNEMLİ kısımları özet notu olarak "Görüşmeler ve notlar"a düşer (src/lib/domain/ozet-notu.ts);
- *   zaten kayıtlı olana "Özeti notlara ekle" ile eklenir. Kutunun altındaki örnek düğmeleri kaldırıldı.
+ * v3.53 — Kutunun altındaki örnek düğmeleri kaldırıldı.
+ * v3.53 — Metnin ÖNEMLİ kısımları özet olarak kaydın AÇIKLAMA alanına yazılır (kartta kısaca, detayda tamamı; "Görüşmeler ve notlar"a
+ *   girmez). Kişi adı / telefonu kişi kartına girer ve kayda bağlanır. Zaten kayıtlı olana "Açıklamaya ekle" (kişiyi de bağlar).
  * v3.24 — Çoklu sonuçta WhatsApp içe aktarmadaki "Gözden geçir ve onayla" süzgeçleri (durum · portföy/talep · satılık/kiralık),
  *   hazır olanlar en üstte, "Hazır olanların tümünü ekle / Tümünü seç / Seçilenleri ekle / Seçilenleri atla". Eklenenler listede
  *   "Eklenen / atlanan" olarak kalır (kalan kayıtlar kaybolmaz). Her kayıtta Kaynak seçimi (Emlak grubu · Sahibinden · Portal · Kendi portföyüm).
@@ -39,8 +40,7 @@ import { telNormalize } from "./form";
 import { kaynakOf, kaynakUygula, KAYNAK_SECIMLERI, KAYNAK_SECIM_ETIKET, type KaynakSecimi } from "../src/lib/domain/kaynak";
 import { sohbetKaynagiUygula, kimlikKur } from "../src/lib/domain/sohbet-kaynagi";
 import { KaynakSecici } from "./kaynak-secici";
-import { ozetNotuOlustur, ozetZatenVarMi } from "../src/lib/domain/ozet-notu";
-import type { KayitNotu } from "./depo";
+import { aciklamaOzeti, aciklamayaBirlestir } from "../src/lib/domain/ozet-notu";
 
 /** Çözücü sonucunu filtre konumuna çevir */
 export function konumOnerileri(ifadeler: string[]): KonumOnerisi[] {
@@ -302,30 +302,31 @@ Yalnızca şu JSON'u döndür: {"hedef":"PORTFOY|TALEP","aileler":["DEPO|URETIM|
     guncelle((x: any) => ({ ...x, adaylar: eksik.reduce((a, s) => adaylariGuncelle(a, s.cozulemeyen, coz(String(s.taslak.lokasyonHam ?? "").split(", ").filter(Boolean)).lokasyonlar, s.p.metin, s.p.tarih ? new Date(s.p.tarih) : BUGUN), x.adaylar) }));
   }
 
-  /** v3.53 — kutuya yazılanın önemli kısımları → kaydın "Görüşmeler ve notlar"ına özet notu */
-  function ozetNotu(s: Satir): KayitNotu {
-    const v = s.veri ?? s.taslak ?? {};
-    const aiKayit = ai?.kayitlar?.[s.p.no - 1];
-    const kaynak = [KAYNAK_SECIM_ETIKET[kaynakOf(v)], v.kayitGrubu].filter(Boolean).join(" · ");
-    const metin = ozetNotuOlustur({ metin: s.p.metin, veri: v, notlar: s.p.notlar, uyarilar: [...s.p.uyarilar, ...s.kontrol], aiOzet: aiKayit?.ozet ?? null, kaynak, konum: v.lokasyonlar?.length ? konumOzeti(v.lokasyonlar) : null });
-    return { id: "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), tarih: new Date().toISOString(), tur: "NOT", metin, kisiId: null };
+  /** v3.53 — kutuya yazılanın önemli kısımları → kaydın Açıklama alanına (kişi bilgisi açıklamaya değil, kişi kartına) */
+  function ozetOf(s: Satir): string {
+    return aciklamaOzeti({ metin: s.p.metin, notlar: s.p.notlar, aiOzet: ai?.kayitlar?.[s.p.no - 1]?.ozet ?? null });
   }
-  /** v3.53 — zaten kayıtlı kayda özeti ekler (aynı özet ikinci kez yazılmaz) */
-  function notlaraEkle(s: Satir) {
+  const aciklamali = (v: any, s: Satir) => ({ ...v, aciklama: aciklamayaBirlestir(v.aciklama, ozetOf(s)) });
+  /** v3.53 — zaten kayıtlı kayda: özeti açıklamasına ekler (aynısı varsa eklemez) ve metindeki kişiyi kişi kartına girip bağlar */
+  function kayitliyaEkle(s: Satir) {
     const k = kayitliKayit(s);
     if (!k) return;
-    const n = ozetNotu(s);
-    if (ozetZatenVarMi(k.notlar, n.metin)) { bildir("Bu özet o kaydın notlarında zaten var"); return; }
-    guncelle((x: any) => ({ ...x, kayitlar: x.kayitlar.map((y: Kayit) => (y.id === k.id ? { ...y, notlar: [n, ...(y.notlar ?? [])] } : y)) }));
-    bildir(`Özet "${baslikOf(k.veri)}" notlarına eklendi`);
+    const yeniAciklama = aciklamayaBirlestir((k.veri as any).aciklama, ozetOf(s));
+    const kb = kisiBilgisi(s.veri ?? s.taslak ?? {}, s.p);
+    const kisiId = kb ? kisiEkle(guncelle, d, { adSoyad: kb.adSoyad, telefon: kb.telefon, sirket: kb.sirket, roller: kb.roller, grup: s.p.grup }) : null;
+    const bagliMi = !kisiId || (k.veri.kisiler ?? []).some((b) => b.kisiId === kisiId);
+    const aciklamaDegisti = (yeniAciklama ?? "") !== ((k.veri as any).aciklama ?? "");
+    if (!aciklamaDegisti && bagliMi) { bildir("Bu bilgiler o kayıtta zaten var"); return; }
+    guncelle((x: any) => ({ ...x, kayitlar: x.kayitlar.map((y: Kayit) => (y.id === k.id ? { ...y, veri: { ...y.veri, aciklama: yeniAciklama, ...(bagliMi ? {} : { kisiler: [...(y.veri.kisiler ?? []), { kisiId: kisiId!, rol: kb!.rol }].slice(0, 10) }) } } : y)) }));
+    bildir([aciklamaDegisti ? "açıklamaya eklendi" : "", bagliMi ? "" : `${kb!.adSoyad} kişi olarak bağlandı`].filter(Boolean).join(" · ").replace(/^./, (c) => c.toLocaleUpperCase("tr")));
   }
 
   function tekKaydet(s: Satir) {
     if (!s.veri) return;
-    const v = { ...s.veri };
+    const v = aciklamali(s.veri, s);
     const k = kisiBilgisi(v, s.p);
     if (k) { const id = kisiEkle(guncelle, d, { adSoyad: k.adSoyad, telefon: k.telefon, sirket: k.sirket, roller: k.roller, grup: s.p.grup }); v.kisiler = [{ kisiId: id, rol: k.rol }]; }
-    const kayit = { id: yeniId(v.tip), olusturma: BUGUN.toISOString(), veri: v, notlar: [ozetNotu(s)] };
+    const kayit = { id: yeniId(v.tip), olusturma: BUGUN.toISOString(), veri: v };
     kayitKaydet(kayit);
     konumOgren([s]);
     bildir(`${v.tip === "TALEP" ? "Talep" : "Portföy"} kaydedildi · ${s.eslesmeler.length} eşleşme`);
@@ -338,7 +339,7 @@ Yalnızca şu JSON'u döndür: {"hedef":"PORTFOY|TALEP","aileler":["DEPO|URETIM|
     const secilen = satirlar.filter((s, i) => hedef.has(i) && s.veri && !s.tekrar && !atlanan.has(i));
     if (!secilen.length) return;
     let sonuc: any;
-    guncelle((eski: any) => (sonuc = topluEkle(eski, secilen.map((s) => ({ veri: s.veri, kisi: kisiBilgisi(s.veri, s.p), not: ozetNotu(s) }))), sonuc.d));
+    guncelle((eski: any) => (sonuc = topluEkle(eski, secilen.map((s) => ({ veri: aciklamali(s.veri, s), kisi: kisiBilgisi(s.veri, s.p) }))), sonuc.d));
     konumOgren(secilen);
     const talep = secilen.filter((s) => s.veri.tip === "TALEP").length;
     const m = `${secilen.length} kayıt eklendi${sonuc?.yeniKisi ? `, ${sonuc.yeniKisi} yeni kişi` : ""}`;
@@ -510,7 +511,7 @@ Yalnızca şu JSON'u döndür: {"hedef":"PORTFOY|TALEP","aileler":["DEPO|URETIM|
                 <IslemPill islem={tek.taslak.islemTipi} />
                 {tek.taslak.aciliyet === "ACIL" && <Pill ton="kotu">Acil</Pill>}
               </div>
-              {tek.tekrar && (kayitliKayit(tek) ? <span className="satir sar"><button className="btn kucuk" id="ozet-notlara" onClick={() => notlaraEkle(tek)}>Özeti notlara ekle</button><button className="btn kucuk" onClick={() => git({ ad: "detay", id: kayitliKayit(tek)!.id })}>Zaten kayıtlı · kayda git</button></span> : <Pill>Zaten kayıtlı</Pill>)}
+              {tek.tekrar && (kayitliKayit(tek) ? <span className="satir sar"><button className="btn kucuk" id="kayitliya-ekle" onClick={() => kayitliyaEkle(tek)}>Açıklamaya ekle</button><button className="btn kucuk" onClick={() => git({ ad: "detay", id: kayitliKayit(tek)!.id })}>Zaten kayıtlı · kayda git</button></span> : <Pill>Zaten kayıtlı</Pill>)}
             </div>
             <h3 className="oz-baslik">{tek.veri ? baslikOf(tek.veri) : tek.taslak.baslik}</h3>
             <div className="kaynak-satir"><span className="ipucu">Kaynak</span><KaynakSecici deger={kaynakOf(tek.veri ?? tek.taslak)} degis={(k) => setKaynakS({ 0: k })} /></div>
@@ -541,7 +542,7 @@ Yalnızca şu JSON'u döndür: {"hedef":"PORTFOY|TALEP","aileler":["DEPO|URETIM|
               <button className="btn birincil genis-btn" disabled={!tek.veri || tek.tekrar} onClick={() => tekKaydet(tek)}>{tek.taslak.tip === "TALEP" ? "Talebi kaydet" : "Portföyü kaydet"}</button>
               <button className="btn" onClick={() => git({ ad: "form", tip: tek.taslak.tip, taslak: tek.veri ?? tek.taslak, geri: GERI })}>Düzenle</button>
             </div>
-            {tek.veri && !tek.tekrar && <p className="ipucu">Kaydedince metnin önemli kısımları özet olarak kaydın "Görüşmeler ve notlar" bölümüne eklenir.</p>}
+            {tek.veri && !tek.tekrar && <p className="ipucu">Kaydedince metnin önemli kısımları kaydın Açıklama'sına yazılır; {kisiBilgisi(tek.veri, tek.p) ? `${kisiBilgisi(tek.veri, tek.p)!.adSoyad} kişi kartına girip kayda bağlanır.` : "metinde kişi adı / telefonu yok."}</p>}
           </div>
         </div>
       )}
@@ -598,7 +599,7 @@ Yalnızca şu JSON'u döndür: {"hedef":"PORTFOY|TALEP","aileler":["DEPO|URETIM|
                 <div className="cs-alt">
                   {!s.tekrar && !atl && <KaynakSecici kucuk deger={kaynakOf(v)} degis={(k) => setKaynakS({ ...kaynakS, [i]: k })} />}
                   <button className="link-btn" onClick={() => setAcik(acik === i ? null : i)}>{acik === i ? "Metni gizle" : "Metni göster"}</button>
-                  {s.tekrar && kayitliKayit(s) && <button className="link-btn" onClick={() => notlaraEkle(s)}>Özeti notlara ekle</button>}
+                  {s.tekrar && kayitliKayit(s) && <button className="link-btn" onClick={() => kayitliyaEkle(s)}>Açıklamaya ekle</button>}
                   {!s.tekrar && !atl && <button className="link-btn" onClick={() => git({ ad: "form", tip: v.tip, taslak: s.veri ?? s.taslak, geri: GERI })}>Düzenle</button>}
                   {!s.tekrar && !atl && <button className="link-btn" onClick={() => { setAtlanan(new Set([...atlanan, i])); setSecili((o: Set<number>) => { const n = new Set(o); n.delete(i); return n; }); }}>Atla</button>}
                   {atl && <button className="link-btn" onClick={() => { const n = new Set(atlanan); n.delete(i); setAtlanan(n); }}>Geri al</button>}

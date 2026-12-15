@@ -1,7 +1,8 @@
 /**
  * Anahtar CRM v3.53 · 15 Aralık 2026
- * Anahtar AI kutusuna yazılan / yapıştırılan metnin ÖNEMLİ kısımlarını kısa bir özet notuna çevirir.
- * Not, kaydedilen (ya da zaten kayıtlı olan) portföy / talebin "Görüşmeler ve notlar" bölümüne düşer (tür: NOT).
+ * Anahtar AI kutusuna yazılan / yapıştırılan metnin ÖNEMLİ kısımlarını kısa bir özete çevirir.
+ * v3.53 — özet kaydın AÇIKLAMA alanına yazılır (kartta kısaca, detayda tamamı); "Görüşmeler ve notlar"a girmez.
+ *   Kişi adı / telefonu açıklamaya yazılmaz: kişi kartına girer ve kayda bağlanır (demo/ai-kutusu.tsx).
  * Kural tabanlıdır, yapay zekâ çağırmaz (ücretsiz, anında). Yapay zekâ özet / açıklama verdiyse o da eklenir.
  */
 
@@ -95,6 +96,28 @@ export function ozetNotuOlustur(g: OzetGirdisi): string {
   const uyari = (g.uyarilar ?? []).filter(Boolean);
   if (uyari.length) satir.push(`Kontrol: ${kirp(uyari.join(" · "), 200)}`);
   return satir.join("\n").slice(0, 2000);
+}
+
+/**
+ * v3.53 — Açıklama özeti: yalnızca ilanın kendi bilgileri (önemli cümleler, yapay zekâ özeti, jargon notları).
+ * Başlık satırı, künye (fiyat / m² / konum zaten kendi alanlarında) ve kişi bilgisi yoktur. Önemli bir şey yoksa boş döner.
+ */
+export function aciklamaOzeti(g: Pick<OzetGirdisi, "metin" | "notlar" | "aiOzet">): string {
+  const satir: string[] = [];
+  const cumleler = onemliCumleler(g.metin);
+  if (!cumleler.length && g.metin.trim().length >= 8 && g.metin.trim().length <= 300) cumleler.push(kirp(g.metin.trim().replace(/\s+/g, " "), 300));
+  if (g.aiOzet && g.aiOzet.trim()) satir.push(kirp(g.aiOzet.trim().replace(/\s+/g, " "), 300));
+  for (const c of cumleler) satir.push(`• ${c}`);
+  const notlar = (g.notlar ?? []).filter(Boolean);
+  if (notlar.length) satir.push(`Not: ${kirp(notlar.join(" · "), 300)}`);
+  return satir.join("\n");
+}
+/** Eski açıklamayla birleştirir: aynı özet zaten varsa dokunmaz; sonuç en fazla `en` karakter (formdaki sınır 2.000) */
+export function aciklamayaBirlestir(eski: string | null | undefined, ozet: string, en = 2000): string | null {
+  const e = (eski ?? "").trim(), o = ozet.trim();
+  if (!o) return e || null;
+  if (e.includes(o)) return e;
+  return (e ? `${e}\n${o}` : o).slice(0, en);
 }
 
 /** Aynı özet aynı kayda ikinci kez yazılmasın (aynı metin yeniden yapıştırılınca) */

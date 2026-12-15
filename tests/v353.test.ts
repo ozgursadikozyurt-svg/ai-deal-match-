@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import React from "react";
 import { SURUM } from "../src/lib/surum";
-import { ozetNotuOlustur, onemliCumleler, kunyeSatiri, ozetZatenVarMi } from "../src/lib/domain/ozet-notu";
+import { ozetNotuOlustur, onemliCumleler, kunyeSatiri, ozetZatenVarMi, aciklamaOzeti, aciklamayaBirlestir } from "../src/lib/domain/ozet-notu";
 import { AkilliKutu } from "../demo/ai-kutusu";
 import { topluEkle } from "../demo/toplu-giris";
 import { ornekVeriyiKur, bosBaglanti, bosGoogleBaglanti, DEMO_SAHIPLIK, type DepoDurumu } from "../demo/depo";
@@ -47,24 +47,42 @@ test("özet notu: künye + önemli cümleler + notlar; selam ve yalnız telefon 
   assert.ok(ozetZatenVarMi([{ metin: o + "  " }], o));
 });
 
-test("Anahtar AI: örnek düğmeleri yok; kaydedilen portföyün notlarında özet var", async () => {
+test("açıklama özeti: başlık / künye / kişi yok; eski açıklamaya eklenir, aynısı iki kez yazılmaz", () => {
+  const o = aciklamaOzeti({ metin: SOHBET, notlar: ["krediye uygun"] });
+  assert.equal(o, "• Kepez Kuzeyyakada 450 m2 depo satılık, fiyat 8.500.000 TL pazarlık payı var.\n• Tapu kat irtifaklı, iskan bu ay çıkıyor.\n• Tır girişi var, yükseklik 9 metre.\nNot: krediye uygun");
+  assert.ok(!/Ali Yılmaz|0532|Anahtar AI/.test(o));
+  const b = aciklamayaBirlestir("Cephe güney.", o)!;
+  assert.ok(b.startsWith("Cephe güney.\n• Kepez")); assert.equal(aciklamayaBirlestir(b, o), b);
+  assert.equal(aciklamayaBirlestir(null, ""), null);
+  assert.ok(aciklamayaBirlestir("x".repeat(1990), o)!.length <= 2000);
+});
+
+test("Anahtar AI: örnek düğmeleri yok; kaydedince özet Açıklama'ya, kişi kişi kartına girer ve bağlanır; notlara bir şey yazılmaz", async () => {
   const c = ctx(durum());
-  const e = await ac(React.createElement(AkilliKutu, { baslangic: "Kepez Kuzeyyaka 450 m2 satılık depo, fiyat 8.500.000 TL pazarlık payı var. Tapu kat irtifaklı. Ali Yılmaz 0532 111 22 33" }), c);
+  const kisiOnce = c.d.kisiler.length;
+  const e = await ac(React.createElement(AkilliKutu, { baslangic: "Kepez Kuzeyyaka 450 m2 satılık depo, fiyat 8.500.000 TL pazarlık payı var. Tapu kat irtifaklı. Selim Kaya 0532 987 65 43" }), c);
   assert.equal(e.qa(".ai-oneri").length, 0); assert.ok(!/Örnek:/.test(e.metin()));
   await e.tikla(e.dugme("Gönder"));
-  assert.match(e.metin(), /özet olarak kaydın "Görüşmeler ve notlar"/);
+  assert.match(e.metin(), /Açıklama'sına yazılır/);
   await e.tikla(e.dugme(/Portföyü kaydet|Talebi kaydet/));
   assert.equal(c.kaydedilen.length, 1);
-  const n = c.kaydedilen[0].notlar;
-  assert.equal(n.length, 1); assert.equal(n[0].tur, "NOT");
-  assert.match(n[0].metin, /^✦ Anahtar AI/); assert.match(n[0].metin, /Tapu kat irtifaklı/);
+  const k = c.kaydedilen[0];
+  assert.ok(!k.notlar?.length, "Görüşmeler ve notlar boş");
+  assert.match(k.veri.aciklama, /Tapu kat irtifaklı/); assert.ok(!/0532/.test(k.veri.aciklama));
+  assert.equal(c.d.kisiler.length, kisiOnce + 1);
+  const kisi = c.d.kisiler.find((x: any) => x.telefon === "+905329876543")!;
+  assert.ok(kisi, "kişi kartı açıldı");
+  assert.ok(k.veri.kisiler.some((b: any) => b.kisiId === kisi.id), "kişi kayda bağlı");
   await e.kapat();
 });
 
-test("toplu ekleme özet notunu kayda koyar; demo/app ana kutuda örnek düğmesi kodu kalmadı", () => {
-  const r = topluEkle(durum(), [{ veri: { tip: "PORTFOY", islemTipi: "SATILIK", mulkTipi: "DEPO", lokasyonlar: [] } as any, not: { id: "n1", tarih: "2026-12-15T10:00:00Z", tur: "NOT", metin: "✦ Anahtar AI\n• özet" } }]);
-  assert.equal(r.d.kayitlar[0].notlar?.[0].metin, "✦ Anahtar AI\n• özet");
-  assert.ok(!fs.readFileSync("demo/ai-kutusu.tsx", "utf8").includes("ai-ornek-et\">Örnek:"));
+test("formda İlk kaynak / Kampanya / İlan sahibi / Havuz kapalı 'Kaynak ayrıntıları' içinde; Kaynak açıkta", () => {
+  const f = fs.readFileSync("demo/form.tsx", "utf8");
+  const i = f.indexOf('<details className="alan genis kaynak-ayrinti"'), j = f.indexOf("</details>", i);
+  assert.ok(i > 0 && !f.slice(i, i + 80).includes(" open"));
+  const ic = f.slice(i, j);
+  for (const s of ["<IlkKaynakAlani", 'id="f-sahip"', 'id="f-havuz"']) assert.ok(ic.includes(s), s);
+  assert.ok(f.indexOf("<label>Kaynak</label>") < i, "Kaynak seçimi bölümün üstünde, açıkta");
 });
 
 test("hızlı açılış ayarı: 150'şerli sayfa, 4 paralel (sunucu en çok 200 verir)", () => {

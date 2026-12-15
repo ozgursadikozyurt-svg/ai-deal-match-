@@ -23,7 +23,7 @@ import { anahtarKumesi, tekrarAnahtarlari } from "../src/lib/ingest/tekrar";
 import { varsayilanValidUntil } from "../src/lib/domain/gecerlilik";
 import { KayitCreateSchema } from "../src/lib/validation/kayit";
 import { siralaUygula, SiralaDugmesi, type Siralama } from "./filtre";
-import { BUGUN, type Kayit, type Kisi, type DepoDurumu, type Veri, type KayitNotu } from "./depo";
+import { BUGUN, type Kayit, type Kisi, type DepoDurumu, type Veri } from "./depo";
 import { INDEKS, calismaIliOku } from "./lokasyon";
 import { useDepo, cx, Pill, IslemPill, baslikOf, fiyatOf, m2Of, lokEtiket, telYaz, aiJson } from "./ortak";
 import { etiket } from "./etiketler";
@@ -44,7 +44,7 @@ const SAHIP_GRUP = (s: string) => (s === "MALIK" ? "SAHIBI" : s === "EMLAKCI" ||
 const SAHIP_ETIKET: Record<string, string> = { SAHIBI: "Sahibinden", OFIS: "Emlak ofisi", DIGER: "Banka / firma / müteahhit" };
 
 /** Kişileri ve kayıtları tek seferde ekler (döngüde ayrı ayrı güncelleme mükerrer kişi açar) */
-export function topluEkle(x: DepoDurumu, girdiler: { veri: Veri; kisi?: { adSoyad: string; telefon: string | null; sirket: string | null; roller: string[]; rol: string } | null; /** v3.53 — Anahtar AI özet notu */ not?: KayitNotu }[]) {
+export function topluEkle(x: DepoDurumu, girdiler: { veri: Veri; kisi?: { adSoyad: string; telefon: string | null; sirket: string | null; roller: string[]; rol: string } | null }[]) {
   const kisiler = x.kisiler.slice();
   const taban = Date.now().toString(36).slice(-4).toUpperCase();
   let n = 0;
@@ -63,7 +63,7 @@ export function topluEkle(x: DepoDurumu, girdiler: { veri: Veri; kisi?: { adSoya
     const kisiBag = g.kisi ? [{ kisiId: kisiBul(g.kisi), rol: g.kisi.rol }] : [];
     const v = { ...g.veri, kisiler: [...(g.veri.kisiler ?? []), ...kisiBag].slice(0, 10) } as Veri;
     if (!v.validUntil) (v as any).validUntil = varsayilanValidUntil(v.tip, v.islemTipi, (v as any).aciliyet, BUGUN, x.ayarlar.ttl);
-    return { id: `${v.tip === "PORTFOY" ? "P" : "T"}${taban}${i.toString(36).toUpperCase().padStart(3, "0")}`, olusturma: new Date().toISOString(), veri: v, ...(g.not ? { notlar: [g.not] } : {}) };
+    return { id: `${v.tip === "PORTFOY" ? "P" : "T"}${taban}${i.toString(36).toUpperCase().padStart(3, "0")}`, olusturma: new Date().toISOString(), veri: v };
   });
   return { d: { ...x, kisiler, kayitlar: [...kayitlar, ...x.kayitlar] }, eklenen: kayitlar.length, yeniKisi: kisiler.length - yeniKisiSayisi0 };
 }

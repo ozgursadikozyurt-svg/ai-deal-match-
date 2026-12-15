@@ -11,6 +11,9 @@ import { EksikUyarisi } from "./motor-ui";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { KaynakSecici } from "./kaynak-secici";
 import { IlkKaynakAlani } from "./ilk-kaynak";
+import { ILK_KAYNAK_ETIKET, ilkKaynakGecerli } from "../src/lib/domain/ilk-kaynak";
+/** v3.53 — kapalı "Kaynak ayrıntıları" başlığında ilk kaynak + kampanya özeti */
+const ILK_KAYNAK_OZET = (f: any) => (ilkKaynakGecerli(f.ilkKaynak) ? [ILK_KAYNAK_ETIKET[f.ilkKaynak as keyof typeof ILK_KAYNAK_ETIKET], f.ilkKaynakDetay].filter(Boolean).join(" / ") : "");
 import { ilkKaynakKarari } from "../src/lib/domain/ilk-kaynak";
 import { yetkiAktif } from "./yonetim";
 import { kaynakOf, kaynakUygula } from "../src/lib/domain/kaynak";
@@ -328,10 +331,17 @@ export function KayitFormu({ tip, id, taslak, adayId, geri }: { tip: "TALEP" | "
         <div className="alan"><label htmlFor="f-per">Fiyat periyodu</label><select id="f-per" value={f.fiyatPeriyodu} onChange={(e) => set("fiyatPeriyodu", e.target.value)}>{["TOPLAM", "AYLIK", "YILLIK", "GUNLUK"].map((x) => <option key={x} value={x}>{etiket(x)}</option>)}</select></div>
         {/* v3.24 — tek bakışta kaynak: seçim aşağıdaki İlan sahibi / Havuz / Geldiği kanal alanlarını birlikte ayarlar */}
         <div className="alan genis"><label>Kaynak</label><KaynakSecici deger={kaynakOf({ ...f, tip })} degis={(k) => setF((x: any) => kaynakUygula({ ...x, tip }, k))} /></div>
-        {/* v3.32 — ilk kaynak: yeni kayıtta seçilir, kayıttan sonra kilitlenir (yalnızca ofis yöneticisi düzeltir) */}
-        <IlkKaynakAlani f={f} set={set} kayitliDeger={mevcut?.veri as any} />
-        {!talep && <div className="alan"><label htmlFor="f-sahip">İlan sahibi</label><select id="f-sahip" value={f.ilanSahibiTipi} onChange={(e) => set("ilanSahibiTipi", e.target.value)}>{Object.entries(ILAN_SAHIBI_ETIKET).map(([k, e]) => <option key={k} value={k}>{e}</option>)}</select></div>}
-        {!talep && <div className="alan"><label htmlFor="f-havuz">Havuz</label><select id="f-havuz" value={f.havuz} onChange={(e) => set("havuz", e.target.value)}>{Object.entries(HAVUZ_ETIKET).map(([k, e]) => <option key={k} value={k}>{e}</option>)}</select></div>}
+        {/* v3.53 — "Kaynak" seçimi İlan sahibi + Havuz + kanalı zaten birlikte ayarlar; ilk kaynak / kampanya reklam ve asistan
+            ölçümü içindir. Bu dört alan günlük girişte kalabalık yaptığı için kapalı "Kaynak ayrıntıları" bölümünde durur (veri korunur). */}
+        <details className="alan genis kaynak-ayrinti" id="kaynak-ayrinti">
+          <summary><b>Kaynak ayrıntıları</b><span className="ipucu"> · {[ILK_KAYNAK_OZET(f), !talep ? (ILAN_SAHIBI_ETIKET as any)[f.ilanSahibiTipi] : "", !talep ? (HAVUZ_ETIKET as any)[f.havuz] : ""].filter(Boolean).join(" · ") || "ilk kaynak, kampanya, ilan sahibi, havuz"}</span></summary>
+          <div className="alanlar">
+            {/* v3.32 — ilk kaynak: yeni kayıtta seçilir, kayıttan sonra kilitlenir (yalnızca ofis yöneticisi düzeltir) */}
+            <IlkKaynakAlani f={f} set={set} kayitliDeger={mevcut?.veri as any} />
+            {!talep && <div className="alan"><label htmlFor="f-sahip">İlan sahibi</label><select id="f-sahip" value={f.ilanSahibiTipi} onChange={(e) => set("ilanSahibiTipi", e.target.value)}>{Object.entries(ILAN_SAHIBI_ETIKET).map(([k, e]) => <option key={k} value={k}>{e}</option>)}</select></div>}
+            {!talep && <div className="alan"><label htmlFor="f-havuz">Havuz</label><select id="f-havuz" value={f.havuz} onChange={(e) => set("havuz", e.target.value)}>{Object.entries(HAVUZ_ETIKET).map(([k, e]) => <option key={k} value={k}>{e}</option>)}</select></div>}
+          </div>
+        </details>
         {/* v3.35 — Yetki belgesi: açılıp kapanan bölüm (yetkili, belge no, taşınmaz ID, bitiş) */}
         {!talep && f.havuz === "KENDI_PORTFOY" && <details className="alan genis yetki-bolum" open={!!(f.yetkili || f.yetkiBelgeNo || f.tasinmazNo)}>
           <summary><b>Yetki belgesi</b>{f.yetkili ? <span className="ipucu"> · yetkili{f.yetkiBitis ? ` · ${new Date(f.yetkiBitis).toLocaleDateString("tr-TR")}'e kadar` : ""}</span> : <span className="ipucu"> · yok</span>}</summary>
