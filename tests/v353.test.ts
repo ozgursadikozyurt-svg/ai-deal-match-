@@ -91,3 +91,23 @@ test("hızlı açılış ayarı: 150'şerli sayfa, 4 paralel (sunucu en çok 200
   assert.match(canli, /const kayitP = sessiz\(kayitlariGetir\(\)\)[\s\S]*let r = await api\("\/api\/durum\?parca=diger"\)/, "kayıtlar 'diğer' parçayla aynı anda istenir");
   assert.ok(fs.readFileSync("scripts/canli-arayuz.ts", "utf8").includes("minifyWhitespace: true"));
 });
+
+test("detayda Kimin · Görür · Kaynak tek satırda; portföyde 'Benim' seçilince kaynak 'Kendi portföyüm' olur; Kaynak değişince havuz da değişir", async () => {
+  const { KayitSahiplikSatiri } = await import("../demo/sahiplik");
+  const { kaynakOf } = await import("../src/lib/domain/kaynak");
+  const p0 = ornek.kayitlar.find((k) => k.veri.tip === "PORTFOY")!;
+  const p = { ...p0, veri: { ...p0.veri, isaret: undefined, havuz: "PARTNER", ilanSahibiTipi: "EMLAKCI", veriKanali: "WHATSAPP" } } as any;
+  const c = ctx(durum());
+  const e = await ac(React.createElement(KayitSahiplikSatiri, { k: p }), c);
+  assert.ok(e.q(".kb-satir #sahiplik-sec") && e.q(".kb-satir #gorunurluk-dugme") && e.q(".kb-satir #kaynak-sec"));
+  assert.equal(e.qa(".sahip-seg").length, 0, "eski büyük şeritler yok");
+  const sec = async (id: string, deger: string) => { const s = e.q(id) as HTMLSelectElement; await e.act(async () => { s.value = deger; const pk = Object.keys(s).find((x) => x.startsWith("__reactProps$"))!; (s as any)[pk].onChange({ target: s }); }); };
+  assert.equal((e.q("#kaynak-sec") as HTMLSelectElement).value, "EMLAK_GRUBU");
+  await sec("#sahiplik-sec", "BENIM");
+  const y = c.kaydedilen.at(-1);
+  assert.equal(y.veri.isaret, "BENIM"); assert.equal(kaynakOf(y.veri), "KENDI"); assert.equal(y.veri.havuz, "KENDI_PORTFOY");
+  await sec("#kaynak-sec", "SAHIBINDEN");
+  assert.equal(c.kaydedilen.at(-1).veri.havuz, "DIS_ILAN");
+  await e.kapat();
+  assert.ok(!fs.readFileSync("demo/app.tsx", "utf8").includes("<SahiplikSecici k={k} />"));
+});

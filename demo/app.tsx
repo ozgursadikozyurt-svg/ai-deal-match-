@@ -64,7 +64,7 @@ import { PaylasimAyarlari, CalismaIliAyari } from "./ayarlar-ek";
 import { CanliAyarKarti } from "./canli-ayar";
 import { Fotograflar } from "./fotograflar";
 import { PortfoyPaylas } from "./paylas";
-import { useSahiplik, SahiplikCipleri, SahiplikRozeti, SahiplikSecici, GorunurlukDugmesi, SahiplikAyarlari, sahiplikSay } from "./sahiplik";
+import { useSahiplik, SahiplikCipleri, SahiplikRozeti, KayitSahiplikSatiri, SahiplikAyarlari, sahiplikSay } from "./sahiplik";
 import { KapakKucuk } from "./fotograflar";
 import { GelenKutusuKarti, useGelenRozet, kutuOzetYukle } from "./gelen-kutusu";
 import { TopluKaynakSecici } from "./kaynak-secici";
@@ -291,8 +291,8 @@ function Detay({ id }: { id: string }) {
       </div>
       <h2 className="d-baslik">{baslikOf(v)}</h2>
       {v.aciklama && <p className="d-aciklama">{v.aciklama}</p>}
-      <SahiplikSecici k={k} />
-      <GorunurlukDugmesi k={k} />
+      {/* v3.53 — Kimin · Görür · Kaynak tek satırda, küçük seçiciler */}
+      <KayitSahiplikSatiri k={k} />
       <div className="izgara">
         <div><span>{talep ? "Bütçe" : "Fiyat"}</span><b>{fiyatOf(v)}</b></div>
         {/* v3.37 — ilan numarası fiyatın yanında; dokununca portalda açılır, numara kopyalanır */}

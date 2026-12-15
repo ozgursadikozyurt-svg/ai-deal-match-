@@ -36,15 +36,24 @@ Yapılmayanlar (ileride): Türkiye mahalle listesi (364 KB, yalnızca Antalya d�
 ## 1b. Formda "Kaynak ayrıntıları" (kapalı)
 İlk kaynak, Kampanya / liste, İlan sahibi ve Havuz alanları kapalı `<details id="kaynak-ayrinti">` içine alındı; başlıkta seçili değerler yazar. "Kaynak" seçimi (Emlak grubu / Sahibinden / Portal / Kendi portföyüm) açıkta kalır: ilan sahibi + havuz + kanal onunla birlikte ayarlanır (`src/lib/domain/kaynak.ts`). Veri silinmedi; eşleştirme (havuz katmanı), yetki belgesi bölümü (yalnız Kendi portföyüm) ve ilk kaynak raporları aynen çalışır.
 
+## 1c. Detayda Kimin · Görür · Kaynak tek satırda
+Özgür: "Kimin?" ve "Kim görür?" düğmeleri ekranda çok yer kaplıyor; Kaynak ile Kimin tek çatıda mı toplanmalı?
+Karar: ikisi farklı bilgi (Kaynak = ilan nereden geldi; Kimin = kayıt benim mi, ofisimin mi, başkasının mı), ama detayda **tek satırda** durur ve çelişmez:
+- `demo/sahiplik.tsx` → `KayitSahiplikSatiri`: üç küçük çip — **Kimin** (açılır: Otomatik / ★ Benim / ◆ Ofisim / Başkası; otomatikse küçük "telefondan tanındı"), **Görür** (tek dokunuş: 👥 Ofise açık ↔ 🔒 Yalnız ben; açıklama üstüne gelince), **Kaynak** (açılır: Emlak grubu / Sahibinden / Portal / Kendi portföyüm → `kaynakUygula`, havuz + ilan sahibi + kanal birlikte).
+- Portföyde Kimin "Benim / Ofisim" seçilince Kaynak "Kendi portföyüm" olur (havuz KENDI_PORTFOY). Ters yön otomatik değil (portal ilanı kendi ilanınız da olabilir).
+- Formda Kaynak açıkta, İlk kaynak / Kampanya / İlan sahibi / Havuz kapalı "Kaynak ayrıntıları"nda (1b).
+- `tests/v322.test.ts` açılır seçiciye göre güncellendi; `tests/v348.test.ts` değişmeden geçiyor.
+
 ## 2. Örnek düğmeleri
 `ORNEKLER` ve "Örnek:" satırı kaldırıldı. (Veri girişi › Toplu'daki "Örnek toplantı notu" ve WhatsApp içe aktarmadaki örnek dosya düğmeleri yerinde.)
 
 ## Testler
-`tests/v353.test.ts` (7) + `tests/v353-db.test.ts` (1). `tests/v39.test.ts` örnek düğmelerinin yokluğunu denetleyecek biçimde güncellendi. Tam takım 629 test: 628 geçti, 0 hata.
+`tests/v353.test.ts` (7) + `tests/v353-db.test.ts` (1). `tests/v39.test.ts` örnek düğmelerinin yokluğunu denetleyecek biçimde güncellendi. Tam takım 630 test: 629 geçti, 0 hata.
 
 ## Test (arayüzden)
 1. Uygulamayı kapatıp açın → ana sayfa birkaç saniyede gelmeli.
 2. Anahtar AI kutusuna adı / telefonu olan bir ilan yapıştır › Gönder › Portföyü kaydet → Açıklama'da ilanın önemli cümleleri, Kişiler'de o kişi; "Görüşmeler ve notlar" boş.
 3. Aynı metni yeniden yapıştır → "Açıklamaya ekle" → "zaten var".
 3b. Bir portföyü düzenle → Kaynak açıkta, altında kapalı "Kaynak ayrıntıları".
+3c. Portföy detayı → başlık altında tek satır Kimin · Görür · Kaynak; Emlak grubu kaynaklı portföyde Kimin = ★ Benim → Kaynak "Kendi portföyüm".
 4. Kutunun altında "Örnek:" düğmeleri yok.

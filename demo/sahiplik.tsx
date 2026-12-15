@@ -8,6 +8,7 @@ import { sahiplikKimligi, sahiplikOf, sahiplikUyar, kimlikBosMu, telAnahtar, adA
 import { CANLI, paylasimAyari, sahiplikAyari, type DepoDurumu, type Kayit, type Veri } from "./depo";
 import { useDepo, cx, telYaz } from "./ortak";
 import { telNormalize } from "./form";
+import { kaynakOf, kaynakUygula, KAYNAK_SECIMLERI, KAYNAK_SECIM_ETIKET, type KaynakSecimi } from "../src/lib/domain/kaynak";
 
 const kimlikOnbellek = new WeakMap<object, SahiplikKimligi>();
 /** Durumdan kimlik kümesi (ayar nesnesi değişmedikçe yeniden kurulmaz) */
@@ -46,32 +47,65 @@ export function SahiplikRozeti({ s }: { s: Sahiplik | null }) {
 }
 
 const NEDEN: Record<string, string> = { ISARET: "elle işaretlendi", TELEFON: "telefondan tanındı", AD: "addan tanındı", FIRMA: "firma adından tanındı" };
-/** Kayıt detayında: kimin kaydı? (Otomatik · Benim · Ofisim · Başkasının) */
+/**
+ * Kayıt detayında: kimin kaydı? (Otomatik · Benim · Ofisim · Başkası)
+ * v3.53 — sade: büyük dört düğmelik şerit yerine küçük açılır seçici. Portföyde "Benim / Ofisim" seçilince Kaynak da
+ * "Kendi portföyüm" olur (ikisi çelişmesin).
+ */
 export function SahiplikSecici({ k }: { k: Kayit }) {
   const { d, kayitKaydet, bildir, git } = useDepo();
   const coz = useSahiplik();
   const v = k.veri;
   const oto = coz({ ...v, isaret: null } as Veri);
   const sonuc = coz(v);
-  const isaretle = (x: SahiplikIsareti | null) => { const { isaret: _i, ...yalin } = v; kayitKaydet({ ...k, veri: (x == null ? yalin : { ...yalin, isaret: x }) as Veri }); bildir(x == null ? "Sahiplik otomatiğe döndü" : x === "DIS" ? "Başkasının kaydı olarak işaretlendi" : x === "BENIM" ? "Benim olarak işaretlendi" : "Ofisim olarak işaretlendi"); };
+  const isaretle = (x: SahiplikIsareti | null) => {
+    const { isaret: _i, ...yalin } = v;
+    let yeni: any = x == null ? yalin : { ...yalin, isaret: x };
+    const kendiYap = (x === "BENIM" || x === "OFIS") && v.tip === "PORTFOY" && kaynakOf(v as any) !== "KENDI";
+    if (kendiYap) yeni = kaynakUygula(yeni, "KENDI");
+    kayitKaydet({ ...k, veri: yeni as Veri });
+    bildir((x == null ? "Sahiplik otomatiğe döndü" : x === "DIS" ? "Başkasının kaydı olarak işaretlendi" : x === "BENIM" ? "Benim olarak işaretlendi" : "Ofisim olarak işaretlendi") + (kendiYap ? " · kaynak: Kendi portföyüm" : ""));
+  };
   const bos = kimlikBosMu(kimlikOf(d));
   const SEC: [SahiplikIsareti | null, string][] = [[null, `Otomatik${oto.tur ? ` (${oto.tur === "BENIM" ? "Benim" : "Ofisim"})` : ""}`], ["BENIM", "★ Benim"], ["OFIS", "◆ Ofisim"], ["DIS", "Başkası"]];
-  return <div className="sahip-secici" role="group" aria-label="Kimin kaydı">
-    <span className="ipucu">Kimin?</span>
-    <div className="sahip-seg">{SEC.map(([x, l]) => <button key={String(x)} type="button" className={cx((v.isaret ?? null) === x && "on")} onClick={() => isaretle(x)}>{l}</button>)}</div>
-    <small className="ipucu">{sonuc.tur ? `${sonuc.tur === "BENIM" ? "Benim" : "Ofisim"} · ${NEDEN[sonuc.neden ?? ""] ?? ""}` : v.isaret === "DIS" ? "Başkasının (elle)" : "Benim / ofisim değil"}{bos && !v.isaret ? <> · <button type="button" className="link-btn" onClick={() => git({ ad: "ayarlar" })}>telefonlarınızı tanıtın</button></> : null}</small>
-  </div>;
+  const neden = sonuc.tur ? `${sonuc.tur === "BENIM" ? "Benim" : "Ofisim"} · ${NEDEN[sonuc.neden ?? ""] ?? ""}` : v.isaret === "DIS" ? "Başkasının (elle)" : "Benim / ofisim değil";
+  return <label className="kb-cip" title={neden}>
+    <span>Kimin</span>
+    <select id="sahiplik-sec" aria-label="Kimin kaydı" value={v.isaret ?? ""} onChange={(e) => isaretle((e.target.value || null) as SahiplikIsareti | null)}>
+      {SEC.map(([x, l]) => <option key={String(x)} value={x ?? ""}>{l}</option>)}
+    </select>
+    {!v.isaret && sonuc.tur ? <small className="kb-neden">{NEDEN[sonuc.neden ?? ""]}</small> : null}
+    {bos && !v.isaret ? <button type="button" className="link-btn kb-neden" onClick={() => git({ ad: "ayarlar" })}>telefonlarınızı tanıtın</button> : null}
+    <span className="gizli-metin">{neden}</span>
+  </label>;
 }
 
-/** v3.48 — Kayıt detayında: kim görür? Varsayılan "Ofise açık"; "Yalnız ben" kaydı meslektaşlardan gizler (ofis yöneticisi yine görür). */
+/** v3.48 — Kayıt detayında: kim görür? Varsayılan "Ofise açık"; "Yalnız ben" kaydı meslektaşlardan gizler (ofis yöneticisi yine görür). v3.53 — küçük tek düğme. */
 export function GorunurlukDugmesi({ k }: { k: Kayit }) {
   const { kayitKaydet, bildir } = useDepo();
   const ozel = k.veri.gorunurluk === "OZEL";
-  const degistir = () => { const y = ozel ? "OFIS" : "OZEL"; kayitKaydet({ ...k, veri: { ...k.veri, gorunurluk: y } as Veri }); bildir(y === "OZEL" ? "Kayıt yalnızca size görünür" : "Kayıt ofise açıldı"); };
-  return <div className="sahip-secici" role="group" aria-label="Kim görür">
-    <span className="ipucu">Kim görür?</span>
-    <div className="sahip-seg"><button type="button" id="gorunurluk-dugme" className={cx(ozel && "on")} aria-pressed={ozel} onClick={degistir} title={ozel ? "Tekrar ofise açmak için dokunun" : "Meslektaşlarınızdan gizlemek için dokunun"}>{ozel ? "🔒 Yalnız ben" : "👥 Ofise açık"}</button></div>
-    <small className="ipucu">{ozel ? "Yalnızca siz ve ofis yöneticisi görür; eşleşmelere de yalnızca sizin ekranınızda girer." : "Ofisteki herkes görür; eşleşmelere girer."}</small>
+  const degistir = () => { const y = ozel ? "OFIS" : "OZEL"; kayitKaydet({ ...k, veri: { ...k.veri, gorunurluk: y } as Veri }); bildir(y === "OZEL" ? "Kayıt yalnızca size (ve ofis yöneticisine) görünür" : "Kayıt ofise açıldı"); };
+  return <span className="kb-cip">
+    <span>Görür</span>
+    <button type="button" id="gorunurluk-dugme" className={cx("kb-dugme", ozel && "on")} aria-pressed={ozel} aria-label="Kim görür" onClick={degistir}
+      title={ozel ? "Yalnızca siz ve ofis yöneticisi görür; eşleşmelere yalnızca sizin ekranınızda girer. Ofise açmak için dokunun." : "Ofisteki herkes görür; eşleşmelere girer. Meslektaşlarınızdan gizlemek için dokunun."}>{ozel ? "🔒 Yalnız ben" : "👥 Ofise açık"}</button>
+  </span>;
+}
+
+/** v3.53 — Kayıt detayında tek satır: Kimin · Görür · Kaynak (eskiden iki büyük şerit + formda ayrı Kaynak) */
+export function KayitSahiplikSatiri({ k }: { k: Kayit }) {
+  const { kayitKaydet, bildir } = useDepo();
+  const v = k.veri;
+  const kaynak = kaynakOf(v as any);
+  return <div className="kb-satir" role="group" aria-label="Kimin, kim görür, kaynak">
+    <SahiplikSecici k={k} />
+    <GorunurlukDugmesi k={k} />
+    <label className="kb-cip">
+      <span>Kaynak</span>
+      <select id="kaynak-sec" aria-label="Kaynak" value={kaynak} onChange={(e) => { const y = e.target.value as KaynakSecimi; kayitKaydet({ ...k, veri: kaynakUygula(v as any, y) as Veri }); bildir(`Kaynak: ${KAYNAK_SECIM_ETIKET[y]}`); }}>
+        {KAYNAK_SECIMLERI.map((x) => <option key={x} value={x}>{KAYNAK_SECIM_ETIKET[x]}</option>)}
+      </select>
+    </label>
   </div>;
 }
 

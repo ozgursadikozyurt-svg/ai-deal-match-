@@ -5,7 +5,7 @@
 > Bu dosya `src/lib/surum.ts`'ten otomatik üretilir (`npm run demo`). Elle düzenlemeyin.
 > Dağıtılan dosyaların adı `ad_v<sürüm>_<gün><Ay><yıl>` biçimindedir (örn. `schema_v3.2_30Eylul2026.prisma`).
 
-## v3.53 · 15 Aralık 2026 — Hızlı açılış (~15 sn → ~3 sn) · Anahtar AI özeti Açıklama'ya, kişi kartına · formda "Kaynak ayrıntıları" kapalı
+## v3.53 · 15 Aralık 2026 — Hızlı açılış (~15 sn → ~3 sn) · Anahtar AI özeti Açıklama'ya, kişi kartına · Kimin / Görür / Kaynak tek satırda
 
 - Açılış hızı: kayıtlar 60'arlı ve sırayla (yaklaşık 1.960 kayıt için 33 istek, ~13 sn) değil, 150'şerli ve 4'er paralel gelir; ayarlar, kayıtlar ve kişiler aynı anda istenir. Uygulama dosyası da küçüldü (2,7 MB → 2,1 MB).
 - Anahtar AI kutusundan kaydedilen portföy / talebin AÇIKLAMA alanına (kartta kısaca, detayda tamamı) metnin önemli kısımları yazılır: fiyat / pazarlık, tapu / iskân, ödeme, tır girişi, yükseklik gibi cümleler ve jargon notları (krediye uygun, takasa açık…). "Görüşmeler ve notlar"a bir şey yazılmaz. Yapay zekâ çağırmaz.
@@ -13,6 +13,8 @@
 - Metin zaten kayıtlı bir kayda aitse "Açıklamaya ekle": özeti o kaydın açıklamasına ekler (aynısı varsa eklemez) ve kişiyi bağlı değilse bağlar.
 - Portföy / talep formunda İlk kaynak, Kampanya / liste, İlan sahibi ve Havuz alanları kapalı "Kaynak ayrıntıları" bölümüne alındı (başlıkta seçili değerler görünür; veri korunur). "Kaynak" seçimi açıkta kalır, ilan sahibi ve havuzu zaten o ayarlar.
 - Kutunun altındaki örnek düğmeleri (Soru sor, Portal ilan sayfası, WhatsApp sohbeti, Toplantı notu, Tek talep, Yeni kişi) kaldırıldı.
+- Kayıt detayında "Kimin?" (Otomatik · Benim · Ofisim · Başkası) ve "Kim görür?" (Ofise açık / Yalnız ben) büyük şeritleri kalktı; yerine tek satırda üç küçük seçici: Kimin · Görür · Kaynak. Neden (telefondan tanındı vb.) küçük yazıyla ya da üstüne gelince görünür.
+- Kaynak ile Kimin artık çelişmez: portföyde "★ Benim" ya da "◆ Ofisim" seçilince Kaynak kendiliğinden "Kendi portföyüm" (havuz: Kendi portföyüm) olur. Kaynak detaydan da değiştirilebilir (Emlak grubu → havuz Partner ağı, Sahibinden → Web ilanı…).
 
 **Demo'da test edilecekler**
 
@@ -20,6 +22,7 @@
 - [ ] Anahtar AI kutusuna adı ve telefonu olan bir ilan yapıştırın › Gönder › Portföyü kaydet › kaydın Açıklama'sında ilanın önemli cümleleri, Kişiler bölümünde o kişi görünmeli; "Görüşmeler ve notlar" boş kalmalı.
 - [ ] Aynı metni yeniden yapıştırın › "Açıklamaya ekle": "zaten var" uyarısı çıkmalı (aynı özet iki kez yazılmaz).
 - [ ] Bir portföyü düzenleyin: Kaynak seçimi açıkta, altında kapalı "Kaynak ayrıntıları" bölümü olmalı.
+- [ ] Bir portföyün detayında başlığın altında tek satır: Kimin · Görür · Kaynak. Kaynağı "Emlak grubu" olan bir portföyde Kimin'i "★ Benim" yapın: Kaynak "Kendi portföyüm"e dönmeli.
 
 ## v3.52 · 11 Aralık 2026 — Yapay zekâ "503 / yoğunluk" hatasında yeniden dener ve yedek modele geçer; içe aktarmada yarım kalan iş kaybolmaz
 

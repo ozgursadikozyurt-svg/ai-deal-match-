@@ -172,16 +172,17 @@ test("Eşleşmeler: 'Kimin' seçicisi — Benim / Ofisim / Portföyüm / Talebim
   assert.ok(a.qa(".aktif-filtreler .cip").some((c) => /Portföyüm/.test(c.textContent ?? "")));
   await a.kapat();
 });
-test("kayıt detayı: Kimin? seçicisi elle işaret koyar ve 'Otomatik'e döner", async () => {
+test("kayıt detayı: Kimin? seçicisi elle işaret koyar ve 'Otomatik'e döner (v3.53: küçük açılır seçici)", async () => {
   const kayitlar: Kayit[] = [];
   const k = kayit("P11");
+  const sec = async (e: any, deger: string) => { const s = e.q("#sahiplik-sec") as HTMLSelectElement; await e.act(async () => { s.value = deger; const pk = Object.keys(s).find((x) => x.startsWith("__reactProps$"))!; (s as any)[pk].onChange({ target: s }); }); };
   const a = await ac(React.createElement(SahiplikSecici, { k }), ctx(durum(), { kayitKaydet: (x: Kayit) => kayitlar.push(x) }));
   assert.match(a.metin(), /Benim \/ ofisim değil/);
-  await a.tikla(a.dugme("★ Benim")); assert.equal(kayitlar[0].veri.isaret, "BENIM");
+  await sec(a, "BENIM"); assert.equal(kayitlar[0].veri.isaret, "BENIM");
   await a.kapat();
   const b = await ac(React.createElement(SahiplikSecici, { k: { ...k, veri: { ...k.veri, isaret: "BENIM" } } as Kayit }), ctx(durum(), { kayitKaydet: (x: Kayit) => kayitlar.push(x) }));
   assert.match(b.metin(), /elle işaretlendi/);
-  await b.tikla(b.dugme("Otomatik")); assert.ok(!("isaret" in kayitlar[1].veri), "işaret kalktı");
+  await sec(b, ""); assert.ok(!("isaret" in kayitlar[1].veri), "işaret kalktı");
   await b.kapat();
 });
 test("Ayarlar › Benim ve ofisim: telefon yazınca listeye girer; kişi adından ad + telefon eklenir", async () => {
