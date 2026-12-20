@@ -1,4 +1,4 @@
-// Anahtar CRM v3.53 · 15 Aralık 2026
+// Anahtar CRM v3.54 · 20 Aralık 2026
 // GET /api/lokasyon/iller → 81 il
 import { prisma } from "@/lib/db";
 import { hata, ok } from "@/lib/http/yanit";

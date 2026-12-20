@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.53 · 15 Aralık 2026
+ * Anahtar CRM v3.54 · 20 Aralık 2026
  * Demo — kayıt formu. Şemadan üretilir; mülk grubuna göre yalnızca anlamlı alanlar,
  * önce "önemli alanlar", gerisi "Tüm alanlar" altında. Bölümler varsayılan kapalı.
  */
@@ -34,6 +34,8 @@ import { KisiSecici } from "./kisiler";
 import { ttlGun } from "../src/lib/domain/gecerlilik";
 import { useKaydedilmemis, useIlkHal } from "./kirli";
 import { ilanNoAyikla } from "../src/lib/domain/ilan-no";
+import { SesDugmesi, sesEkle } from "./ses";
+import { formTaslakAnahtari, taslakOku, taslakSil, taslakZamani, iz, useOtoTaslak, type Taslak } from "./taslak";
 
 type Alan = MulkOzellikAlani;
 type Tur = { tur: "sayi" } | { tur: "bool" } | { tur: "metin" } | { tur: "tarih" } | { tur: "enum"; degerler: string[] } | { tur: "coklu"; degerler: string[] };
@@ -240,6 +242,18 @@ export function KayitFormu({ tip, id, taslak, adayId, geri }: { tip: "TALEP" | "
   // v3.37 — kaydedilmemiş değişiklik: forma dokunulduktan sonra değişen form, başka ekrana geçerken "kaydedelim mi?" diye sorar
   const ilkHal = useIlkHal(f);
   const birak = useKaydedilmemis(ilkHal.degisti, mevcut ? "Kayıt düzenleme" : talep ? "Yeni talep" : "Yeni portföy", () => kaydet({ gitme: false }));
+  // v3.54 — otomatik taslak: elle açılan yeni / düzenleme formu bu cihazda saklanır (içe aktarmadan gelen taslak formda tutulmaz)
+  const taslakAnahtar = taslak || adayId ? null : formTaslakAnahtari(tip, mevcut?.id);
+  const taban = useMemo(() => (mevcut ? iz(mevcut.veri) : null), [mevcut?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [bekleyenTaslak, setBekleyenTaslak] = useState<Taslak<any> | null>(() => {
+    if (!taslakAnahtar) return null;
+    const t = taslakOku<any>(taslakAnahtar);
+    if (t && mevcut && t.taban !== taban) { taslakSil(taslakAnahtar); return null; } // kayıt o arada değişti: eski taslak önerilmez
+    return t && t.veri && typeof t.veri === "object" ? t : null;
+  });
+  const otoTaslak = useOtoTaslak(taslakAnahtar, f, ilkHal.degisti, { taban });
+  const taslakGeriYukle = () => { const v = bekleyenTaslak!.veri; setF({ ...v, tip, ozellik: { ...(v.ozellik ?? {}) } }); setBekleyenTaslak(null); bildir("Taslak geri yüklendi — kaydetmeyi unutmayın"); };
+  const taslakAt = () => { if (taslakAnahtar) taslakSil(taslakAnahtar); setBekleyenTaslak(null); };
   /** v3.37 — başarılıysa true; { gitme: false } ile çağrılınca (kaydetmeden çıkma sorusu) ekran değiştirmez */
   function kaydet(secenek?: { gitme?: boolean }): boolean {
     const gitme = secenek?.gitme !== false;
@@ -276,6 +290,7 @@ export function KayitFormu({ tip, id, taslak, adayId, geri }: { tip: "TALEP" | "
     const kayit: Kayit = { id: mevcut?.id ?? yeniId(tip), olusturma: mevcut?.olusturma ?? BUGUN.toISOString(), veri: p.data };
     kayitKaydet(kayit);
     birak(); ilkHal.sifirla(); // kaydedildi: ayrılırken artık sorulmaz
+    otoTaslak.sil(); // v3.54 — kaydedilen formun taslağı silinir
     if (adayId) {
       guncelle((dd) => (dd.aktifIceAktarma ? { ...dd, aktifIceAktarma: { ...dd.aktifIceAktarma, adaylar: dd.aktifIceAktarma.adaylar.map((a) => (a.id === adayId ? { ...a, durum: "EKLENDI" as const } : a)) } } : dd));
       bildir("Havuza eklendi"); if (gitme) geriDon({ donus: true, yedek: { ad: "veri", alt: "wa" } }); return true;
@@ -296,6 +311,10 @@ export function KayitFormu({ tip, id, taslak, adayId, geri }: { tip: "TALEP" | "
     {/* v3.24 — Geri ve başlık tek satırda (v3.36: düğme "← Geri"; kaydetmeden formun açıldığı ekrana döner, telefonun geri tuşu da aynı) */}
     <div className="bas-satir"><button className="btn kucuk geri" title="Kaydetmeden geri dön" onClick={vazgec}>← Geri</button>
       <h2>{mevcut ? "Kaydı düzenle" : taslak ? "Çıkarılan kaydı kontrol edin" : talep ? "Yeni talep" : "Yeni portföy"}</h2></div>
+    {bekleyenTaslak && <div className="taslak-seridi" role="status">
+      <span>📝 Kaydedilmemiş taslağınız var <small className="ipucu">({taslakZamani(bekleyenTaslak.zaman)})</small></span>
+      <span className="satir"><button type="button" className="btn kucuk birincil" onClick={taslakGeriYukle}>Geri yükle</button><button type="button" className="btn kucuk" onClick={taslakAt}>Sil</button></span>
+    </div>}
     {hatalar.length > 0 && <div className="hata-kutu" role="alert"><b>Kaydedilmedi — {hatalar.length} sorun var:</b><ul>{hatalar.map((h, i) => <li key={i}><b>{h.yer}:</b> {h.mesaj}</li>)}</ul></div>}
 
     <Bolum baslik="Temel bilgiler" acik>
@@ -355,7 +374,7 @@ export function KayitFormu({ tip, id, taslak, adayId, geri }: { tip: "TALEP" | "
           </div>
         </details>}
         <div className="alan genis"><label htmlFor="f-baslik">Başlık</label><input id="f-baslik" maxLength={160} value={f.baslik ?? ""} onChange={(e) => set("baslik", e.target.value)} placeholder="Kısa, tek satır" /></div>
-        <div className="alan genis"><label htmlFor="f-aciklama">Açıklama <small className="ipucu">· kartta kısaca, detayda tamamı</small></label><textarea id="f-aciklama" rows={3} maxLength={2000} value={f.aciklama ?? ""} onChange={(e) => set("aciklama", e.target.value || null)} placeholder="Mülkün / talebin ayrıntısı: cephe, kullanım, sahibin beklentisi…" /></div>
+        <div className="alan genis"><label htmlFor="f-aciklama">Açıklama <small className="ipucu">· kartta kısaca, detayda tamamı</small> <SesDugmesi kucuk etiket="Açıklamayı sesle yaz" bildir={bildir} ekle={(m) => setF((x: any) => ({ ...x, aciklama: sesEkle(x.aciklama ?? "", m).slice(0, 2000) || null }))} /></label><textarea id="f-aciklama" rows={3} maxLength={2000} value={f.aciklama ?? ""} onChange={(e) => set("aciklama", e.target.value || null)} placeholder="Mülkün / talebin ayrıntısı: cephe, kullanım, sahibin beklentisi…" /></div>
       </div>
       {ekstra.includes("krediyeUygun") && <div className="cip-satir bool-satir"><button type="button" className={cx("bool-cip", f.krediyeUygun === true && "evet", f.krediyeUygun === false && "hayir")} onClick={() => set("krediyeUygun", f.krediyeUygun == null ? true : f.krediyeUygun ? false : null)}><span className="isaret">{f.krediyeUygun === true ? "✓" : f.krediyeUygun === false ? "✕" : "+"}</span>Krediye uygun</button></div>}
       <div className="cip-satir bool-satir"><button type="button" className={cx("bool-cip", f.takasaAcik === true && "evet", f.takasaAcik === false && "hayir")} onClick={() => set("takasaAcik", f.takasaAcik == null ? true : f.takasaAcik ? false : null)}><span className="isaret">{f.takasaAcik === true ? "✓" : f.takasaAcik === false ? "✕" : "+"}</span>Takasa açık</button></div>

@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.53 · 15 Aralık 2026
+ * Anahtar CRM v3.54 · 20 Aralık 2026
  * v3.34 — veritabanlı: kampanya ekleme, aylık harcama, kayıt sayısı ve maliyet, asistanın yalnızca adları görmesi, başka ofisten yalıtım.
  */
 import { test } from "node:test";

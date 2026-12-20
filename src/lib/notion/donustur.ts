@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.53 · 15 Aralık 2026
+ * Anahtar CRM v3.54 · 20 Aralık 2026
  * Notion API sayfası → Anahtar taslağı (kişi / portföy / talep). Veritabanısız, saf fonksiyonlar;
  * demo ve sunucu senkron işi aynı kodu kullanır. Enum çevirileri: ./eslestirme.ts
  */

@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.53 · 15 Aralık 2026
+ * Anahtar CRM v3.54 · 20 Aralık 2026
  * v3.50 — veritabanlı: kayit_belge tablosu ve /api/kayit/:id/belgeler rotası (Supabase Storage taklit edilir)
  */
 import { test } from "node:test";

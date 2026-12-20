@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.53 · 15 Aralık 2026
+ * Anahtar CRM v3.54 · 20 Aralık 2026
  * v3.3 — veritabanısız testler: WhatsApp ayrıştırıcı + ön filtre, mülk tipi benzerliği, konut eşleştirmesi,
  * konum öğrenme, alan-grup tutarlılığı.  Çalıştır: npx tsx --test tests/v33.test.ts
  */

@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.53 · 15 Aralık 2026
+ * Anahtar CRM v3.54 · 20 Aralık 2026
  * Demo — Akıllı giriş kutusu ("Anahtar AI"). Ana sayfanın en üstünde ve Veri girişi › Yapıştır'da aynı bileşen.
  *   1) Metin önce yorumlanır (src/lib/ai/yorumlayici.ts): portal ilan sayfası, WhatsApp sohbet dökümü, toplu liste,
  *      tek talep / ilan, yalnızca bağlantı, kişi / telefon ya da soru.
@@ -41,6 +41,8 @@ import { kaynakOf, kaynakUygula, KAYNAK_SECIMLERI, KAYNAK_SECIM_ETIKET, type Kay
 import { sohbetKaynagiUygula, kimlikKur } from "../src/lib/domain/sohbet-kaynagi";
 import { KaynakSecici } from "./kaynak-secici";
 import { aciklamaOzeti, aciklamayaBirlestir } from "../src/lib/domain/ozet-notu";
+import { SesDugmesi, sesEkle } from "./ses";
+import { metinTaslakAnahtari, taslakOku, useOtoTaslak } from "./taslak";
 
 /** Çözücü sonucunu filtre konumuna çevir */
 export function konumOnerileri(ifadeler: string[]): KonumOnerisi[] {
@@ -180,7 +182,10 @@ export function AkilliKutu({ gomulu = false, baslangic = "", donus }: { gomulu?:
   const HK = gomulu ? "vg.ak." : "ana.ak."; // v3.15: forma gidip "Vazgeç" ile dönülünce yorumlanan metin ve sonuçlar yerinde kalır
   hafizaBaslat(HK, donus);
   const GERI: Ekran = gomulu ? { ad: "veri", alt: "metin" } : { ad: "ana" };
-  const [metin, setMetin] = useKalici(HK + "metin", baslangic);
+  // v3.54 — yazılan metin bu cihazda taslak olarak saklanır: sayfa yenilense ya da uygulama kapansa da kutuda geri gelir
+  const TK = metinTaslakAnahtari(gomulu ? "veri" : "ana");
+  const [metin, setMetin] = useKalici(HK + "metin", () => baslangic || (taslakOku<string>(TK)?.veri ?? ""));
+  useOtoTaslak(TK, metin, metin.trim().length > 0, { bos: !metin.trim() });
   const [islenen, setIslenen] = useKalici(HK + "islenen", "");
   const [yorum, setYorum] = useKalici(HK + "yorum", null as Yorum | null);
   const [ai, setAi] = useKalici(HK + "ai", null as { kayitlar: any[]; aciklama: string; tur: string } | null);
@@ -412,6 +417,7 @@ Yalnızca şu JSON'u döndür: {"hedef":"PORTFOY|TALEP","aileler":["DEPO|URETIM|
             onChange={(e: any) => setMetin(e.target.value)}
             onKeyDown={(e: any) => { if (e.key === "Enter" && !e.shiftKey && !metin.includes("\n") && !gomulu) { e.preventDefault(); calistir(); } }} />
           <div className="ai-eylem">
+            <SesDugmesi kucuk etiket="Sesle yaz" bildir={bildir} ekle={(m) => setMetin((x: string) => sesEkle(x, m))} />
             {metin.length > 0 && <button type="button" className="ai-ikon" aria-label="Metni temizle" title="Temizle" onClick={() => { setMetin(""); temizle(); setGenis(false); }}>×</button>}
             {satirSayisi > 3 && <button type="button" className="ai-ikon" aria-label={genis ? "Metin kutusunu küçült" : "Metin kutusunu büyüt"} title={genis ? "Küçült" : "Büyüt"} onClick={() => setGenis(!genis)}>{genis ? "▴" : "▾"}</button>}
             <span className="ai-sayac">{metin.length > 200 ? `${metin.length.toLocaleString("tr-TR")} karakter` : ""}</span>

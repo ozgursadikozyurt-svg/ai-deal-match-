@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.53 · 15 Aralık 2026
+ * Anahtar CRM v3.54 · 20 Aralık 2026
  * Demo — ekranların ortak parçaları: depo bağlamı, küçük bileşenler, eşleşme hesabı, konum öneri kutusu.
  */
 import React, { createContext, useContext, useMemo, useRef, useState } from "react";
@@ -211,6 +211,32 @@ export function useEslesmeler(koparilanDahil = false): Eslesme[] {
   return useMemo(() => (koparilanDahil ? tum : tum.filter((e) => d.eslesmeNotlari[`${e.t.id}~${e.p.id}`]?.durum !== "REDDEDILDI")), [tum, d.eslesmeNotlari, koparilanDahil]);
 }
 export const eKey = (tid: string, pid: string) => `${tid}~${pid}`;
+
+/**
+ * v3.54 — kayıt başına uygun karşı taraf sayısı (talep → kaç portföy, portföy → kaç talep / alıcı).
+ * Sayılan: koparılmamış ve "Uygun değil" olmayan (Sunulabilir + Koşullu) eşleşmeler; aynı karşı kayıt bir kez sayılır.
+ * Eşleşme listesi değişmedikçe bir kez hesaplanır (yüzlerce kart aynı haritayı paylaşır).
+ */
+export function eslesmeSayilariHesapla(es: Eslesme[], notlar: Record<string, { durum?: string } | undefined> = {}): Map<string, number> {
+  const kume = new Map<string, Set<string>>();
+  const ekle = (a: string, b: string) => { let s = kume.get(a); if (!s) kume.set(a, (s = new Set())); s.add(b); };
+  for (const e of es) {
+    if (e.s.uygunluk === "UYGUN_DEGIL" || notlar[eKey(e.t.id, e.p.id)]?.durum === "REDDEDILDI") continue;
+    ekle(e.t.id, e.p.id); ekle(e.p.id, e.t.id);
+  }
+  return new Map([...kume].map(([k, s]) => [k, s.size]));
+}
+let SAYAC_ORTAK: { es: Eslesme[]; notlar: unknown; sonuc: Map<string, number> } | null = null;
+export function useEslesmeSayilari(): Map<string, number> {
+  const { d } = useDepo();
+  const tum = useMemo(() => eslesmeleriHesapla(d), [d.kayitlar, d.kisiler, d.ogrenilen, d.ayarlar.sahiplik, d.ayarlar.paylasim]);
+  return useMemo(() => {
+    if (SAYAC_ORTAK && SAYAC_ORTAK.es === tum && SAYAC_ORTAK.notlar === d.eslesmeNotlari) return SAYAC_ORTAK.sonuc;
+    const sonuc = eslesmeSayilariHesapla(tum, d.eslesmeNotlari as any);
+    SAYAC_ORTAK = { es: tum, notlar: d.eslesmeNotlari, sonuc };
+    return sonuc;
+  }, [tum, d.eslesmeNotlari]);
+}
 
 // ───────── Konum öneri kutusu (yazdıkça öneri) ─────────
 const TUR_ETIKET: Record<KonumOnerisi["tur"], string> = { IL: "İl", ILCE: "İlçe", MAHALLE: "Mahalle", ALTBOLGE: "Alt bölge", REFERANS: "Referans", YAZIM: "Yazım" };

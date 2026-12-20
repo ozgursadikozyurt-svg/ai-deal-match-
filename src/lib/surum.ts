@@ -1,13 +1,13 @@
 /**
- * Anahtar CRM v3.53 · 15 Aralık 2026
+ * Anahtar CRM v3.54 · 20 Aralık 2026
  * Sürüm bilgisinin TEK kaynağı. Demo ekranındaki sürüm etiketi, "Bu sürümde neler var" paneli
  * ve kök dizindeki SURUMLER.md bu dosyadan üretilir (npm run demo).
  * Yeni sürümde: SURUM + TARIH güncellenir, SURUM_GECMISI'nin BAŞINA yeni kayıt eklenir.
  */
-export const SURUM = "3.53";
-export const TARIH = "15 Aralık 2026";
+export const SURUM = "3.54";
+export const TARIH = "20 Aralık 2026";
 /** Dosya adlarında kullanılan biçim: schema_v3.5_30Eylul2026 */
-export const DOSYA_EKI = "v3.53_15Aralik2026";
+export const DOSYA_EKI = "v3.54_20Aralik2026";
 
 export interface SurumKaydi {
   surum: string;
@@ -19,6 +19,28 @@ export interface SurumKaydi {
 }
 
 export const SURUM_GECMISI: SurumKaydi[] = [
+  {
+    surum: "3.54",
+    tarih: "20 Aralık 2026",
+    baslik: "Kartlarda eşleşme sayısı · 🎤 Sesle doldur · Otomatik taslak · Yetki belgesi uyarısı · Google yorumu hatırlatması",
+    degisenler: [
+      "Talep ve portföy kartlarında kaç uygun eşleşme olduğu yazar: \"🔗 3 uygun portföy\" / \"🔗 4 uygun talep\"; hiç yoksa \"⚠ Eşleşme yok\". Sayılan: Sunulabilir + Koşullu eşleşmeler (koparılanlar ve \"Uygun değil\" olanlar sayılmaz). Eşleşmeler ekranına girmeden fırsat görünür.",
+      "Talepler ve Portföyler listesinde iki yeni süzgeç: \"🔗 Eşleşmesi olan\" ve \"⚠ Eşleşme yok (sayı)\". Eşleşmesi olmayan talepler için portföy aramak, eşleşmesi olmayan portföyler için talep bulmak tek dokunuş.",
+      "🎤 Sesle doldur: Anahtar AI kutusunda ve portföy / talep formunun Açıklama alanında mikrofon düğmesi. Konuştuğunuz Türkçe metin yazının sonuna eklenir. Tarayıcının kendi konuşma tanıması kullanılır (ücretsiz, yapay zekâ kotası harcamaz). Chrome, Edge, Android ve iPhone Safari'de çalışır; desteklemeyen tarayıcıda düğme görünmez. İlk kullanımda tarayıcı mikrofon izni ister.",
+      "Otomatik taslak: elle açılan yeni portföy / talep formu ve düzenleme formu bu cihazda kendiliğinden saklanır. Sayfa yenilense, telefon uygulamayı kapatsa da form yeniden açılınca üstte \"📝 Kaydedilmemiş taslağınız var — Geri yükle / Sil\" çıkar. Kaydedince taslak silinir; 7 günden eski taslak gösterilmez. Kayıt o arada başka yerden değiştiyse eski düzenleme taslağı önerilmez.",
+      "Anahtar AI kutusuna yazılan metin de saklanır: sayfa yenilenince kutuda geri gelir; kutu boşaltılınca silinir.",
+      "Yetki belgesi uyarısı: yetki bitiş tarihi 15 gün içinde olan (ya da 30 güne kadar önce bitmiş) aktif portföyler Ana Sayfa'da \"▤ Yetki belgesi\" kartında listelenir; portföy kartında da \"Yetki 12 gün\" / \"Yetki 3 gün önce bitti\" rozeti çıkar. Görev açmaz. \"Tamam\" o tarih için uyarıyı kapatır; yeni bitiş tarihi girilince uyarı kendiliğinden kalkar.",
+      "Google yorumu hatırlatması (yalnızca hatırlatma): yeni işlem kaydedilince \"müşteriden Google yorumu istemeyi unutmayın\" uyarısı çıkar; İşlemler ekranının üstünde son 30 günün işlemleri müşteri adı ve telefonuyla \"⭐ Google yorumu\" kartında durur. \"İstedim ✓\" ya da \"Gerek yok\" deyince o işlem listeden düşer. Görev açmaz, mesaj göndermez.",
+      "Yetki uyarısı, yorum hatırlatması ve taslaklar yalnızca bu tarayıcıda tutulur (sunucuya gitmez); \"Tamam\" / \"İstedim\" seçimi telefon ve bilgisayarda ayrı ayrı hatırlanır. Veritabanı değişikliği yok.",
+    ],
+    testEt: [
+      "Portföyler listesini açın: aktif kartlarda \"🔗 n uygun talep\" ya da \"⚠ Eşleşme yok\" görünmeli. Üstteki \"⚠ Eşleşme yok\" süzgecine basın: yalnızca eşleşmesi olmayanlar kalmalı.",
+      "Ana sayfadaki Anahtar AI kutusunda 🎤 düğmesine basın, mikrofona izin verin, \"Lara'da üç artı bir satılık daire sekiz milyona kadar\" deyin: metin kutuya yazılmalı. Yeniden basınca dinleme durur.",
+      "Yeni portföy formunu açın, birkaç alan doldurun, kaydetmeden sayfayı yenileyin. Yeniden + Yeni portföy: üstte \"📝 Kaydedilmemiş taslağınız var\" › Geri yükle: yazdıklarınız gelmeli.",
+      "Bir portföyü düzenleyin › Yetki belgesi › Bitiş tarihini 10 gün sonrası yapıp kaydedin: Ana Sayfa'da \"▤ Yetki belgesi\" kartında ve portföy kartında \"Yetki 10 gün\" görünmeli. Tamam'a basınca kart kalkmalı.",
+      "İşlemler › + Yeni işlem › kaydedin: \"Google yorumu istemeyi unutmayın\" uyarısı çıkmalı ve ekranın üstündeki \"⭐ Google yorumu\" kartında işlem görünmeli. \"İstedim ✓\" ile kalkmalı.",
+    ],
+  },
   {
     surum: "3.53",
     tarih: "15 Aralık 2026",

@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.53 · 15 Aralık 2026
+ * Anahtar CRM v3.54 · 20 Aralık 2026
  * v3.35 — veritabanısız: işlem türü tahmini, aylık bana kalan (tahsilat ayı), Polaris dönüşümü, yetkiler, şema / migration, arayüz bağlantıları.
  */
 import { test } from "node:test";

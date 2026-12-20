@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.53 · 15 Aralık 2026
+ * Anahtar CRM v3.54 · 20 Aralık 2026
  * v3.52 — yapay zekâ 503 "high demand": sunucuda yeniden deneme + yedek model; içe aktarmada paket başına yeniden deneme
  */
 import { test } from "node:test";

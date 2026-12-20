@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.53 · 15 Aralık 2026
+ * Anahtar CRM v3.54 · 20 Aralık 2026
  * v3.4 — veritabanısız testler: geçerlilik süresi (satılık/kiralık), tekrar yükleme koruması,
  * portal arama bağlantıları, kayıt ↔ kişi doğrulaması, demo filtreleri.
  */

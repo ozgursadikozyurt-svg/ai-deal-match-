@@ -5,6 +5,25 @@
 > Bu dosya `src/lib/surum.ts`'ten otomatik üretilir (`npm run demo`). Elle düzenlemeyin.
 > Dağıtılan dosyaların adı `ad_v<sürüm>_<gün><Ay><yıl>` biçimindedir (örn. `schema_v3.2_30Eylul2026.prisma`).
 
+## v3.54 · 20 Aralık 2026 — Kartlarda eşleşme sayısı · 🎤 Sesle doldur · Otomatik taslak · Yetki belgesi uyarısı · Google yorumu hatırlatması
+
+- Talep ve portföy kartlarında kaç uygun eşleşme olduğu yazar: "🔗 3 uygun portföy" / "🔗 4 uygun talep"; hiç yoksa "⚠ Eşleşme yok". Sayılan: Sunulabilir + Koşullu eşleşmeler (koparılanlar ve "Uygun değil" olanlar sayılmaz). Eşleşmeler ekranına girmeden fırsat görünür.
+- Talepler ve Portföyler listesinde iki yeni süzgeç: "🔗 Eşleşmesi olan" ve "⚠ Eşleşme yok (sayı)". Eşleşmesi olmayan talepler için portföy aramak, eşleşmesi olmayan portföyler için talep bulmak tek dokunuş.
+- 🎤 Sesle doldur: Anahtar AI kutusunda ve portföy / talep formunun Açıklama alanında mikrofon düğmesi. Konuştuğunuz Türkçe metin yazının sonuna eklenir. Tarayıcının kendi konuşma tanıması kullanılır (ücretsiz, yapay zekâ kotası harcamaz). Chrome, Edge, Android ve iPhone Safari'de çalışır; desteklemeyen tarayıcıda düğme görünmez. İlk kullanımda tarayıcı mikrofon izni ister.
+- Otomatik taslak: elle açılan yeni portföy / talep formu ve düzenleme formu bu cihazda kendiliğinden saklanır. Sayfa yenilense, telefon uygulamayı kapatsa da form yeniden açılınca üstte "📝 Kaydedilmemiş taslağınız var — Geri yükle / Sil" çıkar. Kaydedince taslak silinir; 7 günden eski taslak gösterilmez. Kayıt o arada başka yerden değiştiyse eski düzenleme taslağı önerilmez.
+- Anahtar AI kutusuna yazılan metin de saklanır: sayfa yenilenince kutuda geri gelir; kutu boşaltılınca silinir.
+- Yetki belgesi uyarısı: yetki bitiş tarihi 15 gün içinde olan (ya da 30 güne kadar önce bitmiş) aktif portföyler Ana Sayfa'da "▤ Yetki belgesi" kartında listelenir; portföy kartında da "Yetki 12 gün" / "Yetki 3 gün önce bitti" rozeti çıkar. Görev açmaz. "Tamam" o tarih için uyarıyı kapatır; yeni bitiş tarihi girilince uyarı kendiliğinden kalkar.
+- Google yorumu hatırlatması (yalnızca hatırlatma): yeni işlem kaydedilince "müşteriden Google yorumu istemeyi unutmayın" uyarısı çıkar; İşlemler ekranının üstünde son 30 günün işlemleri müşteri adı ve telefonuyla "⭐ Google yorumu" kartında durur. "İstedim ✓" ya da "Gerek yok" deyince o işlem listeden düşer. Görev açmaz, mesaj göndermez.
+- Yetki uyarısı, yorum hatırlatması ve taslaklar yalnızca bu tarayıcıda tutulur (sunucuya gitmez); "Tamam" / "İstedim" seçimi telefon ve bilgisayarda ayrı ayrı hatırlanır. Veritabanı değişikliği yok.
+
+**Demo'da test edilecekler**
+
+- [ ] Portföyler listesini açın: aktif kartlarda "🔗 n uygun talep" ya da "⚠ Eşleşme yok" görünmeli. Üstteki "⚠ Eşleşme yok" süzgecine basın: yalnızca eşleşmesi olmayanlar kalmalı.
+- [ ] Ana sayfadaki Anahtar AI kutusunda 🎤 düğmesine basın, mikrofona izin verin, "Lara'da üç artı bir satılık daire sekiz milyona kadar" deyin: metin kutuya yazılmalı. Yeniden basınca dinleme durur.
+- [ ] Yeni portföy formunu açın, birkaç alan doldurun, kaydetmeden sayfayı yenileyin. Yeniden + Yeni portföy: üstte "📝 Kaydedilmemiş taslağınız var" › Geri yükle: yazdıklarınız gelmeli.
+- [ ] Bir portföyü düzenleyin › Yetki belgesi › Bitiş tarihini 10 gün sonrası yapıp kaydedin: Ana Sayfa'da "▤ Yetki belgesi" kartında ve portföy kartında "Yetki 10 gün" görünmeli. Tamam'a basınca kart kalkmalı.
+- [ ] İşlemler › + Yeni işlem › kaydedin: "Google yorumu istemeyi unutmayın" uyarısı çıkmalı ve ekranın üstündeki "⭐ Google yorumu" kartında işlem görünmeli. "İstedim ✓" ile kalkmalı.
+
 ## v3.53 · 15 Aralık 2026 — Hızlı açılış (~15 sn → ~3 sn) · Anahtar AI özeti Açıklama'ya, kişi kartına · Kimin / Görür / Kaynak tek satırda
 
 - Açılış hızı: kayıtlar 60'arlı ve sırayla (yaklaşık 1.960 kayıt için 33 istek, ~13 sn) değil, 150'şerli ve 4'er paralel gelir; ayarlar, kayıtlar ve kişiler aynı anda istenir. Uygulama dosyası da küçüldü (2,7 MB → 2,1 MB).

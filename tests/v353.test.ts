@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.53 · 15 Aralık 2026
+ * Anahtar CRM v3.54 · 20 Aralık 2026
  * v3.53 — Anahtar AI özet notu → kaydın "Görüşmeler ve notlar"ı; örnek düğmeleri kalktı; hızlı açılış (paralel kayıt sayfaları)
  */
 import { test as nodeTest } from "node:test";
@@ -29,7 +29,7 @@ const SOHBET = `[12.12.2026 10:15] Ali Yılmaz: Merhaba
 [12.12.2026 10:17] Ali Yılmaz: Tapu kat irtifaklı, iskan bu ay çıkıyor. Tır girişi var, yükseklik 9 metre.
 [12.12.2026 10:18] Ali Yılmaz: 0532 111 22 33`;
 
-test("sürüm 3.53", () => assert.equal(SURUM, "3.53"));
+test("sürüm 3.53+", () => assert.ok(Number(SURUM) >= 3.53));
 
 test("özet notu: künye + önemli cümleler + notlar; selam ve yalnız telefon satırları atılır", () => {
   const o = ozetNotuOlustur({ metin: SOHBET, veri: { tip: "PORTFOY", islemTipi: "SATILIK", fiyat: 8_500_000, m2: 450, gondeAdi: "Ali Yılmaz", gondeTelefon: "05321112233" }, konum: "Kepez / Kuzeyyaka", notlar: ["krediye uygun"], uyarilar: ["oda sayısı yok"], kaynak: "Emlak grubu" });

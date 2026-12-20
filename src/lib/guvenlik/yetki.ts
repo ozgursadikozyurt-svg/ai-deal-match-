@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.53 · 15 Aralık 2026
+ * Anahtar CRM v3.54 · 20 Aralık 2026
  * ROLLER VE YETKİLER — tek kaynak.
  *
  * Dört rol var:

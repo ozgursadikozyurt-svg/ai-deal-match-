@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.53 · 15 Aralık 2026
+ * Anahtar CRM v3.54 · 20 Aralık 2026
  * Anahtar AI kutusuna yazılan / yapıştırılan metnin ÖNEMLİ kısımlarını kısa bir özete çevirir.
  * v3.53 — özet kaydın AÇIKLAMA alanına yazılır (kartta kısaca, detayda tamamı); "Görüşmeler ve notlar"a girmez.
  *   Kişi adı / telefonu açıklamaya yazılmaz: kişi kartına girer ve kayda bağlanır (demo/ai-kutusu.tsx).

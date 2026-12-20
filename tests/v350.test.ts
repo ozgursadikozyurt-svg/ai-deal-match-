@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.53 · 15 Aralık 2026
+ * Anahtar CRM v3.54 · 20 Aralık 2026
  * v3.50 — portföy "Dosyalar" sekmesi: kurallar (tür, boyut, adet, kategori tahmini) ve arayüz (sekme, liste, kategori, iki dokunuşla silme, ekleme)
  */
 import { test } from "node:test";

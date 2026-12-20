@@ -1385,6 +1385,25 @@ td{line-height:1.5}
   .btn,.fb,.sekmeler button{min-height:40px}
   .btn.kucuk{min-height:34px}
 }
+/* v3.54 — sesle doldur, otomatik taslak, eşleşme sayısı, yetki uyarısı, yorum hatırlatması */
+.ses-sar{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.ses-dugme{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:4px 11px;font:inherit;font-size:.82rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.ses-dugme.kucuk{min-width:34px;height:34px;padding:0 9px;justify-content:center}
+.ses-dugme.dinliyor{background:var(--kotu-bg);color:var(--kotu);border-color:var(--kotu)}
+.ses-nokta{width:8px;height:8px;border-radius:50%;background:currentColor;animation:ses-nabiz 1s ease-in-out infinite}
+@keyframes ses-nabiz{50%{opacity:.25}}
+.ses-ara{color:var(--mut);font-size:.78rem;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+label .ses-sar{margin-left:6px}
+.taslak-seridi{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:var(--mavi-bg);color:var(--mavi);border-radius:12px;padding:9px 12px;font-size:.9rem}
+.es-suzgec{margin-top:-2px}
+.kart.yetki-uyari{border-left:4px solid var(--uyari)}.kart.yetki-uyari.kotu{border-left-color:var(--kotu)}
+.yetki-uyari h3,.yorum-hatirlatma h3{margin:0;font-size:1rem}
+.yetki-liste,.yorum-liste{list-style:none;margin:8px 0 4px;padding:0;display:flex;flex-direction:column;gap:6px}
+.yetki-liste li{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.yetki-liste li .link-btn{text-align:left;flex:1 1 180px}
+.yorum-liste li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.kart.yorum-hatirlatma{border-left:4px solid #e0a100}
+@media (prefers-reduced-motion:reduce){.ses-nokta{animation:none}}
 </style>
 <div id="kok"></div>
 <noscript>Bu demo için JavaScript gereklidir.</noscript>

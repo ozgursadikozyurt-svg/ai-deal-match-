@@ -1,4 +1,4 @@
-// Anahtar CRM v3.53 · 15 Aralık 2026
+// Anahtar CRM v3.54 · 20 Aralık 2026
 // Konum öğrenme (bkz. src/lib/lokasyon/ogrenme.ts)
 // GET  /api/lokasyon/ogrenme?durum=BEKLIYOR   → adaylar + en olası konum önerisi (güçlü/zayıf)
 // POST /api/lokasyon/ogrenme { ifade, hedef: { ilceId, mahalleId?, altBolgeId? }, tip? }  → onayla: sözlüğe (alias) ekle

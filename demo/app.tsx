@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.53 · 15 Aralık 2026
+ * Anahtar CRM v3.54 · 20 Aralık 2026
  * Demo uygulaması — gerçek uygulamanın kurallarını (doğrulama, konum çözücü + öğrenme, teknik alanlar,
  * eşleştirme önizlemesi, WhatsApp içe aktarma, Gemini şeması) tarayıcıda örnek veriyle çalıştırır.
  * Derleme: npm run demo  →  dist/anahtar-ai-demo_<sürüm>.html
@@ -20,12 +20,14 @@ import { ILCELER, INDEKS, ogrenilenleriYukle } from "./lokasyon";
 import { CANLI, depoYukle, depoKaydet, calismaIli, kalanGun, sureUzat, ornekVeriyiKur, type DepoDurumu, type Kayit, type Veri, type PipelineDurum } from "./depo";
 import { tipCeliskisi } from "../src/lib/domain/tip-celiskisi";
 import { kiraPeriyotSuphesi } from "../src/lib/eslestirme/onizleme";
-import { C, useDepo, tipYaz, cx, Pill, IslemPill, UYGUNLUK, Skor, Gerekceler, TTL, baslikOf, fiyatOf, m2Of, oneCikanlar, Kopyala, IlanNoCip, DurumPill, useEslesmeler, eKey, enumYaz, telYaz, tarihYaz, lokEtiket, type Ctx, type Ekran, type Eslesme } from "./ortak";
+import { C, useDepo, tipYaz, cx, Pill, IslemPill, UYGUNLUK, Skor, Gerekceler, TTL, baslikOf, fiyatOf, m2Of, oneCikanlar, Kopyala, IlanNoCip, DurumPill, useEslesmeler, useEslesmeSayilari, eKey, enumYaz, telYaz, tarihYaz, lokEtiket, type Ctx, type Ekran, type Eslesme } from "./ortak";
 import { KayitFormu } from "./form";
 import { VeriGirisi } from "./ice-aktarma";
 import { Konumlar } from "./konumlar";
 import { GorusmeNotlari } from "./notlar";
 import { DikkatSeridi, SuresiYaklasanlar, UzatDugmesi, Aciklama } from "./sure";
+import { EslesmeSayiPill, YetkiUyarilari } from "./hatirlatma";
+import { yetkiKalanGun, yetkiYazisi, yetkiUyarisiGerekli } from "../src/lib/domain/hatirlatma";
 import { GorevlerEkrani } from "./gorevler";
 import { kimOf } from "../src/lib/domain/kim";
 import { suresizMi, UZAT_ESIK_GUN } from "../src/lib/domain/gecerlilik";
@@ -93,6 +95,8 @@ function AnaSayfa({ donus }: { donus?: boolean } = {}) {
     <div className="karsilama"><h1>{(() => { const h = new Date().getHours(); return h < 11 ? "Günaydın" : h < 18 ? "İyi günler" : "İyi akşamlar"; })()} Özgür</h1></div>
     {/* v3.30 — gözden kaçmasın: süre ve eşitleme uyarıları en üstte */}
     <DikkatSeridi cakisma={cakismaSay} />
+    {/* v3.54 — yetki belgesi bitmek üzere olan portföyler (görev açmaz, yalnızca uyarır) */}
+    <YetkiUyarilari />
     {/* v3.36 — Özgür (19 Eki 2026): Benim ve ofisim / Bugün, Anahtar AI kutusunun altında */}
     <AkilliKutu donus={donus} />
     <section className="kart benim-kisayol" aria-label="Benim ve ofisim">
@@ -144,6 +148,8 @@ export function KayitKart({ k, sec, uzat }: { k: Kayit; sec?: { on: boolean; deg
   const kisiAdlari = (v.kisiler ?? []).map((b) => d.kisiler.find((x) => x.id === b.kisiId)?.adSoyad).filter((a): a is string => !!a && !(kimAd && kimAd.includes(sade(a))));
   const kalan = kalanGun(v);
   const uzatGoster = uzat ?? (kalan != null && kalan <= UZAT_ESIK_GUN && (v.durum === "ACTIVE" || v.durum === "EXPIRED"));
+  const esSayi = useEslesmeSayilari().get(k.id) ?? 0; // v3.54 — kartta uygun karşı taraf sayısı
+  const yetki = v.tip === "PORTFOY" ? yetkiKalanGun(v as any) : null; // v3.54 — yetki belgesi bitişi yaklaşıyorsa
   return <div className={cx("kart-sar", sec && "secmeli", sec?.on && "secili")}>{sec && <button type="button" className="kart-sec" aria-pressed={sec.on} aria-label={sec.on ? "Paylaşımdan çıkar" : "Paylaşıma ekle"} onClick={sec.degis}>{sec.on ? "✓" : "+"}</button>}<button className={cx("kart kayit-kart", v.durum !== "ACTIVE" && "soluk", sahip === "BENIM" && "benim", sahip === "OFIS" && "ofisim")} onClick={() => git({ ad: "detay", id: k.id })}>
     <div className="pill-satir">
       <Pill ton={v.tip === "TALEP" ? "mavi" : "yesil"}>{tipYaz(v)}</Pill>
@@ -152,7 +158,9 @@ export function KayitKart({ k, sec, uzat }: { k: Kayit; sec?: { on: boolean; deg
       <DurumPill v={v as any} />
       <TTL v={v} />
     </div>
-    <div className="pill-satir"><SahiplikRozeti s={sahip} /><KimPill v={v} /></div>
+    <div className="pill-satir"><SahiplikRozeti s={sahip} /><KimPill v={v} />
+      {v.durum === "ACTIVE" && <EslesmeSayiPill tip={v.tip} sayi={esSayi} />}
+      {v.durum === "ACTIVE" && yetkiUyarisiGerekli(yetki) && <span className={cx("pill", yetki < 0 ? "p-kotu" : "p-uyari")} title="Yetki belgesinin bitiş tarihi">{yetkiYazisi(yetki)}</span>}</div>
     <div className={cx("kk-govde", (k.fotolar?.length ?? 0) > 0 && "fotolu")}>
       {/* v3.22 — yüklü fotoğraf varsa kapak, tek küçük görsel olarak (eski "▣ N foto" rozeti yerine) */}
       <KapakKucuk k={k} />
@@ -210,13 +218,23 @@ function Liste({ tip, baslangic }: { tip: "TALEP" | "PORTFOY"; baslangic?: Filtr
   const secenek = kayitSiralama(tip);
   const sahip = useSahiplik();
   const sahipTur = (v: Veri) => sahip(v).tur;
-  const liste = siralaUygula(hepsi.filter((k) => filtreUygula(k.veri, f, kisiAd, kisiRol, sahipTur)), sr, secenek);
+  // v3.54 — "⚠ Eşleşme yok" / "🔗 Eşleşmesi var" süzgeci (yalnızca aktif kayıtlar için anlamlı)
+  const [esF, setEsF] = useKalici<"" | "YOK" | "VAR">(`liste.${tip}.es`, "");
+  const esSay = useEslesmeSayilari();
+  const esUyar = (k: Kayit) => !esF || (k.veri.durum === "ACTIVE" && (esF === "YOK" ? !esSay.get(k.id) : !!esSay.get(k.id)));
+  const filtreli = hepsi.filter((k) => filtreUygula(k.veri, f, kisiAd, kisiRol, sahipTur));
+  const yokSayisi = filtreli.filter((k) => k.veri.durum === "ACTIVE" && !esSay.get(k.id)).length;
+  const liste = siralaUygula(filtreli.filter(esUyar), sr, secenek);
   // v3.22 — Benim · Ofisim · Diğer: süzgecin geri kalanı uygulanmış sayılar
   const sahipSayilari = sahiplikSay(hepsi.filter((k) => filtreUygula(k.veri, { ...f, sahiplik: null }, kisiAd, kisiRol)), (k) => sahipTur(k.veri));
   return <div className="yigin">
     <div className="satir-ara"><h2>{tip === "TALEP" ? "Talepler" : "Portföyler"}</h2><button className="btn birincil liste-yeni" onClick={() => git({ ad: "form", tip })}>+ Yeni {tip === "TALEP" ? "talep" : "portföy"}</button></div>
     <FiltrePaneli f={f} set={setF} ogeler={hepsi.map((k) => k.veri)} sirala={<SiralaDugmesi secenekler={secenek} s={sr} set={setSr} />} />
     <SahiplikCipleri deger={f.sahiplik ?? null} set={(x) => setF({ ...f, sahiplik: x })} sayilar={sahipSayilari} />
+    <div className="cip-satir es-suzgec" role="group" aria-label="Eşleşme durumu">
+      <button type="button" className={cx("cip secilir", esF === "VAR" && "on")} aria-pressed={esF === "VAR"} onClick={() => setEsF(esF === "VAR" ? "" : "VAR")}>🔗 Eşleşmesi olan</button>
+      <button type="button" className={cx("cip secilir", esF === "YOK" && "on")} aria-pressed={esF === "YOK"} onClick={() => setEsF(esF === "YOK" ? "" : "YOK")}>⚠ Eşleşme yok ({yokSayisi})</button>
+    </div>
     <div className="satir-ara"><div className="ipucu">{liste.length} / {hepsi.length} kayıt</div>
       <span className="satir">
         {tip === "PORTFOY" && liste.length > 0 && <button className="btn kucuk" onClick={() => { setDuzeltMod(!duzeltMod); setPaylasAcik(false); setDuzeltSecili(new Set()); }}>{duzeltMod ? "Toplu düzeltmeyi kapat" : "Toplu düzelt"}</button>}
@@ -229,7 +247,7 @@ function Liste({ tip, baslangic }: { tip: "TALEP" | "PORTFOY"; baslangic?: Filtr
     {liste.map((k) => <KayitKart key={k.id} k={k} sec={duzeltMod ? { on: duzeltSecili.has(k.id), degis: () => { const y = new Set(duzeltSecili); y.has(k.id) ? y.delete(k.id) : y.add(k.id); setDuzeltSecili(y); } } : paylasAcik ? { on: paylasSecili.has(k.id), degis: () => { const y = new Set(paylasSecili); y.has(k.id) ? y.delete(k.id) : y.add(k.id); setPaylasSecili(y); } } : undefined} />)}
     {/* v3.46 — boş liste: kayıtlar süzgeç yüzünden gizliyse tek dokunuşla temizlenir; hiç kayıt yoksa nereden ekleneceği söylenir */}
     {!liste.length && (hepsi.length
-      ? <div className="bos"><p>Bu filtrede kayıt yok — {hepsi.length} {tip === "TALEP" ? "talep" : "portföy"} süzgeç yüzünden gizli.</p><button className="btn kucuk" onClick={() => setF(bosFiltre({ ara: "" }))}>Süzgeci temizle, tümünü göster</button></div>
+      ? <div className="bos"><p>Bu filtrede kayıt yok — {hepsi.length} {tip === "TALEP" ? "talep" : "portföy"} süzgeç yüzünden gizli.</p><button className="btn kucuk" onClick={() => { setF(bosFiltre({ ara: "" })); setEsF(""); }}>Süzgeci temizle, tümünü göster</button></div>
       : <div className="bos"><p>Henüz {tip === "TALEP" ? "talep" : "portföy"} yok.</p><button className="btn kucuk birincil" onClick={() => git({ ad: "form", tip })}>+ Yeni {tip === "TALEP" ? "talep" : "portföy"}</button> <button className="btn kucuk" onClick={() => git({ ad: "veri" })}>Veri Girişi'nden toplu ekle</button></div>)}
   </div>;
 }

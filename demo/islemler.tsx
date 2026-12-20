@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.53 · 15 Aralık 2026
+ * Anahtar CRM v3.54 · 20 Aralık 2026
  * İŞLEMLER — kapanan satış / kiralama ve komisyon (yalnızca ofis yöneticisi: islem.yonet).
  *
  * v3.44 — ekran Polaris'teki "İş planı · İşlemler" düzeninde yeniden kuruldu:
@@ -29,6 +29,7 @@ import {
 import { YIL_HEDEFI_VARSAYILAN } from "../src/lib/domain/ayarlar";
 import { xlsxIndir } from "../src/lib/xlsx-yaz";
 import { islemSayfalari } from "../src/lib/islem-excel";
+import { YorumHatirlatma } from "./hatirlatma";
 
 export interface IslemTarafi { kisiId: string | null; rol: TarafRolu; ad?: string; telefon?: string | null }
 export interface Islem {
@@ -205,7 +206,7 @@ export function IslemlerEkrani() {
         const yerel = { ...govde, paylasilanAd: pk?.adSoyad ?? govde.paylasilanAd, referansAd: rk?.adSoyad ?? govde.referansAd, taraflar: f.taraflar } as unknown as Islem;
         setListe((l) => (duzen.id ? l.map((x) => (x.id === duzen.id ? { ...x, ...yerel } : x)) : [{ ...yerel, id: "di" + Date.now() }, ...l]));
       }
-      bildir(duzen.id ? "İşlem güncellendi" : "İşlem eklendi");
+      bildir(duzen.id ? "İşlem güncellendi" : "İşlem eklendi — müşteriden Google yorumu istemeyi unutmayın ⭐"); // v3.54
       // Rehberdeki kişi henüz sunucuya yazılmadıysa bağ kurulamaz; işlem yine kaydedilir, ad durur.
       if (bagsiz.length) setHata(`İşlem kaydedildi. ${[...new Set(bagsiz)].join(", ")} rehberde henüz sunucuya yazılmamış, bu yüzden adıyla kaydedildi — kişi eşitlendikten sonra işlemi açıp yeniden seçerseniz bağ kurulur.`);
       kapatForm();
@@ -257,6 +258,8 @@ export function IslemlerEkrani() {
     </div>
     <p className="ipucu">Kapanan satış ve kiralamalar ile komisyonu. "Bana kalan" tahsilat ayına yazılır; tahsilatı girilmeyen işlem "bekleyen"de durur. Polaris'in İşlemler ve P&amp;L sekmeleri bu kayıtları okur. Bu ekranı yalnızca ofis yöneticisi görür.</p>
     {hata && <p role="alert" className="hata">{hata}</p>}
+    {/* v3.54 — yalnızca hatırlatma: son 30 günün işlemleri için "müşteriden Google yorumu istediniz mi?" (görev açmaz) */}
+    {!duzen && <YorumHatirlatma islemler={liste} kisiTel={(id) => { const k = kisiler.find((x) => x.id === id); return k ? { ad: k.adSoyad, tel: k.telefon } : undefined; }} />}
 
     {duzen && <section className="kart yigin" aria-label="İşlem formu" onPointerDownCapture={ilkHal.dokun} onKeyDownCapture={ilkHal.dokun} onFocusCapture={ilkHal.dokun}>
       <h3>{duzen.id ? "İşlemi düzenle" : "Yeni işlem"}</h3>

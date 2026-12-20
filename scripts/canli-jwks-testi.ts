@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.53 · 15 Aralık 2026
+ * Anahtar CRM v3.54 · 20 Aralık 2026
  * Supabase'in yeni (asimetrik, ES256 / JWKS) oturum anahtarlarıyla giriş kapısı sınaması. Sahte depo sunucusu JWKS yayınlar.
  */
 import { SignJWT, generateKeyPair, exportJWK } from "jose";
