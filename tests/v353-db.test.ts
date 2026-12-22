@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * v3.53 — /api/durum?parca=kayit: ilk sayfa toplamı verir; paralel sayfalar birleşince tüm kayıtlar tam ve tekrarsız
  */
 import { test } from "node:test";

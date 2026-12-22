@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * İçe aktarmada tekrar harcamayı önleme: daha önce yapay zekâya gönderilmiş mesajlar ve aynı dosyalar.
  */
 import type { PrismaClient } from "../../generated/prisma/client";

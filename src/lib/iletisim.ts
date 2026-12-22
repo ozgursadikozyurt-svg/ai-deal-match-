@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * Kişiyi arama ve WhatsApp bağlantıları. wa.me bağlantısı telefonda kurulu WhatsApp'ı açar;
  * WhatsApp Business kuruluysa (ya da ikisi birden kuruluysa telefon sorar) Business ile açılır.
  */

@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026 Anahtar CRM v3.48 — "Kim görür?" düğmesi (Ofise açık / Yalnız ben) */
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026 Anahtar CRM v3.48 — "Kim görür?" düğmesi (Ofise açık / Yalnız ben) */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import React from "react";

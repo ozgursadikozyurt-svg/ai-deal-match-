@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * Demo — üretilen dosyayı kullanıcıya verme: indirme (yayın sayfasında `downloads` yeteneği, yoksa tarayıcı indirmesi)
  * ve telefonun paylaşım menüsü (WhatsApp, e-posta…).
  */

@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * Gelen kutusu — veri katmanı. Ekran (demo/gelen-kutusu.tsx) yalnızca bu arayüzü bilir:
  *   canlıda dosyalar sunucudadır (/api/gelen; ham dosya Supabase Storage'da), demoda bu tarayıcıdadır (örnek dosyalarla başlar).
  * Atlananlar (aynı ilan yeniden sorulmasın diye hatırlanan anahtarlar) da buradan okunur / yazılır.

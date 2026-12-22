@@ -1,13 +1,13 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * Sürüm bilgisinin TEK kaynağı. Demo ekranındaki sürüm etiketi, "Bu sürümde neler var" paneli
  * ve kök dizindeki SURUMLER.md bu dosyadan üretilir (npm run demo).
  * Yeni sürümde: SURUM + TARIH güncellenir, SURUM_GECMISI'nin BAŞINA yeni kayıt eklenir.
  */
-export const SURUM = "3.54";
-export const TARIH = "20 Aralık 2026";
+export const SURUM = "3.54.1";
+export const TARIH = "22 Aralık 2026";
 /** Dosya adlarında kullanılan biçim: schema_v3.5_30Eylul2026 */
-export const DOSYA_EKI = "v3.54_20Aralik2026";
+export const DOSYA_EKI = "v3.54.1_22Aralik2026";
 
 export interface SurumKaydi {
   surum: string;
@@ -19,6 +19,18 @@ export interface SurumKaydi {
 }
 
 export const SURUM_GECMISI: SurumKaydi[] = [
+  {
+    surum: "3.54.1",
+    tarih: "22 Aralık 2026",
+    baslik: "Düzeltme: 🎤 Sesle doldur mikrofon izni",
+    degisenler: [
+      "🎤 düğmesine basınca \"mikrofon izni verin\" uyarısı çıkıyor, izin verilse de çalışmıyordu. Sebep: sitenin güvenlik başlığı (Permissions-Policy) mikrofonu tüm sayfalarda kapatıyordu. Mikrofon artık yalnızca Anahtar CRM'in kendi sayfalarına açık; başka sitelerin içine gömülü hâlde yine kapalı.",
+      "Uyarı mesajları cihaza göre: Android'de Chrome ve site izni adımları, konuşma tanıma hizmeti kapalıysa Google uygulamasının mikrofon izni; iPhone'da Safari ayarı.",
+    ],
+    testEt: [
+      "Telefonda uygulamayı tamamen kapatıp açın (gerekirse bir kez yenileyin) › Anahtar AI kutusu › 🎤 › izin isterse \"Uygulamayı kullanırken\" › konuşun: metin kutuya yazılmalı.",
+    ],
+  },
   {
     surum: "3.54",
     tarih: "20 Aralık 2026",

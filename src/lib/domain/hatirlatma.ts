@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * Hatırlatma kuralları (görev AÇMAZ — Özgür, 23 Eki 2026: sistem kendiliğinden görev oluşturmaz; yalnızca gösterir).
  *
  * 1. Yetki belgesi: portföyün yetki bitiş tarihi YETKI_UYARI_GUN gün içindeyse (ya da en fazla YETKI_GECMIS_GUN gün önce

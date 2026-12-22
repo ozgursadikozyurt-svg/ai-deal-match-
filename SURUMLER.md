@@ -5,6 +5,15 @@
 > Bu dosya `src/lib/surum.ts`'ten otomatik üretilir (`npm run demo`). Elle düzenlemeyin.
 > Dağıtılan dosyaların adı `ad_v<sürüm>_<gün><Ay><yıl>` biçimindedir (örn. `schema_v3.2_30Eylul2026.prisma`).
 
+## v3.54.1 · 22 Aralık 2026 — Düzeltme: 🎤 Sesle doldur mikrofon izni
+
+- 🎤 düğmesine basınca "mikrofon izni verin" uyarısı çıkıyor, izin verilse de çalışmıyordu. Sebep: sitenin güvenlik başlığı (Permissions-Policy) mikrofonu tüm sayfalarda kapatıyordu. Mikrofon artık yalnızca Anahtar CRM'in kendi sayfalarına açık; başka sitelerin içine gömülü hâlde yine kapalı.
+- Uyarı mesajları cihaza göre: Android'de Chrome ve site izni adımları, konuşma tanıma hizmeti kapalıysa Google uygulamasının mikrofon izni; iPhone'da Safari ayarı.
+
+**Demo'da test edilecekler**
+
+- [ ] Telefonda uygulamayı tamamen kapatıp açın (gerekirse bir kez yenileyin) › Anahtar AI kutusu › 🎤 › izin isterse "Uygulamayı kullanırken" › konuşun: metin kutuya yazılmalı.
+
 ## v3.54 · 20 Aralık 2026 — Kartlarda eşleşme sayısı · 🎤 Sesle doldur · Otomatik taslak · Yetki belgesi uyarısı · Google yorumu hatırlatması
 
 - Talep ve portföy kartlarında kaç uygun eşleşme olduğu yazar: "🔗 3 uygun portföy" / "🔗 4 uygun talep"; hiç yoksa "⚠ Eşleşme yok". Sayılan: Sunulabilir + Koşullu eşleşmeler (koparılanlar ve "Uygun değil" olanlar sayılmaz). Eşleşmeler ekranına girmeden fırsat görünür.

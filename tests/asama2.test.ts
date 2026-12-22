@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * AŞAMA 2 uçtan uca doğrulama — gerçek Notion CRM kayıtlarıyla.
  * Çalıştır: DATABASE_URL=... npx tsx --test tests/asama2.test.ts
  */

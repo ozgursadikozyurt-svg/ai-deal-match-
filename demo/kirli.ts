@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * Demo — kaydedilmemiş değişiklik koruması.
  *
  * Özgür (21 Eki 2026): "Talep, portföy, işlem ya da kişi kaydederken yanlışlıkla başka bir menüye tıklayınca yaptıklarım kayboluyor;

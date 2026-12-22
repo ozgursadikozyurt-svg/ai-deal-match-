@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * v3.6 — veritabanısız testler: üç yönlü birleştirme, Google Kişiler dönüştürücü + planlayıcı, Notion dönüştürücü
  * (gerçek alan adlarıyla) + planlayıcı, geri yazım, şifreleme, Notion istemcisi hız sınırı / 429 tekrarı.
  */

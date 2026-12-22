@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Anahtar CRM v3.54 · 20 Aralık 2026
+# Anahtar CRM v3.54.1 · 22 Aralık 2026
 # Temiz bir PGlite (bellek-içi Postgres) başlatır, migration + seed uygular, testleri koşar.
 set -e
 PORT=${PGPORT:-55432}

@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * Gelen kutusu — dosya parçalarından ADAY çıkarır ve havuzla karşılaştırır (mükerrer denetimi).
  *
  * İki adım bilerek ayrıdır:

@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * v3.40 — veritabanlı: parçalı açılış (durumParcasiGetir) tek seferlik durumGetir ile aynı veriyi sayfa sayfa verir.
  */
 import { test } from "node:test";

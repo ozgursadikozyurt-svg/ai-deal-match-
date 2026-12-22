@@ -1,4 +1,4 @@
-// Anahtar CRM v3.54 · 20 Aralık 2026
+// Anahtar CRM v3.54.1 · 22 Aralık 2026
 // GET /api/gelen/:id/dosya → ham dosyanın gövdesi (akış olarak aktarılır; sunucu içeriğe dokunmaz).
 // Olağan yol imzalı bağlantıdır (GET /api/gelen yanıtındaki `url`); tarayıcı ona ulaşamazsa bu yola düşer.
 import { prisma } from "@/lib/db";

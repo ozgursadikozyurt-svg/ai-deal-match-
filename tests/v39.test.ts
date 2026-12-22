@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * v3.9 — akıllı metin yorumlayıcı (önce anla, sonra ayır), çekirdek düzeltmeleri ve yeni demo ekranları.
  */
 import { test } from "node:test";

@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * Gerçek Excel (.xlsx) dosyası üretici — dış kütüphane yok (yalnızca fflate, zaten pakette).
  *
  * Neden: Özgür (2 Ara 2026) İşlemler ve P&L'in CSV değil Excel olarak dışa aktarılmasını istedi. CSV'de Türkçe harf,

@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * v3.5 — veritabanısız testler: Talep DNA'sı, eksik bilgi, Anahtar Uyum Matrisi, havuz akışı,
  * kural tabanlı hızlı ayrıştırıcı (AI kredisi harcamadan), soru → filtre, portföy edinme fırsatı.
  */

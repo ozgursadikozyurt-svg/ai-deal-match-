@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * v3.52 — yapay zekâ 503 "high demand": sunucuda yeniden deneme + yedek model; içe aktarmada paket başına yeniden deneme
  */
 import { test } from "node:test";
@@ -14,7 +14,7 @@ const basari = (icerik: object) => yanit(200, { choices: [{ message: { content: 
 const yogun = () => yanit(503, [{ error: { code: 503, message: "This model is currently experiencing high demand.", status: "UNAVAILABLE" } }]);
 const hizli = async () => {};
 
-test("sürüm 3.52+", () => assert.ok(Number(SURUM) >= 3.52));
+test("sürüm 3.52+", () => assert.ok(parseFloat(SURUM) >= 3.52));
 
 test("503'te aynı model bir kez daha denenir; ikincide gelirse yedeğe geçilmez", async () => {
   const modeller: string[] = [];

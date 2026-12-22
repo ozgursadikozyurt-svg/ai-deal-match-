@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * Demo — ekran durumunu (filtre, sıralama, sekme) ekran sökülse de koruyan kancalar.
  *
  * Sorun: uygulama ekranları `ekran.ad`'a göre koşullu çizer; bir karta girince Liste / Eşleşmeler / Kişiler

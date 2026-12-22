@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * Rehber parça parça yüklenir (Cloudflare ücretsiz plan işlemci sınırı). Açılışta yalnızca bir talebe / portföye bağlı kişiler gelir;
  * geri kalanı Rehber ekranındaki "Devam et" düğmesiyle (ya da kişi eşleştirmesi gereken ekranlarda kendiliğinden) çekilir.
  * Gelen kişiler `kisileriDegisenleriBirlestir` ile eklenir: kaydedilmemiş yerel iş korunur, gelmeyen kişi "silinmiş" sayılmaz.

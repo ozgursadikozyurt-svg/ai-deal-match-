@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * v3.51 — Dosyalar sekmesinde bağlantılar (Drive, Dropbox, WeTransfer…) ve kova açma düzeltmesi
  */
 import { test } from "node:test";
@@ -16,7 +16,7 @@ import { ac } from "./yardimci-arayuz";
 const portfoy = ornekVeriyiKur().kayitlar.find((k) => k.veri.tip === "PORTFOY")!;
 const ctx = () => { const c: any = { kaydedilen: [] as Kayit[], mesajlar: [] as string[] }; c.kayitKaydet = (k: Kayit) => c.kaydedilen.push(k); c.bildir = (m: string) => c.mesajlar.push(m); c.d = { kayitlar: [] }; return c; };
 
-test("sürüm 3.51+", () => assert.ok(Number(SURUM) >= 3.51));
+test("sürüm 3.51+", () => assert.ok(parseFloat(SURUM) >= 3.51));
 
 test("bağlantı kuralları: düzeltme, servis tanıma, varsayılan ad, kategori", () => {
   assert.equal(baglantiDuzelt("drive.google.com/drive/folders/abc"), "https://drive.google.com/drive/folders/abc");

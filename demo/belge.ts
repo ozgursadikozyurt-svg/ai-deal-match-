@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * Demo — portföy dosyaları (PDF, broşür, tapu, ruhsat…): dosya OLDUĞU GİBİ saklanır (küçültme yok).
  * Demoda bu cihazda (IndexedDB) durur; canlıda /api/kayit/:id/belgeler künyeyi yazar ve tek kullanımlık bağlantı verir,
  * dosya tarayıcıdan doğrudan Supabase Storage'daki özel "belge" kovasına gider (sunucudan geçmez).

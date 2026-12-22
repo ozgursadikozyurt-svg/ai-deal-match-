@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * v3.26 — veritabanlı: açıklama sütunu yazılır/okunur; açık kayıt (yeni ofis + yönetici + 14 gün deneme); aynı e-posta ikinci kez açamaz;
  * yeni ofis diğer ofisin verisini görmez.
  */

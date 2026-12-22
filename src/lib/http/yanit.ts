@@ -1,4 +1,4 @@
-// Anahtar CRM v3.54 · 20 Aralık 2026
+// Anahtar CRM v3.54.1 · 22 Aralık 2026
 import { ZodError } from "zod";
 
 export const ok = (data: unknown, status = 200) => Response.json(data, { status });

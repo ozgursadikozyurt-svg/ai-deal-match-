@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * Demo — portföy detayındaki "Dosyalar" sekmesi (Fotoğraflar'ın yanında): PDF, broşür, tapu, ruhsat, plan, sözleşme…
  * Ekle (çoklu seçim / sürükle-bırak), kategori değiştir, aç, indir, paylaş, toplu indir (.zip), sil (iki dokunuşla).
  * v3.51 — "+ Bağlantı ekle": Google Drive, Dropbox, OneDrive, WeTransfer, YouTube, sanal tur… bağlantıları aynı listede.

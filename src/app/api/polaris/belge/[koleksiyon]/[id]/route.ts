@@ -1,4 +1,4 @@
-// Anahtar CRM v3.54 · 20 Aralık 2026
+// Anahtar CRM v3.54.1 · 22 Aralık 2026
 // Polaris v7 · 21 Ekim 2026
 // GET    /api/polaris/belge/:koleksiyon/:id → { var: true, veri } | { var: false }
 // PUT    /api/polaris/belge/:koleksiyon/:id  (gövde: belgenin JSON'u) → { ok: true }

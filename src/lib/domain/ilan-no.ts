@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * İlan numarası (sahibinden, hepsiemlak, emlakjet): formda yazılan / yapıştırılan değerden numara ve bağlantı çıkarır,
  * ekranlarda gösterilecek bağlantıyı üretir.
  *

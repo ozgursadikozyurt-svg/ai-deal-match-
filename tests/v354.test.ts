@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * v3.54 — kartta eşleşme sayısı + "Eşleşme yok" süzgeci · sesle doldur · otomatik taslak · yetki belgesi uyarısı · Google yorumu hatırlatması
  */
 import { test as nodeTest } from "node:test";
@@ -32,7 +32,7 @@ const durum = (kayitlar = ornek.kayitlar): DepoDurumu => ({ veriSurumu: "t", kay
 const ctx = (d0: DepoDurumu) => { const c: any = { d: d0, kaydedilen: [] as any[], guncelle: (f: any) => { c.d = f(c.d); }, kayitKaydet: (k: any) => { c.kaydedilen.push(k); c.d = { ...c.d, kayitlar: [k, ...c.d.kayitlar.filter((x: any) => x.id !== k.id)] }; }, bildir: (m: string) => c.mesajlar.push(m), mesajlar: [] as string[], ornekHatalari: [], git: () => {}, geri: () => {}, degistir: () => {}, geriVar: false, sample: null }; return c as Ctx & { kaydedilen: any[]; mesajlar: string[] }; };
 const gunSonra = (n: number) => { const t = new Date(); t.setDate(t.getDate() + n); t.setHours(12, 0, 0, 0); return t; };
 
-test("sürüm 3.54", () => assert.equal(SURUM, "3.54"));
+test("sürüm 3.54+", () => assert.ok(SURUM.startsWith("3.54")));
 
 // ───────── 1. Eşleşme sayısı ─────────
 test("eşleşme sayısı: Uygun değil ve koparılanlar sayılmaz; aynı karşı kayıt bir kez; iki yön", () => {
@@ -60,7 +60,9 @@ test("sesle doldur: metnin sonuna boşlukla eklenir, boş söz bir şey değişt
   assert.equal(sesEkle("Satılık daire", "8 milyona kadar"), "Satılık daire 8 milyona kadar");
   assert.equal(sesEkle("Satılık daire\n", "acil"), "Satılık daire\nacil");
   assert.equal(sesEkle("x", "   "), "x");
-  assert.match(sesHataMesaji("not-allowed"), /Mikrofon izni/);
+  assert.match(sesHataMesaji("not-allowed", ""), /Mikrofon izni/);
+  assert.match(sesHataMesaji("not-allowed", "Mozilla/5.0 (Linux; Android 14)"), /Uygulamalar › Chrome › İzinler › Mikrofon/);
+  assert.match(sesHataMesaji("service-not-allowed", "Android"), /Google › İzinler › Mikrofon/);
   assert.match(sesHataMesaji("no-speech"), /Ses duyulmadı/);
 });
 test("sesle doldur: destek yoksa düğme hiç çizilmez; varsa basınca tr-TR dinler, kesinleşen cümle eklenir", async () => {
@@ -207,4 +209,11 @@ test("form taslağı: forma yazılınca (ekrandan hemen çıkılsa da) taslak bu
   await e.yaz(alan, "1346793126");
   await e.kapat();
   assert.equal(taslakOku<any>(anahtar)?.veri?.portalIlanNo, "1346793126");
+});
+
+test("v3.54.1 — sunucu başlığı mikrofonu kendi sayfalarımıza açar (microphone=() sesle doldurmayı her yerde kapatıyordu)", async () => {
+  const fs = await import("node:fs");
+  const h = fs.readFileSync("public/_headers", "utf8");
+  assert.match(h, /Permissions-Policy:[^\n]*microphone=\(self\)/);
+  assert.ok(!/microphone=\(\)/.test(h));
 });

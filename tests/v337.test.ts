@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * v3.37 — Özgür'ün 21 Ekim istekleri:
  *   1) talepte bütçe yoksa eşleşme puanı ekstra düşmez (portföyde fiyat yoksa ceza kalır)
  *   2) kaydedilmemiş değişiklik varken başka ekrana geçerken "kaydedelim mi?"

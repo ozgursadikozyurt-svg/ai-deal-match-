@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * Kartta eşleşme sayısı · Ana Sayfa'da yetki belgesi uyarısı · İşlemler'de Google yorumu hatırlatması.
  * Kurallar: src/lib/domain/hatirlatma.ts. Hiçbiri görev açmaz; "Tamam / İstedim / Gerek yok" seçimi bu cihazda hatırlanır.
  */

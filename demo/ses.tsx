@@ -1,5 +1,5 @@
 /**
- * Anahtar CRM v3.54 · 20 Aralık 2026
+ * Anahtar CRM v3.54.1 · 22 Aralık 2026
  * 🎤 Sesle doldur — tarayıcının kendi konuşma tanıması (Web Speech API, tr-TR). Ücretsiz; sunucuya ve yapay zekâya gitmez.
  *
  * Konuşulan metin, mevcut metnin SONUNA eklenir (silmez). Chrome / Edge / Android / iPhone Safari destekler;
@@ -30,8 +30,16 @@ export function sesEkle(mevcut: string, soylenen: string): string {
 }
 
 /** Hata kodunu kullanıcıya söylenecek Türkçe cümleye çevirir */
-export function sesHataMesaji(kod: string): string {
-  if (kod === "not-allowed" || kod === "service-not-allowed") return "Mikrofon izni verilmedi — tarayıcının adres çubuğundaki kilit simgesinden mikrofona izin verin.";
+export function sesHataMesaji(kod: string, ua: string = typeof navigator === "undefined" ? "" : navigator.userAgent): string {
+  const android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
+  if (kod === "not-allowed") {
+    if (android) return "Mikrofon izni yok — telefon Ayarlar › Uygulamalar › Chrome › İzinler › Mikrofon'u açın; sonra Chrome › Ayarlar › Site ayarları › Mikrofon'da anahtarcrm.com'a izin verin.";
+    if (ios) return "Mikrofon izni yok — iPhone Ayarlar › Safari › Mikrofon › İzin Ver (ve Ayarlar › Gizlilik › Konuşma Tanıma'da Safari açık olsun).";
+    return "Mikrofon izni verilmedi — adres çubuğunun solundaki simgeden mikrofona izin verin.";
+  }
+  if (kod === "service-not-allowed") return android
+    ? "Telefonun konuşma tanıma hizmeti kapalı — Ayarlar › Uygulamalar › Google › İzinler › Mikrofon'u açın."
+    : "Konuşma tanıma hizmeti bu cihazda kapalı.";
   if (kod === "no-speech") return "Ses duyulmadı — yeniden deneyin.";
   if (kod === "audio-capture") return "Mikrofon bulunamadı.";
   if (kod === "network") return "Konuşma tanıma için internet bağlantısı gerekiyor.";
